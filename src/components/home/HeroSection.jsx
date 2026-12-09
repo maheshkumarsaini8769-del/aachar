@@ -339,7 +339,7 @@ export const HeroSection = ({ onNavigate }) => {
                   {idx === 0 ? (
                     <video
                       ref={heroDesktopVidRef}
-                      src="/videos/hero-video.mp4"
+                      src="/videos/hero-video2.mp4"
                       autoPlay
                       loop
                       muted={isMuted}
@@ -364,7 +364,7 @@ export const HeroSection = ({ onNavigate }) => {
             {/* Ambient Video Player (Visible ONLY when isPlayingVideo is true) */}
             <video
               ref={videoRef}
-              src="/videos/hero-video.mp4"
+              src="/videos/hero-video2.mp4"
               loop
               muted={isMuted}
               playsInline
@@ -544,7 +544,7 @@ export const HeroSection = ({ onNavigate }) => {
                   {idx === 0 ? (
                     <video
                       ref={heroMobileVidRef}
-                      src="/videos/hero-video.mp4"
+                      src="/videos/hero-video2.mp4"
                       autoPlay
                       loop
                       muted={isMuted}
@@ -580,7 +580,7 @@ export const HeroSection = ({ onNavigate }) => {
             {isPlayingVideo && (
               <>
                 <video
-                  src="/videos/hero-video.mp4"
+                  src="/videos/hero-video2.mp4"
                   autoPlay
                   loop
                   muted={isMuted}
