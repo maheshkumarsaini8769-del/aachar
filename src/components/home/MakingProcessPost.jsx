@@ -119,10 +119,6 @@ export const MakingProcessPost = ({ onNavigate }) => {
         
         {/* Post Eyebrow & Main Title Header */}
         <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14 space-y-3">
-          <div className="inline-flex items-center gap-2 bg-gradient-to-r from-amber-200 to-yellow-200 text-brand-brown border border-amber-300 px-4 py-1.5 rounded-full text-xs sm:text-sm font-extrabold uppercase tracking-wider shadow-xs">
-            <Sun className="w-4 h-4 text-amber-800" />
-            <span>Ancestral Recipe • 5-Step Crafting Journey</span>
-          </div>
 
           <h2 className="font-serif text-2xl sm:text-4xl md:text-5xl font-extrabold text-brand-brown tracking-tight leading-tight">
             How Is Marusthali Achar's Authentic Homemade Pickle Handcrafted?
