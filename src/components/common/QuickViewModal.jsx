@@ -78,12 +78,12 @@ export const QuickViewModal = ({ product, onClose, onNavigate }) => {
   const [customNoteInput, setCustomNoteInput] = useState('');
 
   const customQuickOptions = [
-    '🌿 Pure Jain (No Garlic)',
-    '✨ + Extra Hing',
-    '🌶️ + Extra Masala',
-    '🫗 - Less Oil',
-    '🧂 - Less Salt',
-    '🔥 - Less Chilli'
+    'No Garlic (Jain)',
+    'Extra Hing',
+    'Extra Masala',
+    'Less Oil',
+    'Less Salt',
+    'Less Chilli'
   ];
 
   const toggleCustomTag = (tag) => {
@@ -539,13 +539,13 @@ export const QuickViewModal = ({ product, onClose, onNavigate }) => {
               </div>
             </div>
 
-            {/* Customize Ingredients (Add Extra / Reduce) */}
-            <div className="space-y-2 pt-2.5 border-t border-[#F0E8DC]">
-              <div className="flex items-center justify-between text-xs">
-                <span className="font-extrabold text-[#2D1810] flex items-center gap-1">
-                  <span>✨ Customize Taste (Add Extra / Less):</span>
+            {/* Taste Preferences */}
+            <div className="space-y-2 pt-3 border-t border-[#F0E8DC]">
+              <div className="flex items-center justify-between">
+                <span className="text-xs sm:text-sm font-semibold text-[#2D1810]">
+                  Taste Preferences
                 </span>
-                <span className="text-[10px] font-bold text-[#8C7E72]">Optional</span>
+                <span className="text-xs font-medium text-[#6E5246]">Optional</span>
               </div>
               
               {/* Quick-Select Chips */}
@@ -557,10 +557,10 @@ export const QuickViewModal = ({ product, onClose, onNavigate }) => {
                       key={tag}
                       type="button"
                       onClick={() => toggleCustomTag(tag)}
-                      className={`px-2.5 py-1 rounded-full text-[11px] font-bold transition-all border cursor-pointer ${
+                      className={`px-3 py-1 rounded-lg text-xs font-medium transition-all border cursor-pointer ${
                         isActive
-                          ? 'bg-[#D97706] text-white border-[#D97706] shadow-xs'
-                          : 'bg-[#FAF6EE] hover:bg-amber-50 text-[#2D1810] border-[#E8DDCD]'
+                          ? 'bg-[#2D1810] text-white border-[#2D1810]'
+                          : 'bg-[#FAF6EE] hover:bg-[#F3E9D8] text-[#2D1810] border-[#D8C7B4]'
                       }`}
                     >
                       {tag}
@@ -569,13 +569,13 @@ export const QuickViewModal = ({ product, onClose, onNavigate }) => {
                 })}
               </div>
 
-              {/* Custom Free-Text Input */}
+              {/* Custom Note Input */}
               <input
                 type="text"
                 value={customNoteInput}
                 onChange={(e) => setCustomNoteInput(e.target.value)}
-                placeholder="Write any custom request (e.g., extra methi, less salt, less oil)..."
-                className="w-full bg-[#FAF6EE] border border-[#E8DDCD] rounded-xl px-3 py-2 text-xs text-[#2D1810] placeholder-[#8C7E72] font-medium focus:outline-none focus:ring-1 focus:ring-[#D97706]"
+                placeholder="Any special note (e.g., extra methi, less salt)..."
+                className="w-full bg-[#FAF6EE] border border-[#D8C7B4] rounded-xl px-3 py-2 text-xs sm:text-sm text-[#2D1810] placeholder-[#8C7E72] focus:outline-none focus:border-[#B45309]"
               />
             </div>
 

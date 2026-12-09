@@ -58,10 +58,10 @@ export const ProductDetailPage = ({ productId: propProductId, onNavigate, onQuic
   const [customNoteInput, setCustomNoteInput] = useState('');
 
   const customQuickOptions = [
-    '🌿 Pure Jain (No Garlic)',
-    '✨ + Extra Hing',
-    '🫗 - Less Oil',
-    '🧂 - Less Salt'
+    'No Garlic (Jain)',
+    'Extra Hing',
+    'Less Oil',
+    'Less Salt'
   ];
 
   const toggleCustomTag = (tag) => {
@@ -375,20 +375,19 @@ export const ProductDetailPage = ({ productId: propProductId, onNavigate, onQuic
               </div>
             </div>
 
-            {/* Customize Ingredients (Add Extra / Reduce) */}
-            <div className="bg-[#FAF6EE] p-3 sm:p-4 rounded-2xl border border-[#E8DDCD] space-y-2.5">
-              <div className="flex items-center justify-between text-xs">
-                <span className="font-extrabold text-[#2D1810] flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-[#D97706]" />
-                  <span>Customize Taste (Add Extra / Less Ingredients):</span>
+            {/* Taste Preferences */}
+            <div className="bg-[#FAF6EE] p-3.5 sm:p-4 rounded-xl border border-[#E8DDCD] space-y-2.5">
+              <div className="flex items-center justify-between">
+                <span className="text-xs sm:text-sm font-semibold text-[#2D1810]">
+                  Taste Preferences
                 </span>
-                <span className="text-[10px] font-bold text-[#8C7E72] bg-white px-2 py-0.5 rounded-full border border-[#E8DDCD]">
+                <span className="text-xs font-medium text-[#6E5246]">
                   Optional
                 </span>
               </div>
               
               {/* Quick-Select Chips */}
-              <div className="flex flex-wrap gap-1.5">
+              <div className="flex flex-wrap gap-2">
                 {customQuickOptions.map(tag => {
                   const isActive = selectedCustomTags.includes(tag);
                   return (
@@ -396,10 +395,10 @@ export const ProductDetailPage = ({ productId: propProductId, onNavigate, onQuic
                       key={tag}
                       type="button"
                       onClick={() => toggleCustomTag(tag)}
-                      className={`px-3 py-1 rounded-full text-[11px] font-bold transition-all border cursor-pointer ${
+                      className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all border cursor-pointer ${
                         isActive
-                          ? 'bg-[#D97706] text-white border-[#D97706] shadow-xs'
-                          : 'bg-white hover:bg-amber-50 text-[#2D1810] border-[#E8DDCD]'
+                          ? 'bg-[#2D1810] text-white border-[#2D1810]'
+                          : 'bg-white hover:bg-[#FAF4E6] text-[#2D1810] border-[#D8C7B4]'
                       }`}
                     >
                       {tag}
@@ -408,13 +407,13 @@ export const ProductDetailPage = ({ productId: propProductId, onNavigate, onQuic
                 })}
               </div>
 
-              {/* Custom Free-Text Input */}
+              {/* Custom Note Input */}
               <input
                 type="text"
                 value={customNoteInput}
                 onChange={(e) => setCustomNoteInput(e.target.value)}
-                placeholder="Write any custom request (e.g., extra methi, less salt, less oil, no garlic)..."
-                className="w-full bg-white border border-[#E8DDCD] rounded-xl px-3.5 py-2 text-xs text-[#2D1810] placeholder-[#8C7E72] font-medium focus:outline-none focus:ring-1 focus:ring-[#D97706]"
+                placeholder="Any special note (e.g., extra methi, less salt)..."
+                className="w-full bg-white border border-[#D8C7B4] rounded-xl px-3.5 py-2 text-xs sm:text-sm text-[#2D1810] placeholder-[#8C7E72] focus:outline-none focus:border-[#B45309]"
               />
             </div>
 
