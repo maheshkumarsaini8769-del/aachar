@@ -1,5 +1,5 @@
 import React from 'react';
-import { Sparkles, ArrowRight, Package, Check, Star } from 'lucide-react';
+import { ArrowRight, Package, Check } from 'lucide-react';
 
 export const ComboBuilderBanner = ({ onNavigate }) => {
   const comboTiers = [
@@ -42,61 +42,44 @@ export const ComboBuilderBanner = ({ onNavigate }) => {
     <section id="combo-banner" className="py-10 sm:py-14 bg-transparent border-y border-[#E5D9C5]/60">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Compact Header */}
+        {/* Simple Clean Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
           <div>
-            <div className="inline-flex items-center gap-1.5 text-[11px] font-black text-[#1F110B] uppercase tracking-wider bg-[#FDE68A] border border-[#D97706] px-3 py-1 rounded-full shadow-2xs mb-2">
-              <Sparkles className="w-3.5 h-3.5 text-[#B45309]" />
-              <span>MARUSTHALI ACHAR • CUSTOM COMBO PACKS</span>
-            </div>
-            <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-black text-[#1F110B] tracking-tight">
-              Build Your Custom <span className="text-[#B45309]">Combo Box</span>
+            <span className="text-xs font-semibold text-[#B45309] uppercase tracking-wider block mb-1">
+              Custom Combo Packs
+            </span>
+            <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-[#1F110B] tracking-tight">
+              Build Your Custom Combo Box
             </h2>
-            <p className="text-xs sm:text-sm text-[#4A3B32] font-semibold mt-1 max-w-xl">
-              Pick your favorite 2, 3, or 4 Rajasthani pickle flavours in our dedicated interactive studio & save up to 23%!
+            <p className="text-sm text-[#4A3B32] mt-1 max-w-xl">
+              Pick any 2, 3, or 4 pickle flavours and save up to 23%.
             </p>
           </div>
 
           <button
             onClick={() => onNavigate('combo-builder')}
-            className="self-start md:self-auto bg-[#F5A623] hover:bg-[#E09415] text-[#1F110B] font-black text-xs sm:text-sm px-5 sm:px-6 py-2.5 sm:py-3 rounded-full shadow-md flex items-center gap-2 transform hover:-translate-y-0.5 active:scale-95 transition-all cursor-pointer shrink-0"
+            className="self-start md:self-auto bg-[#2D1810] hover:bg-[#43251A] text-white font-semibold text-sm px-5 py-2.5 rounded-xl shadow-xs flex items-center gap-2 transition-all cursor-pointer shrink-0"
           >
-            <span>Open Combo Builder Studio</span>
+            <span>Build Combo Box</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>
 
-        {/* 3 Custom Combo Pack Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-6 items-stretch pt-2">
+        {/* 3 Simple Combo Pack Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-6 items-stretch">
           {comboTiers.map((tier, idx) => (
             <div
               key={idx}
               onClick={() => onNavigate('combo-builder', { preselectedPack: tier.id })}
-              className={`rounded-2xl sm:rounded-3xl p-5 sm:p-6 border-2 transition-all duration-300 cursor-pointer flex flex-col justify-between group relative overflow-visible hover:-translate-y-1 hover:shadow-lg ${
-                tier.popular
-                  ? 'bg-gradient-to-b from-[#FFFDF8] via-[#FFF9EE] to-[#FDF4E2] border-[#D97706] ring-2 ring-[#F5A623]/35 shadow-md'
-                  : 'bg-gradient-to-b from-[#FFFDF9] via-[#FAF7F0] to-[#F5ECE0] border-[#E5D7C3] hover:border-[#D97706]'
-              }`}
+              className="rounded-2xl p-5 bg-[#FFFDF9] border border-[#E5D7C3] hover:border-[#B45309] transition-all duration-200 cursor-pointer flex flex-col justify-between group hover:shadow-md"
             >
-              {/* Crown Banner for Most Popular Tier */}
-              {tier.popular && (
-                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-amber-600 via-[#F5A623] to-amber-600 text-[#1F110B] font-black text-[10px] sm:text-[11px] uppercase tracking-wider px-3.5 py-1 rounded-full shadow-sm flex items-center gap-1.5 border border-amber-300 whitespace-nowrap z-10">
-                  <Star className="w-3.5 h-3.5 fill-current text-[#1F110B]" />
-                  <span>⭐ Most Loved Family Choice</span>
-                </div>
-              )}
-
               <div>
                 {/* Header Meta */}
-                <div className="flex items-center justify-between mb-3.5 mt-1">
-                  <span className="text-[11px] font-black bg-[#2D1810] text-[#FBBF24] px-3 py-1 rounded-full uppercase tracking-wider shadow-2xs">
+                <div className="flex items-center justify-between mb-3">
+                  <span className="text-xs font-bold bg-[#FAF4E6] text-[#2D1810] border border-[#E5D7C3] px-3 py-1 rounded-lg">
                     {tier.size}
                   </span>
-                  <span className={`text-[11px] font-black px-2.5 py-0.5 rounded-full ${
-                    tier.popular 
-                      ? 'bg-amber-100 text-amber-900 border border-amber-300' 
-                      : 'bg-emerald-100 text-emerald-900 border border-emerald-300'
-                  }`}>
+                  <span className="text-xs font-semibold text-[#15803D] bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
                     {tier.save}
                   </span>
                 </div>
