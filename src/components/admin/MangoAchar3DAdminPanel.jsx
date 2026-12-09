@@ -1,4 +1,4 @@
-import React, { useState, lazy, Suspense } from 'react';
+import React, { useState, lazy, Suspense } from'react';
 import { 
   Rotate3d, 
   Upload, 
@@ -13,12 +13,12 @@ import {
   Check, 
   AlertCircle,
   Download
-} from 'lucide-react';
+} from'lucide-react';
 import { 
   get3DSettings, 
   save3DSettings, 
   reset3DSettings 
-} from '../../utils/threeSettingsStorage';
+} from'../../utils/threeSettingsStorage';
 
 const MangoAchar3DViewer = lazy(() =>
   import('../product/MangoAchar3DViewer').then(m => ({ default: m.MangoAchar3DViewer }))
@@ -68,7 +68,7 @@ export const MangoAchar3DAdminPanel = () => {
     const objectUrl = URL.createObjectURL(file);
     setConfig(prev => ({
       ...prev,
-      modelType: 'glb',
+      modelType:'glb',
       glbUrl: objectUrl
     }));
     setUploadStatus(`Uploaded "${file.name}" (${(file.size / 1024 / 1024).toFixed(2)} MB)`);
@@ -115,7 +115,7 @@ export const MangoAchar3DAdminPanel = () => {
             className="px-5 py-2.5 rounded-xl bg-brand-yellow hover:bg-amber-400 text-brand-brown text-xs sm:text-sm font-extrabold flex items-center gap-1.5 shadow-md transition-all active:scale-95 cursor-pointer"
           >
             <Save className="w-4 h-4" />
-            <span>{savedToast ? 'Published!' : 'Save & Publish'}</span>
+            <span>{savedToast ?'Published!':'Save & Publish'}</span>
           </button>
         </div>
       </div>
@@ -136,10 +136,10 @@ export const MangoAchar3DAdminPanel = () => {
           {/* Sub-tab Navigation */}
           <div className="flex border-b border-brand-border bg-white rounded-xl p-1 gap-1">
             {[
-              { id: 'general', label: 'General & Status', icon: Sliders },
-              { id: 'model', label: '3D Model & Assets', icon: FileCode },
-              { id: 'camera', label: 'Camera & Studio', icon: Eye },
-              { id: 'ingredients', label: 'Ingredient Markers', icon: Sparkles }
+              { id:'general', label:'General & Status', icon: Sliders },
+              { id:'model', label:'3D Model & Assets', icon: FileCode },
+              { id:'camera', label:'Camera & Studio', icon: Eye },
+              { id:'ingredients', label:'Ingredient Markers', icon: Sparkles }
             ].map(tab => {
               const Icon = tab.icon;
               return (
@@ -148,8 +148,8 @@ export const MangoAchar3DAdminPanel = () => {
                   onClick={() => setActiveTab(tab.id)}
                   className={`flex-1 py-2 px-2.5 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                     activeTab === tab.id
-                      ? 'bg-brand-brown text-white shadow-xs'
-                      : 'text-brand-brownMuted hover:text-brand-brown hover:bg-amber-50/60'
+                      ?'bg-brand-brown text-white shadow-xs'
+                      :'text-brand-brownMuted hover:text-brand-brown hover:bg-amber-50/60'
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5" />
@@ -160,7 +160,7 @@ export const MangoAchar3DAdminPanel = () => {
           </div>
 
           {/* TAB 1: General & Status */}
-          {activeTab === 'general' && (
+          {activeTab ==='general'&& (
             <div className="bg-white p-5 rounded-2xl border border-brand-border space-y-4 shadow-xs">
               <div className="flex items-center justify-between pb-4 border-b border-gray-100">
                 <div>
@@ -173,12 +173,12 @@ export const MangoAchar3DAdminPanel = () => {
                   type="button"
                   onClick={handleToggleEnable}
                   className={`w-14 h-8 rounded-full transition-colors relative cursor-pointer ${
-                    config.isEnabled ? 'bg-emerald-600' : 'bg-gray-300'
+                    config.isEnabled ?'bg-emerald-600':'bg-gray-300'
                   }`}
                 >
                   <span
                     className={`absolute top-1 w-6 h-6 rounded-full bg-white transition-transform shadow-xs ${
-                      config.isEnabled ? 'left-7' : 'left-1'
+                      config.isEnabled ?'left-7':'left-1'
                     }`}
                   />
                 </button>
@@ -205,9 +205,9 @@ export const MangoAchar3DAdminPanel = () => {
                 </label>
                 <div className="grid grid-cols-3 gap-2">
                   {[
-                    { id: 'warm-studio', label: 'Warm Studio', desc: 'Ivory warm glow' },
-                    { id: 'marble', label: 'Marble Counter', desc: 'Clean stone' },
-                    { id: 'rustic', label: 'Rustic Shelf', desc: 'Traditional dark' }
+                    { id:'warm-studio', label:'Warm Studio', desc:'Ivory warm glow'},
+                    { id:'marble', label:'Marble Counter', desc:'Clean stone'},
+                    { id:'rustic', label:'Rustic Shelf', desc:'Traditional dark'}
                   ].map(b => (
                     <button
                       key={b.id}
@@ -215,8 +215,8 @@ export const MangoAchar3DAdminPanel = () => {
                       onClick={() => setConfig(prev => ({ ...prev, defaultBackground: b.id }))}
                       className={`p-2.5 rounded-xl border-2 text-left transition-all cursor-pointer ${
                         config.defaultBackground === b.id
-                          ? 'border-brand-brown bg-amber-50 text-brand-brown shadow-xs'
-                          : 'border-brand-border bg-white text-gray-700 hover:border-brand-yellow'
+                          ?'border-brand-brown bg-amber-50 text-brand-brown shadow-xs'
+                          :'border-brand-border bg-white text-gray-700 hover:border-brand-yellow'
                       }`}
                     >
                       <div className="font-bold text-xs">{b.label}</div>
@@ -229,7 +229,7 @@ export const MangoAchar3DAdminPanel = () => {
           )}
 
           {/* TAB 2: 3D Model & Assets */}
-          {activeTab === 'model' && (
+          {activeTab ==='model'&& (
             <div className="bg-white p-5 rounded-2xl border border-brand-border space-y-4 shadow-xs">
               <div>
                 <h3 className="font-serif font-bold text-base text-brand-brown">3D Asset Engine</h3>
@@ -241,11 +241,11 @@ export const MangoAchar3DAdminPanel = () => {
               <div className="grid grid-cols-2 gap-3">
                 <button
                   type="button"
-                  onClick={() => setConfig(prev => ({ ...prev, modelType: 'procedural' }))}
+                  onClick={() => setConfig(prev => ({ ...prev, modelType:'procedural'}))}
                   className={`p-3 rounded-xl border-2 text-left transition-all cursor-pointer ${
-                    config.modelType === 'procedural'
-                      ? 'border-emerald-600 bg-emerald-50 text-emerald-950 shadow-xs'
-                      : 'border-brand-border bg-white text-gray-700'
+                    config.modelType ==='procedural'
+                      ?'border-emerald-600 bg-emerald-50 text-emerald-950 shadow-xs'
+                      :'border-brand-border bg-white text-gray-700'
                   }`}
                 >
                   <div className="font-bold text-xs">Procedural PBR (Active)</div>
@@ -256,11 +256,11 @@ export const MangoAchar3DAdminPanel = () => {
 
                 <button
                   type="button"
-                  onClick={() => setConfig(prev => ({ ...prev, modelType: 'glb' }))}
+                  onClick={() => setConfig(prev => ({ ...prev, modelType:'glb'}))}
                   className={`p-3 rounded-xl border-2 text-left transition-all cursor-pointer ${
-                    config.modelType === 'glb'
-                      ? 'border-emerald-600 bg-emerald-50 text-emerald-950 shadow-xs'
-                      : 'border-brand-border bg-white text-gray-700'
+                    config.modelType ==='glb'
+                      ?'border-emerald-600 bg-emerald-50 text-emerald-950 shadow-xs'
+                      :'border-brand-border bg-white text-gray-700'
                   }`}
                 >
                   <div className="font-bold text-xs">Custom GLB Container</div>
@@ -321,7 +321,7 @@ export const MangoAchar3DAdminPanel = () => {
           )}
 
           {/* TAB 3: Camera & Studio Angles */}
-          {activeTab === 'camera' && (
+          {activeTab ==='camera'&& (
             <div className="bg-white p-5 rounded-2xl border border-brand-border space-y-4 shadow-xs">
               <div>
                 <h3 className="font-serif font-bold text-base text-brand-brown">Viewing Angles & Auto-Rotation</h3>
@@ -370,7 +370,7 @@ export const MangoAchar3DAdminPanel = () => {
           )}
 
           {/* TAB 4: Manage Ingredient Markers */}
-          {activeTab === 'ingredients' && (
+          {activeTab ==='ingredients'&& (
             <div className="bg-white p-5 rounded-2xl border border-brand-border space-y-4 shadow-xs">
               <div>
                 <h3 className="font-serif font-bold text-base text-brand-brown">Verified Recipe Ingredients</h3>
@@ -393,7 +393,7 @@ export const MangoAchar3DAdminPanel = () => {
                     <input
                       type="text"
                       value={ing.subtitle}
-                      onChange={(e) => handleUpdateIngredient(idx, 'subtitle', e.target.value)}
+                      onChange={(e) => handleUpdateIngredient(idx,'subtitle', e.target.value)}
                       placeholder="Subtitle..."
                       className="w-full text-xs bg-white border border-brand-border rounded-lg px-2.5 py-1.5 text-brand-brown"
                     />
@@ -401,7 +401,7 @@ export const MangoAchar3DAdminPanel = () => {
                     <input
                       type="text"
                       value={ing.role}
-                      onChange={(e) => handleUpdateIngredient(idx, 'role', e.target.value)}
+                      onChange={(e) => handleUpdateIngredient(idx,'role', e.target.value)}
                       placeholder="Role in achar recipe..."
                       className="w-full text-xs bg-white border border-brand-border rounded-lg px-2.5 py-1.5 text-brand-brown"
                     />

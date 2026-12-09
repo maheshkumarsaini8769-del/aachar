@@ -1,5 +1,5 @@
-import React from 'react';
-import { ChevronRight, Heart, Award, ShieldCheck, Sun } from 'lucide-react';
+import React from'react';
+import { ChevronRight, Heart, Award, ShieldCheck, Sun } from'lucide-react';
 
 export const OurStoryPage = ({ onNavigate }) => {
   return (

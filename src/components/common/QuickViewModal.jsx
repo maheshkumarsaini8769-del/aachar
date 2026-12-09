@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useRef } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from'react';
 import { 
   X, 
   Star, 
@@ -12,13 +12,13 @@ import {
   Check, 
   Truck, 
   Sparkles, 
-  Share2, 
   Sun, 
   Award,
   Clock
-} from 'lucide-react';
-import { useCart } from '../../context/CartContext';
-import { useWishlist } from '../../context/WishlistContext';
+} from'lucide-react';
+import { useCart } from'../../context/CartContext';
+import { useWishlist } from'../../context/WishlistContext';
+import { ProductShareButton } from'./ProductShareButton';
 
 export const QuickViewModal = ({ product, onClose, onNavigate }) => {
   if (!product) return null;
@@ -67,7 +67,7 @@ export const QuickViewModal = ({ product, onClose, onNavigate }) => {
   const [selectedSize, setSelectedSize] = useState(() => {
     return product.packSizes && product.packSizes.length > 0 
       ? product.packSizes[1]?.size || product.packSizes[0].size 
-      : '500 g';
+      :'500 g';
   });
   // Default to Medium spice level initially as requested
   const [selectedSpice, setSelectedSpice] = useState('Medium');
@@ -168,11 +168,11 @@ export const QuickViewModal = ({ product, onClose, onNavigate }) => {
   // Keyboard navigation (ESC to close, Left/Right for images)
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape') {
+      if (e.key ==='Escape') {
         onClose();
-      } else if (e.key === 'ArrowLeft') {
+      } else if (e.key ==='ArrowLeft') {
         setActiveImageIndex(prev => (prev === 0 ? galleryImages.length - 1 : prev - 1));
-      } else if (e.key === 'ArrowRight') {
+      } else if (e.key ==='ArrowRight') {
         setActiveImageIndex(prev => (prev === galleryImages.length - 1 ? 0 : prev + 1));
       }
     };
@@ -182,9 +182,9 @@ export const QuickViewModal = ({ product, onClose, onNavigate }) => {
 
   // Lock body scroll while modal is open
   useEffect(() => {
-    document.body.style.overflow = 'hidden';
+    document.body.style.overflow ='hidden';
     return () => {
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow ='unset';
     };
   }, []);
 
@@ -215,12 +215,12 @@ export const QuickViewModal = ({ product, onClose, onNavigate }) => {
   };
 
   const handleAdd = () => {
-    const spiceLabel = selectedSpice === 'Low' ? 'Mild' : selectedSpice;
+    const spiceLabel = selectedSpice ==='Low'?'Mild': selectedSpice;
     const combinedNote = [
       `Spice: ${spiceLabel}`,
       ...selectedCustomTags,
       customNoteInput.trim()
-    ].filter(Boolean).join(', ');
+    ].filter(Boolean).join(',');
     addToCart(product, selectedSize, quantity, combinedNote);
     setAdded(true);
     setTimeout(() => {
@@ -242,11 +242,11 @@ export const QuickViewModal = ({ product, onClose, onNavigate }) => {
 
   // Spice level visual rendering
   const spiceColor = {
-    'Mild': 'text-emerald-700 bg-emerald-50 border-emerald-200',
-    'Medium': 'text-amber-800 bg-amber-50 border-amber-200',
-    'Spicy': 'text-red-700 bg-red-50 border-red-200',
-    'Extra Spicy': 'text-rose-900 bg-rose-50 border-rose-300'
-  }[product.spiceLevel] || 'text-amber-800 bg-amber-50 border-amber-200';
+    'Mild':'text-emerald-700 bg-emerald-50 border-emerald-200',
+    'Medium':'text-amber-800 bg-amber-50 border-amber-200',
+    'Spicy':'text-red-700 bg-red-50 border-red-200',
+    'Extra Spicy':'text-rose-900 bg-rose-50 border-rose-300'
+  }[product.spiceLevel] ||'text-amber-800 bg-amber-50 border-amber-200';
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 md:p-6 overflow-y-auto">
@@ -262,13 +262,10 @@ export const QuickViewModal = ({ product, onClose, onNavigate }) => {
         
         {/* Top Floating Action Buttons (Close & Share) */}
         <div className="absolute top-3.5 right-3.5 z-30 flex items-center gap-2">
-          <button
-            onClick={handleShare}
-            className="w-9 h-9 rounded-full bg-white/90 hover:bg-[#FAF5EC] text-[#2D1810] border border-[#E8DDCD] shadow-sm flex items-center justify-center transition-all cursor-pointer"
-            title="Share Product"
-          >
-            {copiedLink ? <Check className="w-4 h-4 text-emerald-600" /> : <Share2 className="w-4 h-4" />}
-          </button>
+          <ProductShareButton
+            product={product}
+            buttonClassName="w-9 h-9 rounded-full bg-white/90 hover:bg-[#FAF5EC] text-[#2D1810] border border-[#E8DDCD] shadow-sm flex items-center justify-center transition-all cursor-pointer"
+          />
           
           <button
             onClick={onClose}
@@ -357,8 +354,8 @@ export const QuickViewModal = ({ product, onClose, onNavigate }) => {
                     onClick={() => setActiveImageIndex(idx)}
                     className={`relative w-14 h-14 sm:w-16 sm:h-16 rounded-xl aspect-square overflow-hidden shrink-0 transition-all border-2 cursor-pointer ${
                       activeImageIndex === idx
-                        ? 'border-[#D97706] ring-2 ring-amber-300 shadow-md scale-105'
-                        : 'border-[#E8DDCD] hover:border-amber-400 opacity-75 hover:opacity-100'
+                        ?'border-[#D97706] ring-2 ring-amber-300 shadow-md scale-105'
+                        :'border-[#E8DDCD] hover:border-amber-400 opacity-75 hover:opacity-100'
                     }`}
                   >
                     <img
@@ -399,13 +396,13 @@ export const QuickViewModal = ({ product, onClose, onNavigate }) => {
             {/* Header: Category & Ratings */}
             <div className="flex items-center justify-between gap-2 border-b border-[#F0E8DC] pb-3">
               <span className="text-xs font-black uppercase tracking-wider text-[#D97706] bg-amber-50 px-2.5 py-0.5 rounded-md border border-amber-200">
-                {product.categoryName || 'Authentic Achar'}
+                {product.categoryName ||'Authentic Achar'}
               </span>
 
               <div className="flex items-center gap-1.5">
                 <div className="flex items-center gap-1 bg-amber-50 border border-amber-300 text-amber-900 px-2.5 py-0.5 rounded-full text-xs font-black shadow-2xs">
                   <Star className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
-                  <span>{product.rating || '4.9'}</span>
+                  <span>{product.rating ||'4.9'}</span>
                 </div>
                 <span className="text-[11px] font-bold text-[#8C7E72]">
                   ({product.reviewCount || 450} verified reviews)
@@ -449,7 +446,7 @@ export const QuickViewModal = ({ product, onClose, onNavigate }) => {
               {/* Spice Meter Pill - Clean & Elegant */}
               <div className="px-2.5 py-1 rounded-xl border border-[#DFC4A2] bg-[#FAF4E6] text-[#2D1810] text-[11px] font-black flex items-center gap-1 shrink-0">
                 <Flame className="w-3.5 h-3.5 text-[#B45309]" />
-                <span>{selectedSpice === 'Low' ? 'Mild' : selectedSpice} Spice</span>
+                <span>{selectedSpice ==='Low'?'Mild': selectedSpice} Spice</span>
               </div>
             </div>
 
@@ -491,8 +488,8 @@ export const QuickViewModal = ({ product, onClose, onNavigate }) => {
                       onClick={() => setSelectedSize(p.size)}
                       className={`p-2 rounded-2xl text-center transition-all border cursor-pointer ${
                         selectedSize === p.size
-                          ? 'bg-[#2D1810] text-amber-50 border-[#2D1810] shadow-md ring-2 ring-amber-400/50'
-                          : 'bg-white hover:bg-amber-50 text-[#2D1810] border-[#E8DDCD]'
+                          ?'bg-[#2D1810] text-amber-50 border-[#2D1810] shadow-md ring-2 ring-amber-400/50'
+                          :'bg-white hover:bg-amber-50 text-[#2D1810] border-[#E8DDCD]'
                       }`}
                     >
                       <div className="text-xs font-extrabold">{p.size}</div>
@@ -508,14 +505,14 @@ export const QuickViewModal = ({ product, onClose, onNavigate }) => {
               <div className="flex items-center justify-between text-xs">
                 <span className="font-extrabold text-[#2D1810]">Choose Spice Level (Mirch):</span>
                 <span className="text-[11px] font-black text-[#2A1408] bg-[#FAF4E6] px-2 py-0.5 rounded-md border border-[#DFC4A2]">
-                  Selected: {selectedSpice === 'Low' ? 'Mild' : selectedSpice}
+                  Selected: {selectedSpice ==='Low'?'Mild': selectedSpice}
                 </span>
               </div>
               <div className="grid grid-cols-3 gap-2">
                 {[
-                  { id: 'Low', label: '🌿 Mild', sub: 'Low Spice' },
-                  { id: 'Medium', label: '🌶️ Medium', sub: 'Balanced (Default)' },
-                  { id: 'Spicy', label: '🔥 Spicy', sub: 'Extra Teekha' }
+                  { id:'Low', label:'Mild', sub:'Low Spice'},
+                  { id:'Medium', label:'Medium', sub:'Balanced (Default)'},
+                  { id:'Spicy', label:'Spicy', sub:'Extra Teekha'}
                 ].map(sp => {
                   const isSel = selectedSpice === sp.id;
                   return (
@@ -525,12 +522,12 @@ export const QuickViewModal = ({ product, onClose, onNavigate }) => {
                       onClick={() => setSelectedSpice(sp.id)}
                       className={`p-2 rounded-2xl text-center transition-all border cursor-pointer ${
                         isSel
-                          ? 'bg-[#2A1408] text-[#FBBF24] border-[#2A1408] shadow-md ring-2 ring-amber-400/40'
-                          : 'bg-white hover:bg-[#FAF4E6] text-[#2A1408] border-[#DFC4A2]'
+                          ?'bg-[#2A1408] text-[#FBBF24] border-[#2A1408] shadow-md ring-2 ring-amber-400/40'
+                          :'bg-white hover:bg-[#FAF4E6] text-[#2A1408] border-[#DFC4A2]'
                       }`}
                     >
                       <div className="text-xs font-black">{sp.label}</div>
-                      <div className={`text-[10px] font-semibold mt-0.5 ${isSel ? 'text-amber-100/90' : 'text-[#6E5544]'}`}>
+                      <div className={`text-[10px] font-semibold mt-0.5 ${isSel ?'text-amber-100/90':'text-[#6E5544]'}`}>
                         {sp.sub}
                       </div>
                     </button>
@@ -559,8 +556,8 @@ export const QuickViewModal = ({ product, onClose, onNavigate }) => {
                       onClick={() => toggleCustomTag(tag)}
                       className={`px-3 py-1 rounded-lg text-xs font-medium transition-all border cursor-pointer ${
                         isActive
-                          ? 'bg-[#2D1810] text-white border-[#2D1810]'
-                          : 'bg-[#FAF6EE] hover:bg-[#F3E9D8] text-[#2D1810] border-[#D8C7B4]'
+                          ?'bg-[#2D1810] text-white border-[#2D1810]'
+                          :'bg-[#FAF6EE] hover:bg-[#F3E9D8] text-[#2D1810] border-[#D8C7B4]'
                       }`}
                     >
                       {tag}
@@ -586,7 +583,7 @@ export const QuickViewModal = ({ product, onClose, onNavigate }) => {
                 In Stock & Handcrafted in Small Batches
               </span>
               <span className="text-amber-800 bg-amber-100/80 px-2 py-0.5 rounded-md text-[10px]">
-                {product.stockCount ? `Only ${product.stockCount} jars left` : 'High Demand'}
+                {product.stockCount ? `Only ${product.stockCount} jars left` :'High Demand'}
               </span>
             </div>
 
@@ -626,8 +623,8 @@ export const QuickViewModal = ({ product, onClose, onNavigate }) => {
                 onClick={handleAdd}
                 className={`flex-1 h-11 rounded-2xl font-black text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-md active:scale-98 cursor-pointer ${
                   added 
-                    ? 'bg-emerald-600 text-white' 
-                    : 'bg-[#D97706] hover:bg-[#B45309] text-white'
+                    ?'bg-emerald-600 text-white'
+                    :'bg-[#D97706] hover:bg-[#B45309] text-white'
                 }`}
               >
                 {added ? (
@@ -648,12 +645,12 @@ export const QuickViewModal = ({ product, onClose, onNavigate }) => {
                 onClick={() => toggleWishlist(product.id)}
                 className={`w-11 h-11 rounded-2xl border flex items-center justify-center transition-all cursor-pointer shadow-2xs ${
                   isFavorited
-                    ? 'bg-rose-50 border-rose-300 text-rose-600'
-                    : 'bg-white hover:bg-[#FAF5EC] border-[#E8DDCD] text-[#2D1810]'
+                    ?'bg-rose-50 border-rose-300 text-rose-600'
+                    :'bg-white hover:bg-[#FAF5EC] border-[#E8DDCD] text-[#2D1810]'
                 }`}
-                title={isFavorited ? 'Remove from Wishlist' : 'Save to Wishlist'}
+                title={isFavorited ?'Remove from Wishlist':'Save to Wishlist'}
               >
-                <Heart className={`w-4 h-4 ${isFavorited ? 'fill-current text-rose-600' : ''}`} />
+                <Heart className={`w-4 h-4 ${isFavorited ?'fill-current text-rose-600':''}`} />
               </button>
             </div>
 

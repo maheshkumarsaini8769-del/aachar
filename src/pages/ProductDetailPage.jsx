@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { useParams } from 'react-router-dom';
+import React, { useState } from'react';
+import { useParams } from'react-router-dom';
 import { 
   ChevronRight, 
   Star, 
@@ -7,7 +7,6 @@ import {
   ShoppingBag, 
   Truck, 
   ShieldCheck, 
-  Share2, 
   Check, 
   Sparkles,
   ArrowRight,
@@ -15,26 +14,27 @@ import {
   Camera,
   CheckCircle,
   Tag
-} from 'lucide-react';
-import { products } from '../data/products';
-import { initialReviews, reviewStats } from '../data/reviews';
-import { useCart } from '../context/CartContext';
-import { useWishlist } from '../context/WishlistContext';
-import { useAuth } from '../context/AuthContext';
-import { ProductGallery } from '../components/product/ProductGallery';
-import { DeliveryEstimator } from '../components/product/DeliveryEstimator';
-import { ProductCard } from '../components/product/ProductCard';
-import { ProductTrustBadges } from '../components/product/ProductTrustBadges';
+} from'lucide-react';
+import { products } from'../data/products';
+import { initialReviews, reviewStats } from'../data/reviews';
+import { useCart } from'../context/CartContext';
+import { useWishlist } from'../context/WishlistContext';
+import { useAuth } from'../context/AuthContext';
+import { ProductGallery } from'../components/product/ProductGallery';
+import { DeliveryEstimator } from'../components/product/DeliveryEstimator';
+import { ProductCard } from'../components/product/ProductCard';
+import { ProductTrustBadges } from'../components/product/ProductTrustBadges';
+import { ProductShareButton } from'../components/common/ProductShareButton';
 
 export const ProductDetailPage = ({ productId: propProductId, onNavigate, onQuickView }) => {
   const { productId: paramProductId } = useParams();
-  const productId = propProductId || paramProductId || 'aam-classic';
+  const productId = propProductId || paramProductId ||'aam-classic';
   const product = products.find(p => p.id === productId || p.slug === productId) || products[0];
 
   const { addToCart } = useCart();
   const { isInWishlist, toggleWishlist } = useWishlist();
 
-  const [packagingMode, setPackagingMode] = useState('jar'); // 'jar' or 'box'
+  const [packagingMode, setPackagingMode] = useState('jar'); //'jar'or'box'
   const [selectedBoxType, setSelectedBoxType] = useState(() => {
     return product.boxPricing && product.boxPricing.length > 0
       ? product.boxPricing[0].boxType
@@ -44,7 +44,7 @@ export const ProductDetailPage = ({ productId: propProductId, onNavigate, onQuic
   const [selectedSize, setSelectedSize] = useState(() => {
     return product.packSizes && product.packSizes.length > 0 
       ? product.packSizes[1]?.size || product.packSizes[0].size 
-      : '500 g';
+      :'500 g';
   });
 
   // Default to Medium spice level initially as requested
@@ -71,7 +71,7 @@ export const ProductDetailPage = ({ productId: propProductId, onNavigate, onQuic
   };
 
   // Determine variant price based on packaging mode (jar vs box)
-  const selectedBox = packagingMode === 'box' && Array.isArray(product.boxPricing) && product.boxPricing.length > 0
+  const selectedBox = packagingMode ==='box'&& Array.isArray(product.boxPricing) && product.boxPricing.length > 0
     ? (product.boxPricing.find(b => b.boxType === selectedBoxType) || product.boxPricing[0])
     : null;
 
@@ -83,13 +83,13 @@ export const ProductDetailPage = ({ productId: propProductId, onNavigate, onQuic
       };
 
   const getCombinedNote = () => {
-    const spiceLabel = selectedSpice === 'Low' ? 'Mild' : selectedSpice;
+    const spiceLabel = selectedSpice ==='Low'?'Mild': selectedSpice;
     return [
       `Spice: ${spiceLabel}`,
       selectedBox ? `Box: ${selectedBox.boxType}` : null,
       ...selectedCustomTags,
       customNoteInput.trim()
-    ].filter(Boolean).join(', ');
+    ].filter(Boolean).join(',');
   };
 
   const handleAddToCart = () => {
@@ -167,23 +167,16 @@ export const ProductDetailPage = ({ productId: propProductId, onNavigate, onQuic
                 </span>
 
                 <div className="flex items-center gap-2">
-                  <button
-                    onClick={handleShare}
-                    className="p-1.5 rounded-full hover:bg-brand-cream text-brand-brownMuted transition-colors text-xs flex items-center gap-1"
-                    title="Share product link"
-                  >
-                    <Share2 className="w-4 h-4" />
-                    {copiedLink && <span className="text-[10px] text-brand-green font-bold">Copied!</span>}
-                  </button>
+                  <ProductShareButton product={product} />
 
                   <button
                     onClick={() => toggleWishlist(product.id)}
                     className={`p-1.5 rounded-full border transition-colors ${
-                      isFavorited ? 'bg-red-50 text-red-600 border-red-200' : 'border-brand-border text-brand-brown hover:bg-brand-cream'
+                      isFavorited ?'bg-red-50 text-red-600 border-red-200':'border-brand-border text-brand-brown hover:bg-brand-cream'
                     }`}
                     title="Add to Wishlist"
                   >
-                    <Heart className={`w-4 h-4 ${isFavorited ? 'fill-current text-red-600' : ''}`} />
+                    <Heart className={`w-4 h-4 ${isFavorited ?'fill-current text-red-600':''}`} />
                   </button>
                 </div>
               </div>
@@ -219,32 +212,12 @@ export const ProductDetailPage = ({ productId: propProductId, onNavigate, onQuic
                     ₹{currentVariant.mrp}
                   </span>
                   <span className="text-[10px] sm:text-xs font-bold text-red-700 bg-red-50 border border-red-200 px-1.5 sm:px-2 py-0.5 rounded-md">
-                    {product.discount || '17% OFF'}
+                    {product.discount ||'17% OFF'}
                   </span>
                 </>
               )}
               <span className="text-[10px] sm:text-[11px] text-brand-brownMuted ml-auto">
                 Inclusive of all taxes
-              </span>
-            </div>
-
-            {/* Minimal Luxury Coupons Strip */}
-            <div className="flex items-center gap-1.5 flex-wrap pt-0.5">
-              <span className="text-[11px] font-bold text-[#78350F] flex items-center gap-1">
-                <Tag className="w-3 h-3 text-[#D97706]" />
-                Offers:
-              </span>
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FAF5EC] border border-[#E5D7C3] text-[10px]">
-                <strong className="font-mono text-[#92400E]">DESI10</strong>
-                <span className="text-stone-600">10% Off (₹300+)</span>
-              </span>
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FAF5EC] border border-[#E5D7C3] text-[10px]">
-                <strong className="font-mono text-[#92400E]">FESTIVE15</strong>
-                <span className="text-stone-600">15% Off (₹500+)</span>
-              </span>
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[10px]">
-                <strong className="font-mono text-emerald-800">FREESHIP</strong>
-                <span className="text-emerald-700">Free Ship (₹299+)</span>
               </span>
             </div>
 
@@ -255,9 +228,9 @@ export const ProductDetailPage = ({ productId: propProductId, onNavigate, onQuic
                   type="button"
                   onClick={() => setPackagingMode('jar')}
                   className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                    packagingMode === 'jar'
-                      ? 'bg-[#B45309] text-white shadow-xs'
-                      : 'text-gray-700 hover:text-black'
+                    packagingMode ==='jar'
+                      ?'bg-[#B45309] text-white shadow-xs'
+                      :'text-gray-700 hover:text-black'
                   }`}
                 >
                   Individual Jar
@@ -266,9 +239,9 @@ export const ProductDetailPage = ({ productId: propProductId, onNavigate, onQuic
                   type="button"
                   onClick={() => setPackagingMode('box')}
                   className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                    packagingMode === 'box'
-                      ? 'bg-[#B45309] text-white shadow-xs'
-                      : 'text-gray-700 hover:text-black'
+                    packagingMode ==='box'
+                      ?'bg-[#B45309] text-white shadow-xs'
+                      :'text-gray-700 hover:text-black'
                   }`}
                 >
                   Gift &amp; Family Boxes
@@ -277,7 +250,7 @@ export const ProductDetailPage = ({ productId: propProductId, onNavigate, onQuic
             )}
 
             {/* Pack Size Selector (When in Jar mode) */}
-            {packagingMode === 'jar' && product.packSizes && product.packSizes.length > 0 && (
+            {packagingMode ==='jar'&& product.packSizes && product.packSizes.length > 0 && (
               <div className="space-y-1.5 sm:space-y-2">
                 <label className="block text-[11px] sm:text-xs font-bold text-brand-brown uppercase tracking-wider">
                   Select Pack Size:
@@ -290,8 +263,8 @@ export const ProductDetailPage = ({ productId: propProductId, onNavigate, onQuic
                       onClick={() => setSelectedSize(variant.size)}
                       className={`p-1.5 sm:p-3 rounded-xl sm:rounded-2xl border-2 text-center transition-all cursor-pointer ${
                         selectedSize === variant.size
-                          ? 'border-brand-brown bg-brand-brown text-white shadow-sm'
-                          : 'border-brand-border bg-white text-brand-brown hover:bg-brand-cream hover:border-brand-yellow'
+                          ?'border-brand-brown bg-brand-brown text-white shadow-sm'
+                          :'border-brand-border bg-white text-brand-brown hover:bg-brand-cream hover:border-brand-yellow'
                       }`}
                     >
                       <div className="font-bold text-xs sm:text-sm">{variant.size}</div>
@@ -305,7 +278,7 @@ export const ProductDetailPage = ({ productId: propProductId, onNavigate, onQuic
             )}
 
             {/* Box Pricing Selector (When in Box mode) */}
-            {packagingMode === 'box' && product.boxPricing && product.boxPricing.length > 0 && (
+            {packagingMode ==='box'&& product.boxPricing && product.boxPricing.length > 0 && (
               <div className="space-y-2">
                 <label className="block text-[11px] sm:text-xs font-bold text-brand-brown uppercase tracking-wider">
                   Select Box Hamper Presentation:
@@ -318,8 +291,8 @@ export const ProductDetailPage = ({ productId: propProductId, onNavigate, onQuic
                       onClick={() => setSelectedBoxType(box.boxType)}
                       className={`p-2.5 rounded-xl border-2 text-left transition-all cursor-pointer ${
                         selectedBoxType === box.boxType
-                          ? 'border-[#B45309] bg-amber-50/60 shadow-xs'
-                          : 'border-[#E8DDCD] bg-white hover:bg-[#FAF6EE]'
+                          ?'border-[#B45309] bg-amber-50/60 shadow-xs'
+                          :'border-[#E8DDCD] bg-white hover:bg-[#FAF6EE]'
                       }`}
                     >
                       <div className="flex items-center justify-between">
@@ -342,14 +315,14 @@ export const ProductDetailPage = ({ productId: propProductId, onNavigate, onQuic
                   Choose Spice Level (Mirch / Masala):
                 </label>
                 <span className="text-[11px] font-black text-[#2A1408] bg-[#FAF4E6] px-2.5 py-0.5 rounded-full border border-[#DFC4A2]">
-                  Selected: {selectedSpice === 'Low' ? 'Mild' : selectedSpice}
+                  Selected: {selectedSpice ==='Low'?'Mild': selectedSpice}
                 </span>
               </div>
               <div className="grid grid-cols-3 gap-2 sm:gap-2.5">
                 {[
-                  { id: 'Low', label: '🌿 Mild', sub: 'Low Spice / Kam Mirch' },
-                  { id: 'Medium', label: '🌶️ Medium', sub: 'Balanced Taste (Default)' },
-                  { id: 'Spicy', label: '🔥 Spicy', sub: 'Extra Teekha / Fiery' }
+                  { id:'Low', label:'Mild', sub:'Low Spice / Kam Mirch'},
+                  { id:'Medium', label:'Medium', sub:'Balanced Taste (Default)'},
+                  { id:'Spicy', label:'Spicy', sub:'Extra Teekha / Fiery'}
                 ].map(sp => {
                   const isSelected = selectedSpice === sp.id;
                   return (
@@ -359,14 +332,14 @@ export const ProductDetailPage = ({ productId: propProductId, onNavigate, onQuic
                       onClick={() => setSelectedSpice(sp.id)}
                       className={`p-2.5 sm:p-3 rounded-xl sm:rounded-2xl border-2 text-center transition-all cursor-pointer ${
                         isSelected
-                          ? 'border-[#2A1408] bg-[#2A1408] text-white shadow-md ring-2 ring-[#FBBF24]/40 scale-[1.01]'
-                          : 'border-[#DFC4A2] bg-white text-[#2A1408] hover:bg-[#FAF4E6] hover:border-[#C59A3F]'
+                          ?'border-[#2A1408] bg-[#2A1408] text-white shadow-md ring-2 ring-[#FBBF24]/40 scale-[1.01]'
+                          :'border-[#DFC4A2] bg-white text-[#2A1408] hover:bg-[#FAF4E6] hover:border-[#C59A3F]'
                       }`}
                     >
-                      <div className={`font-black text-xs sm:text-sm ${isSelected ? 'text-[#FBBF24]' : 'text-[#2A1408]'}`}>
+                      <div className={`font-black text-xs sm:text-sm ${isSelected ?'text-[#FBBF24]':'text-[#2A1408]'}`}>
                         {sp.label}
                       </div>
-                      <div className={`text-[10px] sm:text-xs font-semibold mt-0.5 ${isSelected ? 'text-amber-100/90' : 'text-[#6E5544]'}`}>
+                      <div className={`text-[10px] sm:text-xs font-semibold mt-0.5 ${isSelected ?'text-amber-100/90':'text-[#6E5544]'}`}>
                         {sp.sub}
                       </div>
                     </button>
@@ -397,8 +370,8 @@ export const ProductDetailPage = ({ productId: propProductId, onNavigate, onQuic
                       onClick={() => toggleCustomTag(tag)}
                       className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all border cursor-pointer ${
                         isActive
-                          ? 'bg-[#2D1810] text-white border-[#2D1810]'
-                          : 'bg-white hover:bg-[#FAF4E6] text-[#2D1810] border-[#D8C7B4]'
+                          ?'bg-[#2D1810] text-white border-[#2D1810]'
+                          :'bg-white hover:bg-[#FAF4E6] text-[#2D1810] border-[#D8C7B4]'
                       }`}
                     >
                       {tag}
@@ -445,7 +418,7 @@ export const ProductDetailPage = ({ productId: propProductId, onNavigate, onQuic
                   className="flex-1 bg-brand-yellow hover:bg-brand-yellowHover text-brand-brown font-extrabold text-xs sm:text-base py-2.5 sm:py-3.5 px-2.5 sm:px-6 rounded-xl sm:rounded-full shadow-sm flex items-center justify-center gap-1.5 transition-all transform active:scale-95"
                 >
                   <ShoppingBag className="w-4 h-4 shrink-0" />
-                  <span className="truncate">{addedToast ? 'Added!' : 'Add to Cart'}</span>
+                  <span className="truncate">{addedToast ?'Added!':'Add to Cart'}</span>
                 </button>
 
                 {/* Buy Now Button Side-by-Side */}
@@ -489,18 +462,18 @@ export const ProductDetailPage = ({ productId: propProductId, onNavigate, onQuic
           {/* Tab Navigation */}
           <div className="flex border-b border-brand-border space-x-6 overflow-x-auto">
             {[
-              { id: 'description', label: 'Description' },
-              { id: 'ingredients', label: 'Ingredients' },
-              { id: 'nutrition', label: 'Nutritional Info' },
-              { id: 'reviews', label: `Reviews (${product.reviewCount})` }
+              { id:'description', label:'Description'},
+              { id:'ingredients', label:'Ingredients'},
+              { id:'nutrition', label:'Nutritional Info'},
+              { id:'reviews', label: `Reviews (${product.reviewCount})` }
             ].map(tab => (
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
                 className={`pb-3 text-sm font-bold border-b-2 transition-all whitespace-nowrap ${
                   activeTab === tab.id
-                    ? 'border-brand-yellow text-brand-brown font-extrabold'
-                    : 'border-transparent text-brand-brownMuted hover:text-brand-brown'
+                    ?'border-brand-yellow text-brand-brown font-extrabold'
+                    :'border-transparent text-brand-brownMuted hover:text-brand-brown'
                 }`}
               >
                 {tab.label}
@@ -512,19 +485,19 @@ export const ProductDetailPage = ({ productId: propProductId, onNavigate, onQuic
           <div className="py-6">
             
             {/* Description Tab */}
-            {activeTab === 'description' && (
+            {activeTab ==='description'&& (
               <div className="space-y-4 max-w-3xl text-sm text-brand-brown leading-relaxed">
                 <p>{product.fullDesc || product.shortDesc}</p>
                 <div className="p-4 bg-brand-cream rounded-2xl border border-brand-border space-y-2 text-xs">
                   <h4 className="font-bold text-brand-brown uppercase">Storage & Shelf Life:</h4>
-                  <p><strong>Shelf Life:</strong> {product.shelfLife || '12 Months'}</p>
-                  <p><strong>Storage Instructions:</strong> {product.storage || 'Store in a cool dry place. Use dry spoon only.'}</p>
+                  <p><strong>Shelf Life:</strong> {product.shelfLife ||'12 Months'}</p>
+                  <p><strong>Storage Instructions:</strong> {product.storage ||'Store in a cool dry place. Use dry spoon only.'}</p>
                 </div>
               </div>
             )}
 
             {/* Ingredients Tab */}
-            {activeTab === 'ingredients' && (
+            {activeTab ==='ingredients'&& (
               <div className="max-w-2xl space-y-3">
                 <h4 className="font-serif font-bold text-base text-brand-brown">Authentic Ingredients:</h4>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-brand-brown">
@@ -539,7 +512,7 @@ export const ProductDetailPage = ({ productId: propProductId, onNavigate, onQuic
             )}
 
             {/* Nutrition Tab */}
-            {activeTab === 'nutrition' && product.nutrition && (
+            {activeTab ==='nutrition'&& product.nutrition && (
               <div className="max-w-md bg-white p-5 rounded-2xl border border-brand-border space-y-3">
                 <div className="border-b border-brand-border pb-2">
                   <h4 className="font-serif font-bold text-base text-brand-brown">Nutritional Facts</h4>
@@ -556,7 +529,7 @@ export const ProductDetailPage = ({ productId: propProductId, onNavigate, onQuic
             )}
 
             {/* Reviews Tab */}
-            {activeTab === 'reviews' && (
+            {activeTab ==='reviews'&& (
               <div className="space-y-6">
                 <div className="flex flex-col sm:flex-row items-center justify-between gap-6 p-6 bg-brand-cream rounded-2xl border border-brand-border">
                   <div className="text-center sm:text-left">

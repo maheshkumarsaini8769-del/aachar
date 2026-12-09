@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
-import { Flame, Sparkles, Heart, ShoppingBag, Eye, Star, ChevronRight, Leaf, Citrus, Zap } from 'lucide-react';
-import { products } from '../../data/products';
-import { useCart } from '../../context/CartContext';
+import React, { useState } from'react';
+import { Flame, Sparkles, Heart, ShoppingBag, Eye, Star, ChevronRight, Leaf, Citrus, Zap } from'lucide-react';
+import { products } from'../../data/products';
+import { useCart } from'../../context/CartContext';
 
 export const TasteProfileFilter = ({ onNavigate, onQuickView }) => {
   const { addToCart } = useCart();
@@ -10,44 +10,44 @@ export const TasteProfileFilter = ({ onNavigate, onQuickView }) => {
 
   const TASTE_PROFILES = [
     {
-      id: 'spicy',
-      title: 'Spicy & Fiery',
-      hindi: 'Fiery & Spiced',
+      id:'spicy',
+      title:'Spicy & Fiery',
+      hindi:'Fiery & Spiced',
       icon: Flame,
-      iconColor: 'text-rose-500',
-      desc: 'Bold Banarasi spices, sun-cured red chillies, and sharp cold-pressed mustard punch.',
+      iconColor:'text-rose-500',
+      desc:'Bold Banarasi spices, sun-cured red chillies, and sharp cold-pressed mustard punch.',
       meter: { tanginess: 65, spice: 95, crunch: 85, aroma: 98 },
-      productIds: ['lal-mirch-bharwa', 'garlic-lahsun', 'green-mirch-classic', 'chatpata-aam']
+      productIds: ['lal-mirch-bharwa','garlic-lahsun','green-mirch-classic','chatpata-aam']
     },
     {
-      id: 'tangy',
-      title: 'Tangy & Zesty',
-      hindi: 'Tangy & Zesty',
+      id:'tangy',
+      title:'Tangy & Zesty',
+      hindi:'Tangy & Zesty',
       icon: Citrus,
-      iconColor: 'text-amber-500',
-      desc: 'Sour Ramkela green mangoes and Kagzi lemons soaked in yellow mustard and rock salt.',
+      iconColor:'text-amber-500',
+      desc:'Sour Ramkela green mangoes and Kagzi lemons soaked in yellow mustard and rock salt.',
       meter: { tanginess: 95, spice: 60, crunch: 90, aroma: 85 },
-      productIds: ['aam-classic', 'kairi-aam', 'rajasthani-aam', 'hari-mirch-rai']
+      productIds: ['aam-classic','kairi-aam','rajasthani-aam','hari-mirch-rai']
     },
     {
-      id: 'sweet-sour',
-      title: 'Sweet & Tangy',
-      hindi: 'Sweet & Tangy',
+      id:'sweet-sour',
+      title:'Sweet & Tangy',
+      hindi:'Sweet & Tangy',
       icon: Heart,
-      iconColor: 'text-orange-400',
-      desc: 'Natural raw organic jaggery & dates gently cooked with lemon and mango shreds.',
+      iconColor:'text-orange-400',
+      desc:'Natural raw organic jaggery & dates gently cooked with lemon and mango shreds.',
       meter: { tanginess: 75, spice: 30, crunch: 80, aroma: 80 },
-      productIds: ['nimbu-khatta-meetha', 'meethi-aam', 'nimbu-meetha', 'holi-chatpata-duo']
+      productIds: ['nimbu-khatta-meetha','meethi-aam','nimbu-meetha','holi-chatpata-duo']
     },
     {
-      id: 'digestive',
-      title: 'Herbal & Digestive',
-      hindi: 'Digestive & Mild',
+      id:'digestive',
+      title:'Herbal & Digestive',
+      hindi:'Digestive & Mild',
       icon: Leaf,
-      iconColor: 'text-emerald-500',
-      desc: 'Infused with pure compounded asafoetida (hing), roasted carom seeds & fenugreek. Perfect with every meal.',
+      iconColor:'text-emerald-500',
+      desc:'Infused with pure compounded asafoetida (hing), roasted carom seeds & fenugreek. Perfect with every meal.',
       meter: { tanginess: 70, spice: 45, crunch: 80, aroma: 92 },
-      productIds: ['gunda-lesua-achar', 'methi-aam', 'nimbu-masaledar', 'mix-pachranga']
+      productIds: ['gunda-lesua-achar','methi-aam','nimbu-masaledar','mix-pachranga']
     }
   ];
 
@@ -57,7 +57,7 @@ export const TasteProfileFilter = ({ onNavigate, onQuickView }) => {
     .filter(Boolean);
 
   const handleQuickAdd = (product) => {
-    addToCart(product, product.packSizes?.[1]?.size || product.packSizes?.[0]?.size || '500 g', 1);
+    addToCart(product, product.packSizes?.[1]?.size || product.packSizes?.[0]?.size ||'500 g', 1);
     setAddedToast(product.name);
     setTimeout(() => setAddedToast(null), 2500);
   };
@@ -100,16 +100,16 @@ export const TasteProfileFilter = ({ onNavigate, onQuickView }) => {
                 onClick={() => setActiveTaste(t.id)}
                 className={`p-4 rounded-2xl border-2 text-left transition-all ${
                   activeTaste === t.id
-                    ? 'border-brand-brown bg-gradient-to-br from-[#2D1810] to-[#43251A] text-white shadow-md transform -translate-y-0.5'
-                    : 'border-brand-border bg-white text-brand-brown hover:border-amber-400 hover:bg-amber-50/40'
+                    ?'border-brand-brown bg-gradient-to-br from-[#2D1810] to-[#43251A] text-white shadow-md transform -translate-y-0.5'
+                    :'border-brand-border bg-white text-brand-brown hover:border-amber-400 hover:bg-amber-50/40'
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
-                  <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${activeTaste === t.id ? 'bg-white/10' : 'bg-amber-50'}`}>
-                    <IconComp className={`w-5 h-5 ${activeTaste === t.id ? 'text-amber-300' : t.iconColor}`} />
+                  <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${activeTaste === t.id ?'bg-white/10':'bg-amber-50'}`}>
+                    <IconComp className={`w-5 h-5 ${activeTaste === t.id ?'text-amber-300': t.iconColor}`} />
                   </div>
                   <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                    activeTaste === t.id ? 'bg-amber-400 text-brand-brown' : 'bg-brand-cream text-brand-brownMuted'
+                    activeTaste === t.id ?'bg-amber-400 text-brand-brown':'bg-brand-cream text-brand-brownMuted'
                   }`}>
                     {t.hindi}
                   </span>
@@ -192,12 +192,12 @@ export const TasteProfileFilter = ({ onNavigate, onQuickView }) => {
                   className="cursor-pointer relative overflow-hidden rounded-2xl bg-brand-cream aspect-square mb-3 border border-brand-border/60"
                 >
                   <img
-                    src={p.image || '/images/products/marusthali-mango-jar.jpg'}
+                    src={p.image ||'/images/products/marusthali-mango-jar.jpg'}
                     alt={p.name}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                   <div className="absolute top-2.5 left-2.5 bg-[#2D1810] text-amber-200 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow-2xs">
-                    {p.spiceLevel || 'Authentic'}
+                    {p.spiceLevel ||'Authentic'}
                   </div>
                 </div>
 

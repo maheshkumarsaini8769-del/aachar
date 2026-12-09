@@ -1,7 +1,7 @@
-import React from 'react';
-import { RotateCcw, Filter } from 'lucide-react';
-import { categories } from '../../data/categories';
-import { products } from '../../data/products';
+import React from'react';
+import { RotateCcw, Filter } from'lucide-react';
+import { categories } from'../../data/categories';
+import { products } from'../../data/products';
 
 export const ProductFilters = ({
   selectedCategories,
@@ -52,7 +52,7 @@ export const ProductFilters = ({
     }
   };
 
-  const availableCats = categories.filter(c => c.id !== 'all');
+  const availableCats = categories.filter(c => c.id !=='all');
 
   return (
     <div className="bg-white p-5 rounded-2xl border border-brand-border space-y-6 shadow-xs">
@@ -187,7 +187,7 @@ export const ProductFilters = ({
           Pack Size
         </h4>
         <div className="space-y-2">
-          {['250 g', '500 g', '1 kg'].map(size => (
+          {['250 g','500 g','1 kg'].map(size => (
             <label
               key={size}
               className="flex items-center gap-2 text-xs text-brand-brown cursor-pointer hover:text-brand-green"
@@ -211,9 +211,9 @@ export const ProductFilters = ({
         </h4>
         <div className="space-y-2">
           {[
-            { level: 'Mild', emoji: '🌱' },
-            { level: 'Medium', emoji: '🌶️' },
-            { level: 'Spicy', emoji: '🔥' }
+            { level:'Mild', emoji:''},
+            { level:'Medium', emoji:''},
+            { level:'Spicy', emoji:''}
           ].map(({ level, emoji }) => (
             <label
               key={level}
@@ -244,9 +244,9 @@ export const ProductFilters = ({
                 checked={selectedAvailability.includes('in-stock')}
                 onChange={() => {
                   if (selectedAvailability.includes('in-stock')) {
-                    setSelectedAvailability(selectedAvailability.filter(a => a !== 'in-stock'));
+                    setSelectedAvailability(selectedAvailability.filter(a => a !=='in-stock'));
                   } else {
-                    setSelectedAvailability([...selectedAvailability, 'in-stock']);
+                    setSelectedAvailability([...selectedAvailability,'in-stock']);
                   }
                 }}
                 className="rounded border-brand-border text-brand-green focus:ring-brand-green w-3.5 h-3.5"

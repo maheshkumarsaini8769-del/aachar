@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect } from'react';
 import { 
   Sparkles, 
   X, 
@@ -15,50 +15,50 @@ import {
   Minimize2,
   CheckCircle2,
   ShoppingBag
-} from 'lucide-react';
-import { products } from '../../data/products';
-import { useCart } from '../../context/CartContext';
+} from'lucide-react';
+import { products } from'../../data/products';
+import { useCart } from'../../context/CartContext';
 
 const SUGGESTED_QUESTIONS = [
   {
-    iconType: 'flame',
-    text: 'Best pickle for daily parathas & dal?',
-    reply: 'Our #1 bestseller is the **Classic Ramkela Mango Pickle**! Prepared with raw mangoes, sendha namak, and pure cold-pressed mustard oil, it offers the perfect authentic Rajasthani taste.',
-    target: 'product-detail',
-    targetParams: { productId: 'aam-classic' },
-    targetLabel: 'View Classic Mango'
+    iconType:'flame',
+    text:'Best pickle for daily parathas & dal?',
+    reply:'Our #1 bestseller is the **Classic Ramkela Mango Pickle**! Prepared with raw mangoes, sendha namak, and pure cold-pressed mustard oil, it offers the perfect authentic Rajasthani taste.',
+    target:'product-detail',
+    targetParams: { productId:'aam-classic'},
+    targetLabel:'View Classic Mango'
   },
   {
-    iconType: 'sparkles',
-    text: 'Which pickle is best for digestion?',
-    reply: 'Go for our **Traditional Sweet & Tangy Lemon Pickle**! Made with thin-skinned Kagzi lemons and sun-cured with digestive ajwain, rock salt, and roasted cumin. It has zero oil and is soothing for daily digestion.',
-    target: 'product-detail',
-    targetParams: { productId: 'nimbu-khatta-meetha' },
-    targetLabel: 'View Lemon Pickle'
+    iconType:'sparkles',
+    text:'Which pickle is best for digestion?',
+    reply:'Go for our **Traditional Sweet & Tangy Lemon Pickle**! Made with thin-skinned Kagzi lemons and sun-cured with digestive ajwain, rock salt, and roasted cumin. It has zero oil and is soothing for daily digestion.',
+    target:'product-detail',
+    targetParams: { productId:'nimbu-khatta-meetha'},
+    targetLabel:'View Lemon Pickle'
   },
   {
-    iconType: 'award',
-    text: 'Show me something fiery & bold!',
-    reply: 'You will love our famous **Stuffed Banarasi Red Chilli Pickle (Bharwa Lal Mirch)**! Plump red chillies packed with tangy dry amchur, yellow mustard seeds, and stone-ground spices.',
-    target: 'product-detail',
-    targetParams: { productId: 'lal-mirch-bharwa' },
-    targetLabel: 'View Red Chilli Pickle'
+    iconType:'award',
+    text:'Show me something fiery & bold!',
+    reply:'You will love our famous **Stuffed Banarasi Red Chilli Pickle (Bharwa Lal Mirch)**! Plump red chillies packed with tangy dry amchur, yellow mustard seeds, and stone-ground spices.',
+    target:'product-detail',
+    targetParams: { productId:'lal-mirch-bharwa'},
+    targetLabel:'View Red Chilli Pickle'
   },
   {
-    iconType: 'gift',
-    text: 'Recommend a gift hamper / combo box',
-    reply: 'Our **Craft Your Custom Combo Box** lets you pick any 2, 3, or 4 of our freshest handcrafted pickle jars in a heritage crate with a personalized message note!',
-    target: 'combo-builder',
+    iconType:'gift',
+    text:'Recommend a gift hamper / combo box',
+    reply:'Our **Craft Your Custom Combo Box** lets you pick any 2, 3, or 4 of our freshest handcrafted pickle jars in a heritage crate with a personalized message note!',
+    target:'combo-builder',
     targetParams: {},
-    targetLabel: 'Build Custom Combo'
+    targetLabel:'Build Custom Combo'
   },
   {
-    iconType: 'shield',
-    text: 'Is your pickle 100% preservative-free?',
-    reply: 'Yes! We use strictly zero synthetic vinegar (acetic acid) and zero artificial chemical preservatives (like sodium benzoate). Only natural Rajasthani sun-curing, cold-pressed mustard oil, and sendha namak preserve our pickles for 12+ months.',
-    target: 'our-story',
+    iconType:'shield',
+    text:'Is your pickle 100% preservative-free?',
+    reply:'Yes! We use strictly zero synthetic vinegar (acetic acid) and zero artificial chemical preservatives (like sodium benzoate). Only natural Rajasthani sun-curing, cold-pressed mustard oil, and sendha namak preserve our pickles for 12+ months.',
+    target:'our-story',
     targetParams: {},
-    targetLabel: 'Read Our Story'
+    targetLabel:'Read Our Story'
   }
 ];
 
@@ -68,10 +68,10 @@ export const AiAssistantWidget = ({ onNavigate }) => {
   const [isExpanded, setIsExpanded] = useState(false);
   const [messages, setMessages] = useState([
     {
-      id: 'welcome',
-      sender: 'ai',
-      text: "Namaste! 🙏 I am your **Marusthali Taste AI** assistant. Ask me anything about spice levels, healthy oil, food pairings, or personalized pickle recommendations!",
-      timestamp: 'Just now'
+      id:'welcome',
+      sender:'ai',
+      text: "Namaste! I am your **Marusthali Taste AI** assistant. Ask me anything about spice levels, healthy oil, food pairings, or personalized pickle recommendations!",
+      timestamp:'Just now'
     }
   ]);
   const [inputValue, setInputValue] = useState('');
@@ -82,7 +82,7 @@ export const AiAssistantWidget = ({ onNavigate }) => {
   // Auto-scroll on new message
   useEffect(() => {
     if (isOpen) {
-      chatBottomRef.current?.scrollIntoView({ behavior: 'smooth' });
+      chatBottomRef.current?.scrollIntoView({ behavior:'smooth'});
     }
   }, [messages, isOpen, isTyping]);
 
@@ -109,9 +109,9 @@ export const AiAssistantWidget = ({ onNavigate }) => {
     const userMessageId = `user-${Date.now()}`;
     const userMsg = {
       id: userMessageId,
-      sender: 'user',
+      sender:'user',
       text,
-      timestamp: 'Just now'
+      timestamp:'Just now'
     };
 
     setMessages(prev => [...prev, userMsg]);
@@ -126,41 +126,41 @@ export const AiAssistantWidget = ({ onNavigate }) => {
       const lower = text.toLowerCase();
       if (lower.includes('mango') || lower.includes('aam') || lower.includes('kairi')) {
         replyText = "For mango lovers, we have 4 authentic varieties: **Classic Mango**, **Crisp Green Kairi**, **Punjabi Dhaba Mango**, and **Royal Marwari Mango**! Sun-cooked to perfection.";
-        action = { target: 'category', targetParams: { categoryId: 'mango' }, label: 'Explore Mango Pickles' };
+        action = { target:'category', targetParams: { categoryId:'mango'}, label:'Explore Mango Pickles'};
       } else if (lower.includes('lemon') || lower.includes('nimbu') || lower.includes('digest') || lower.includes('pet') || lower.includes('acidity')) {
         replyText = "Our **Kagzi Lemon Pickle (Nimbu Ka Achar)** is 100% oil-free, sun-cooked with digestive ajwain, roasted jeera, and rock salt. Excellent for digestion after everyday meals!";
-        action = { target: 'product-detail', targetParams: { productId: 'nimbu-khatta-meetha' }, label: 'View Lemon Pickle' };
+        action = { target:'product-detail', targetParams: { productId:'nimbu-khatta-meetha'}, label:'View Lemon Pickle'};
       } else if (lower.includes('chilli') || lower.includes('mirch') || lower.includes('spicy') || lower.includes('hot') || lower.includes('teekha')) {
         replyText = "Craving authentic spice? Try our **Stuffed Banarasi Red Chilli** or **Tangy Chatpata Mango**! Packed with whole spices and cold-pressed mustard oil.";
-        action = { target: 'category', targetParams: { categoryId: 'mirchi' }, label: 'View Chilli Pickles' };
+        action = { target:'category', targetParams: { categoryId:'mirchi'}, label:'View Chilli Pickles'};
       } else if (lower.includes('garlic') || lower.includes('lahsun') || lower.includes('lasun')) {
         replyText = "Our **Desi Lahsun Ka Achar** is made with unpeeled small desi garlic cloves soaked in yellow mustard and cold-pressed oil—great for immunity and rich flavor!";
-        action = { target: 'category', targetParams: { categoryId: 'garlic' }, label: 'View Garlic Pickle' };
+        action = { target:'category', targetParams: { categoryId:'garlic'}, label:'View Garlic Pickle'};
       } else if (lower.includes('jain') || lower.includes('no onion') || lower.includes('satvik')) {
         replyText = "We have dedicated **Jain-Satvik Pickles** prepared without onion, garlic, or root vegetables in pure separate ceramic vessels!";
-        action = { target: 'category', targetParams: { categoryId: 'jain' }, label: 'View Jain Pickles' };
+        action = { target:'category', targetParams: { categoryId:'jain'}, label:'View Jain Pickles'};
       } else if (lower.includes('gift') || lower.includes('combo') || lower.includes('box') || lower.includes('hamper') || lower.includes('pack')) {
         replyText = "Check out our **Craft Your Custom Combo Box**! You can handpick any 2, 3, or 4 jars with complimentary gift packaging and an optional personal greeting note.";
-        action = { target: 'combo-builder', targetParams: {}, label: 'Open Custom Box Studio' };
+        action = { target:'combo-builder', targetParams: {}, label:'Open Custom Box Studio'};
       } else if (lower.includes('oil') || lower.includes('preservative') || lower.includes('pure') || lower.includes('natural') || lower.includes('chemical')) {
         replyText = "We use **100% pure cold-pressed kachi ghani mustard oil** and natural solar fermentation over 21 days. Absolutely zero artificial preservatives, synthetic vinegar, or food coloring!";
-        action = { target: 'our-story', targetParams: {}, label: 'How We Make It' };
+        action = { target:'our-story', targetParams: {}, label:'How We Make It'};
       } else if (lower.includes('ship') || lower.includes('delivery') || lower.includes('track') || lower.includes('order')) {
         replyText = "We ship to over 28,000+ pin codes across India with 5-ply shockproof honeycomb cushioning for zero breakage. Delivery usually takes 3–5 days!";
-        action = { target: 'account', targetParams: { tab: 'orders' }, label: 'Track Your Order' };
+        action = { target:'account', targetParams: { tab:'orders'}, label:'Track Your Order'};
       } else if (lower.includes('price') || lower.includes('rate') || lower.includes('cost') || lower.includes('offer')) {
         replyText = "Our single jars start at ₹199 (250g) and ₹279 (500g). Plus, get **FREE Pan-India Shipping** on orders above ₹499 and extra discounts on our Combo Boxes!";
-        action = { target: 'all-products', targetParams: {}, label: 'Browse All Prices' };
+        action = { target:'all-products', targetParams: {}, label:'Browse All Prices'};
       }
 
       setMessages(prev => [
         ...prev,
         {
           id: `ai-${Date.now()}`,
-          sender: 'ai',
+          sender:'ai',
           text: replyText,
           action,
-          timestamp: 'Just now'
+          timestamp:'Just now'
         }
       ]);
       setIsTyping(false);
@@ -170,9 +170,9 @@ export const AiAssistantWidget = ({ onNavigate }) => {
   const handleSuggestedClick = (item) => {
     const userMsg = {
       id: `user-${Date.now()}`,
-      sender: 'user',
+      sender:'user',
       text: item.text,
-      timestamp: 'Just now'
+      timestamp:'Just now'
     };
     setMessages(prev => [...prev, userMsg]);
     setIsTyping(true);
@@ -182,14 +182,14 @@ export const AiAssistantWidget = ({ onNavigate }) => {
         ...prev,
         {
           id: `ai-${Date.now()}`,
-          sender: 'ai',
+          sender:'ai',
           text: item.reply,
           action: {
             target: item.target,
             targetParams: item.targetParams,
             label: item.targetLabel
           },
-          timestamp: 'Just now'
+          timestamp:'Just now'
         }
       ]);
       setIsTyping(false);
@@ -206,21 +206,21 @@ export const AiAssistantWidget = ({ onNavigate }) => {
   const handleResetChat = () => {
     setMessages([
       {
-        id: 'welcome',
-        sender: 'ai',
-        text: "Namaste! 🙏 Chat has been reset. How can I help you choose the finest artisanal pickle today?",
-        timestamp: 'Just now'
+        id:'welcome',
+        sender:'ai',
+        text: "Namaste! Chat has been reset. How can I help you choose the finest artisanal pickle today?",
+        timestamp:'Just now'
       }
     ]);
   };
 
   const renderSuggestedIcon = (type) => {
     switch (type) {
-      case 'flame': return <Flame className="w-3.5 h-3.5 text-amber-500 shrink-0" />;
-      case 'sparkles': return <Sparkles className="w-3.5 h-3.5 text-yellow-500 shrink-0" />;
-      case 'award': return <Award className="w-3.5 h-3.5 text-rose-500 shrink-0" />;
-      case 'gift': return <Gift className="w-3.5 h-3.5 text-emerald-500 shrink-0" />;
-      case 'shield': return <ShieldCheck className="w-3.5 h-3.5 text-blue-500 shrink-0" />;
+      case'flame': return <Flame className="w-3.5 h-3.5 text-amber-500 shrink-0" />;
+      case'sparkles': return <Sparkles className="w-3.5 h-3.5 text-yellow-500 shrink-0" />;
+      case'award': return <Award className="w-3.5 h-3.5 text-rose-500 shrink-0" />;
+      case'gift': return <Gift className="w-3.5 h-3.5 text-emerald-500 shrink-0" />;
+      case'shield': return <ShieldCheck className="w-3.5 h-3.5 text-blue-500 shrink-0" />;
       default: return <Sparkles className="w-3.5 h-3.5 text-amber-500 shrink-0" />;
     }
   };
@@ -231,8 +231,8 @@ export const AiAssistantWidget = ({ onNavigate }) => {
       <div 
         className={`fixed bottom-20 lg:bottom-6 right-4 sm:right-6 z-40 flex items-center gap-3 transition-all duration-300 ${
           isCartOpen 
-            ? 'opacity-0 pointer-events-none scale-75 translate-y-6 invisible' 
-            : 'opacity-100 scale-100 translate-y-0 visible'
+            ?'opacity-0 pointer-events-none scale-75 translate-y-6 invisible'
+            :'opacity-100 scale-100 translate-y-0 visible'
         }`}
       >
         
@@ -284,8 +284,8 @@ export const AiAssistantWidget = ({ onNavigate }) => {
                 'bottom-0 left-0 right-0 sm:left-auto sm:right-6 sm:bottom-24 w-full sm:w-[450px] md:w-[480px] rounded-t-3xl sm:rounded-3xl'
               }
               ${isExpanded 
-                ? 'h-[92vh] sm:h-[680px] sm:w-[580px]' 
-                : 'h-[85vh] sm:h-[580px] max-h-[88vh] sm:max-h-[620px]'
+                ?'h-[92vh] sm:h-[680px] sm:w-[580px]'
+                :'h-[85vh] sm:h-[580px] max-h-[88vh] sm:max-h-[620px]'
               }
             `}
           >
@@ -326,7 +326,7 @@ export const AiAssistantWidget = ({ onNavigate }) => {
                 <button
                   onClick={() => setIsExpanded(!isExpanded)}
                   className="hidden sm:inline-flex p-1.5 rounded-xl text-[#C2B29F] hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
-                  title={isExpanded ? 'Collapse' : 'Expand'}
+                  title={isExpanded ?'Collapse':'Expand'}
                 >
                   {isExpanded ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
                 </button>
@@ -348,14 +348,14 @@ export const AiAssistantWidget = ({ onNavigate }) => {
                 <div
                   key={msg.id}
                   className={`flex flex-col ${
-                    msg.sender === 'user' ? 'items-end' : 'items-start'
+                    msg.sender ==='user'?'items-end':'items-start'
                   }`}
                 >
                   <div
                     className={`max-w-[88%] rounded-2xl p-3.5 shadow-xs leading-relaxed text-xs sm:text-sm ${
-                      msg.sender === 'user'
-                        ? 'bg-[#2D1810] text-[#FFFDF9] rounded-br-xs'
-                        : 'bg-white text-[#2D1810] border border-[#E8DDCD] rounded-bl-xs'
+                      msg.sender ==='user'
+                        ?'bg-[#2D1810] text-[#FFFDF9] rounded-br-xs'
+                        :'bg-white text-[#2D1810] border border-[#E8DDCD] rounded-bl-xs'
                     }`}
                   >
                     <p className="whitespace-pre-wrap">{msg.text}</p>

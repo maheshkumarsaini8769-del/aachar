@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from'react';
 
 export const NewProductsShowcase = ({ onNavigate }) => {
   const sectionRef = useRef(null);
@@ -34,18 +34,18 @@ export const NewProductsShowcase = ({ onNavigate }) => {
   }, []);
 
   // Smooth scroll-linked transforms matching the 3-can parallax keyframes
-  const leftRotate = -30 + scrollProgress * 40;      // -30deg -> +10deg
+  const leftRotate = -30 + scrollProgress * 40; // -30deg -> +10deg
   const leftY = (0.5 - scrollProgress) * 36;
 
-  const centerRotate = 22 - scrollProgress * 32;     // +22deg -> -10deg
+  const centerRotate = 22 - scrollProgress * 32; // +22deg -> -10deg
   const centerY = (0.5 - scrollProgress) * 28;
 
-  const rightRotate = 28 - scrollProgress * 50;      // +28deg -> -22deg
+  const rightRotate = 28 - scrollProgress * 50; // +28deg -> -22deg
   const rightY = (0.5 - scrollProgress) * 40;
 
   const handleOpenProduct = () => {
     if (onNavigate) {
-      onNavigate('product-detail', { productId: 'aam-classic' });
+      onNavigate('product-detail', { productId:'aam-classic'});
     }
   };
 
@@ -60,7 +60,7 @@ export const NewProductsShowcase = ({ onNavigate }) => {
       <div className="w-full overflow-hidden flex items-center pointer-events-none z-0">
         <div
           className="animate-marquee flex items-center whitespace-nowrap will-change-transform"
-          style={{ animationDuration: '20s' }}
+          style={{ animationDuration:'20s'}}
         >
           {[0, 1, 2, 3].map((idx) => (
             <span
@@ -79,13 +79,13 @@ export const NewProductsShowcase = ({ onNavigate }) => {
         className="absolute z-10 top-[10%] sm:top-[8%] left-[6%] sm:left-[12%] md:left-[15%] w-[82px] sm:w-[125px] md:w-[155px] lg:w-[185px] pointer-events-none will-change-transform"
         style={{
           transform: `translate3d(0, ${leftY}px, 0) rotate(${leftRotate}deg)`,
-          transition: 'transform 0.08s linear'
+          transition:'transform 0.08s linear'
         }}
       >
         <img
           src="/images/products/marusthali-mango-jar-cutout.webp"
           alt="Marusthali Rajasthani Mango Achar Jar"
-          className="w-full h-auto drop-shadow-[0_18px_24px_rgba(45,24,16,0.26)] group-hover:scale-105 transition-transform duration-500"
+          className="w-full h-auto drop-shadow-[0_18px_24px_rgba(31,17,11,0.22)]"
           loading="eager"
           draggable="false"
         />
@@ -96,13 +96,13 @@ export const NewProductsShowcase = ({ onNavigate }) => {
         className="absolute z-20 bottom-[4%] sm:bottom-[3%] md:bottom-[3%] left-[38%] sm:left-[41%] md:left-[42%] w-[96px] sm:w-[140px] md:w-[175px] lg:w-[210px] pointer-events-none will-change-transform"
         style={{
           transform: `translate3d(0, ${centerY}px, 0) rotate(${centerRotate}deg)`,
-          transition: 'transform 0.08s linear'
+          transition:'transform 0.08s linear'
         }}
       >
         <img
           src="/images/products/marusthali-mango-jar-cutout.webp"
           alt="Marusthali Rajasthani Mango Achar 500g"
-          className="w-full h-auto drop-shadow-[0_20px_28px_rgba(45,24,16,0.30)] group-hover:scale-105 transition-transform duration-500"
+          className="w-full h-auto drop-shadow-[0_20px_28px_rgba(31,17,11,0.26)]"
           loading="eager"
           draggable="false"
         />
@@ -113,13 +113,13 @@ export const NewProductsShowcase = ({ onNavigate }) => {
         className="absolute z-10 top-[16%] sm:top-[17%] right-[6%] sm:right-[12%] md:right-[16%] w-[66px] sm:w-[95px] md:w-[120px] lg:w-[145px] pointer-events-none will-change-transform"
         style={{
           transform: `translate3d(0, ${rightY}px, 0) rotate(${rightRotate}deg)`,
-          transition: 'transform 0.08s linear'
+          transition:'transform 0.08s linear'
         }}
       >
         <img
           src="/images/products/marusthali-mango-jar-cutout.webp"
           alt="Marusthali Achar Sun Dried Mango Pickle"
-          className="w-full h-auto drop-shadow-[0_16px_22px_rgba(45,24,16,0.24)] group-hover:scale-105 transition-transform duration-500"
+          className="w-full h-auto drop-shadow-[0_16px_22px_rgba(31,17,11,0.20)]"
           loading="eager"
           draggable="false"
         />

@@ -1,33 +1,33 @@
-import React, { useState } from 'react';
-import { Sparkles, Gift, CheckCircle2, ShoppingBag, Truck, ShieldCheck, Heart, Star } from 'lucide-react';
-import { useCart } from '../../context/CartContext';
+import React, { useState } from'react';
+import { Sparkles, Gift, CheckCircle2, ShoppingBag, Truck, ShieldCheck, Heart, Star } from'lucide-react';
+import { useCart } from'../../context/CartContext';
 
 export const SamplerBoxSection = ({ onNavigate }) => {
   const { addToCart } = useCart();
   const [addedToast, setAddedToast] = useState(false);
 
   const samplerProduct = {
-    id: 'heritage-sampler-box-4',
-    name: 'Marusthali Achar 4-Jar Tasting Box',
-    hindiName: 'Marusthali Achar 4-Mini Jar Tasting Crate',
-    categoryName: 'Sampler Box',
+    id:'heritage-sampler-box-4',
+    name:'Marusthali Achar 4-Jar Tasting Box',
+    hindiName:'Marusthali Achar 4-Mini Jar Tasting Crate',
+    categoryName:'Sampler Box',
     price: 349,
     mrp: 449,
-    image: '/images/products/festive-special-pack.jpg',
-    packSizes: [{ size: '4 x 100g Jars', price: 349, mrp: 449 }]
+    image:'/images/products/festive-special-pack.jpg',
+    packSizes: [{ size:'4 x 100g Jars', price: 349, mrp: 449 }]
   };
 
   const handleAddSampler = () => {
-    addToCart(samplerProduct, '4 x 100g Jars', 1);
+    addToCart(samplerProduct,'4 x 100g Jars', 1);
     setAddedToast(true);
     setTimeout(() => setAddedToast(false), 3000);
   };
 
   const jars = [
-    { name: '1. Classic Ramkela Mango', desc: 'Sun-Cured Tart Raw Mango', badge: 'Flagship' },
-    { name: '2. Stuffed Banarasi Red Chilli', desc: 'Sun-Cured Whole Red Chilli', badge: 'Hot & Spicy' },
-    { name: '3. Country Garlic Pickle', desc: 'Whole Garlic Cloves in Mustard Oil', badge: 'Rich Aroma' },
-    { name: '4. Sweet & Tangy Lemon', desc: 'Sun-Cured Digestive Lemon', badge: 'Digestive' }
+    { name:'1. Classic Ramkela Mango', desc:'Sun-Cured Tart Raw Mango', badge:'Flagship'},
+    { name:'2. Stuffed Banarasi Red Chilli', desc:'Sun-Cured Whole Red Chilli', badge:'Hot & Spicy'},
+    { name:'3. Country Garlic Pickle', desc:'Whole Garlic Cloves in Mustard Oil', badge:'Rich Aroma'},
+    { name:'4. Sweet & Tangy Lemon', desc:'Sun-Cured Digestive Lemon', badge:'Digestive'}
   ];
 
   return (
@@ -109,7 +109,7 @@ export const SamplerBoxSection = ({ onNavigate }) => {
               {jars.map((j, idx) => (
                 <div key={idx} className="bg-white/5 border border-white/10 rounded-2xl p-3 flex items-start gap-3 hover:bg-white/10 transition-colors">
                   <div className="w-8 h-8 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center font-bold text-xs shrink-0 border border-amber-400/30">
-                    🏺
+                    
                   </div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5">

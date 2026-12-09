@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState } from'react';
 import { 
   MapPin, 
   Mail, 
@@ -10,8 +10,8 @@ import {
   Briefcase,
   Gift,
   HelpCircle
-} from 'lucide-react';
-import { BrandLogo } from './BrandLogo';
+} from'lucide-react';
+import { BrandLogo } from'./BrandLogo';
 
 export const Footer = ({ onNavigate }) => {
   // Mobile accordion state for sections
@@ -26,32 +26,32 @@ export const Footer = ({ onNavigate }) => {
   };
 
   const popularSearches = [
-    { label: 'Pickles', action: () => onNavigate('all-products') },
-    { label: 'Achar', action: () => onNavigate('all-products') },
-    { label: 'Pickle Without Onion And Garlic (Jain)', action: () => onNavigate('category', { categoryId: 'jain' }) },
-    { label: 'Mango Pickle', action: () => onNavigate('category', { categoryId: 'mango' }) },
-    { label: 'Aam Ka Achar', action: () => onNavigate('product-detail', { productId: 'aam-classic' }) },
-    { label: 'Kairi Ka Achar', action: () => onNavigate('product-detail', { productId: 'kairi-aam' }) },
-    { label: 'Sweet Mango Pickle', action: () => onNavigate('product-detail', { productId: 'meethi-aam' }) },
-    { label: 'Dry Mango Pickle', action: () => onNavigate('category', { categoryId: 'mango' }) },
-    { label: 'Nimbu Ka Achar', action: () => onNavigate('category', { categoryId: 'nimbu' }) },
-    { label: 'Lemon Pickle', action: () => onNavigate('category', { categoryId: 'nimbu' }) },
-    { label: 'Sweet Lemon Pickle', action: () => onNavigate('product-detail', { productId: 'nimbu-khatta-meetha' }) },
-    { label: 'Kala Nimbu Achar', action: () => onNavigate('category', { categoryId: 'nimbu' }) },
-    { label: 'Hari Mirch Ka Achar', action: () => onNavigate('category', { categoryId: 'green-mirch' }) },
-    { label: 'Red Chilli Pickle', action: () => onNavigate('category', { categoryId: 'mirchi' }) },
-    { label: 'Lal Mirch Ka Achar', action: () => onNavigate('product-detail', { productId: 'lal-mirch-bharwa' }) },
-    { label: 'Rajasthani Mirchi Achar', action: () => onNavigate('category', { categoryId: 'mirchi' }) },
-    { label: 'Garlic Pickle', action: () => onNavigate('category', { categoryId: 'garlic' }) },
-    { label: 'Desi Lahsun Ka Achar', action: () => onNavigate('product-detail', { productId: 'garlic-lahsun' }) },
-    { label: 'Mixed Pickle', action: () => onNavigate('category', { categoryId: 'mixed' }) },
-    { label: 'Pachranga Achar', action: () => onNavigate('product-detail', { productId: 'mix-pachranga' }) },
-    { label: 'Ker Sangri Pickle', action: () => onNavigate('category', { categoryId: 'heritage' }) },
-    { label: 'Gunda Lesua Achar', action: () => onNavigate('category', { categoryId: 'heritage' }) },
-    { label: 'Custom Combo Box', action: () => onNavigate('combo-builder') },
-    { label: 'Festive Gift Hampers', action: () => onNavigate('festive') },
-    { label: 'Mustard Oil Pickles', action: () => onNavigate('all-products') },
-    { label: 'Zero Preservative Achar', action: () => onNavigate('our-story') }
+    { label:'Pickles', action: () => onNavigate('all-products') },
+    { label:'Achar', action: () => onNavigate('all-products') },
+    { label:'Pickle Without Onion And Garlic (Jain)', action: () => onNavigate('category', { categoryId:'jain'}) },
+    { label:'Mango Pickle', action: () => onNavigate('category', { categoryId:'mango'}) },
+    { label:'Aam Ka Achar', action: () => onNavigate('product-detail', { productId:'aam-classic'}) },
+    { label:'Kairi Ka Achar', action: () => onNavigate('product-detail', { productId:'kairi-aam'}) },
+    { label:'Sweet Mango Pickle', action: () => onNavigate('product-detail', { productId:'meethi-aam'}) },
+    { label:'Dry Mango Pickle', action: () => onNavigate('category', { categoryId:'mango'}) },
+    { label:'Nimbu Ka Achar', action: () => onNavigate('category', { categoryId:'nimbu'}) },
+    { label:'Lemon Pickle', action: () => onNavigate('category', { categoryId:'nimbu'}) },
+    { label:'Sweet Lemon Pickle', action: () => onNavigate('product-detail', { productId:'nimbu-khatta-meetha'}) },
+    { label:'Kala Nimbu Achar', action: () => onNavigate('category', { categoryId:'nimbu'}) },
+    { label:'Hari Mirch Ka Achar', action: () => onNavigate('category', { categoryId:'green-mirch'}) },
+    { label:'Red Chilli Pickle', action: () => onNavigate('category', { categoryId:'mirchi'}) },
+    { label:'Lal Mirch Ka Achar', action: () => onNavigate('product-detail', { productId:'lal-mirch-bharwa'}) },
+    { label:'Rajasthani Mirchi Achar', action: () => onNavigate('category', { categoryId:'mirchi'}) },
+    { label:'Garlic Pickle', action: () => onNavigate('category', { categoryId:'garlic'}) },
+    { label:'Desi Lahsun Ka Achar', action: () => onNavigate('product-detail', { productId:'garlic-lahsun'}) },
+    { label:'Mixed Pickle', action: () => onNavigate('category', { categoryId:'mixed'}) },
+    { label:'Pachranga Achar', action: () => onNavigate('product-detail', { productId:'mix-pachranga'}) },
+    { label:'Ker Sangri Pickle', action: () => onNavigate('category', { categoryId:'heritage'}) },
+    { label:'Gunda Lesua Achar', action: () => onNavigate('category', { categoryId:'heritage'}) },
+    { label:'Custom Combo Box', action: () => onNavigate('combo-builder') },
+    { label:'Festive Gift Hampers', action: () => onNavigate('festive') },
+    { label:'Mustard Oil Pickles', action: () => onNavigate('all-products') },
+    { label:'Zero Preservative Achar', action: () => onNavigate('our-story') }
   ];
 
   return (
@@ -284,10 +284,10 @@ export const Footer = ({ onNavigate }) => {
                 <h3 className="font-extrabold text-xs sm:text-sm uppercase tracking-widest text-[#FFFDF9]">
                   SHOP
                 </h3>
-                <ChevronDown className={`w-4 h-4 md:hidden text-[#E5A855] transition-transform ${openSections.shop ? 'rotate-180' : ''}`} />
+                <ChevronDown className={`w-4 h-4 md:hidden text-[#E5A855] transition-transform ${openSections.shop ?'rotate-180':''}`} />
               </button>
               
-              <ul className={`space-y-2.5 text-xs sm:text-[13px] text-[#D9C8B4] ${openSections.shop ? 'block' : 'hidden md:block'}`}>
+              <ul className={`space-y-2.5 text-xs sm:text-[13px] text-[#D9C8B4] ${openSections.shop ?'block':'hidden md:block'}`}>
                 <li>
                   <button onClick={() => onNavigate('all-products')} className="hover:text-white hover:underline transition-colors text-left cursor-pointer">
                     Homemade Pickles
@@ -299,27 +299,27 @@ export const Footer = ({ onNavigate }) => {
                   </button>
                 </li>
                 <li>
-                  <button onClick={() => onNavigate('category', { categoryId: 'mirchi' })} className="hover:text-white hover:underline transition-colors text-left cursor-pointer">
+                  <button onClick={() => onNavigate('category', { categoryId:'mirchi'})} className="hover:text-white hover:underline transition-colors text-left cursor-pointer">
                     Spicy Pickles
                   </button>
                 </li>
                 <li>
-                  <button onClick={() => onNavigate('category', { categoryId: 'nimbu' })} className="hover:text-white hover:underline transition-colors text-left cursor-pointer">
+                  <button onClick={() => onNavigate('category', { categoryId:'nimbu'})} className="hover:text-white hover:underline transition-colors text-left cursor-pointer">
                     Tangy Pickles
                   </button>
                 </li>
                 <li>
-                  <button onClick={() => onNavigate('product-detail', { productId: 'meethi-aam' })} className="hover:text-white hover:underline transition-colors text-left cursor-pointer">
+                  <button onClick={() => onNavigate('product-detail', { productId:'meethi-aam'})} className="hover:text-white hover:underline transition-colors text-left cursor-pointer">
                     Sweet Pickles
                   </button>
                 </li>
                 <li>
-                  <button onClick={() => onNavigate('category', { categoryId: 'mango' })} className="hover:text-white hover:underline transition-colors text-left cursor-pointer">
+                  <button onClick={() => onNavigate('category', { categoryId:'mango'})} className="hover:text-white hover:underline transition-colors text-left cursor-pointer">
                     Mango Pickles
                   </button>
                 </li>
                 <li>
-                  <button onClick={() => onNavigate('category', { categoryId: 'garlic' })} className="hover:text-white hover:underline transition-colors text-left cursor-pointer">
+                  <button onClick={() => onNavigate('category', { categoryId:'garlic'})} className="hover:text-white hover:underline transition-colors text-left cursor-pointer">
                     Oil Free & Garlic
                   </button>
                 </li>
@@ -337,27 +337,27 @@ export const Footer = ({ onNavigate }) => {
                 <h3 className="font-extrabold text-xs sm:text-sm uppercase tracking-widest text-[#FFFDF9]">
                   POLICIES
                 </h3>
-                <ChevronDown className={`w-4 h-4 md:hidden text-[#E5A855] transition-transform ${openSections.policies ? 'rotate-180' : ''}`} />
+                <ChevronDown className={`w-4 h-4 md:hidden text-[#E5A855] transition-transform ${openSections.policies ?'rotate-180':''}`} />
               </button>
               
-              <ul className={`space-y-2.5 text-xs sm:text-[13px] text-[#D9C8B4] ${openSections.policies ? 'block' : 'hidden md:block'}`}>
+              <ul className={`space-y-2.5 text-xs sm:text-[13px] text-[#D9C8B4] ${openSections.policies ?'block':'hidden md:block'}`}>
                 <li>
-                  <button onClick={() => onNavigate('policy', { policyType: 'terms' })} className="hover:text-white hover:underline transition-colors text-left cursor-pointer">
+                  <button onClick={() => onNavigate('policy', { policyType:'terms'})} className="hover:text-white hover:underline transition-colors text-left cursor-pointer">
                     Terms and Conditions
                   </button>
                 </li>
                 <li>
-                  <button onClick={() => onNavigate('policy', { policyType: 'privacy' })} className="hover:text-white hover:underline transition-colors text-left cursor-pointer">
+                  <button onClick={() => onNavigate('policy', { policyType:'privacy'})} className="hover:text-white hover:underline transition-colors text-left cursor-pointer">
                     Privacy Policies
                   </button>
                 </li>
                 <li>
-                  <button onClick={() => onNavigate('policy', { policyType: 'returns' })} className="hover:text-white hover:underline transition-colors text-left cursor-pointer">
+                  <button onClick={() => onNavigate('policy', { policyType:'returns'})} className="hover:text-white hover:underline transition-colors text-left cursor-pointer">
                     Cancellation and Refund
                   </button>
                 </li>
                 <li>
-                  <button onClick={() => onNavigate('policy', { policyType: 'shipping' })} className="hover:text-white hover:underline transition-colors text-left cursor-pointer">
+                  <button onClick={() => onNavigate('policy', { policyType:'shipping'})} className="hover:text-white hover:underline transition-colors text-left cursor-pointer">
                     Shipping and Exchange
                   </button>
                 </li>
@@ -421,79 +421,14 @@ export const Footer = ({ onNavigate }) => {
 
           </div>
 
-          {/* ========================================================================= */}
-          {/* 3. POPULAR SEARCHES (Dense Keyword Cloud Separated by Pipes |) */}
-          {/* ========================================================================= */}
-          <div className="mt-12 pt-8 border-t border-[#382316] space-y-3">
-            <h4 className="text-[11px] font-black uppercase tracking-widest text-[#FFFDF9] flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-[#E5A855]" />
-              <span>POPULAR SEARCHES</span>
-            </h4>
-
-            <div className="text-[11px] sm:text-xs leading-relaxed text-[#B8A796]">
-              {popularSearches.map((item, idx) => (
-                <React.Fragment key={idx}>
-                  <button
-                    onClick={item.action}
-                    className="hover:text-white hover:underline inline-block transition-colors cursor-pointer py-0.5"
-                  >
-                    {item.label}
-                  </button>
-                  {idx < popularSearches.length - 1 && (
-                    <span className="mx-2 text-[#4E3424]">|</span>
-                  )}
-                </React.Fragment>
-              ))}
-            </div>
-          </div>
-
         </div>
       </div>
 
       {/* ========================================================================= */}
-      {/* 4. FLIPKART-STYLE BOTTOM UTILITY & PAYMENT BAR */}
+      {/* 4. BOTTOM COPYRIGHT & PAYMENT BAR                                         */}
       {/* ========================================================================= */}
-      <div className="bg-[#121212] text-[#E0E0E0] py-4 sm:py-5 px-4 sm:px-6 lg:px-8 border-t border-[#262626]">
+      <div className="bg-[#121212] text-[#E0E0E0] pt-4 pb-24 lg:py-5 px-4 sm:px-6 lg:px-8 border-t border-[#262626]">
         <div className="max-w-[1360px] mx-auto flex flex-col xl:flex-row items-center justify-between gap-4 sm:gap-6 text-xs sm:text-[13px]">
-          
-          {/* Quick Utility Links (Flipkart style with amber/gold icons) */}
-          <div className="flex items-center flex-wrap justify-center gap-x-6 sm:gap-x-8 gap-y-3 font-medium text-white/90">
-            {/* Become a Seller */}
-            <button 
-              onClick={() => onNavigate('contact')}
-              className="inline-flex items-center gap-2 hover:text-[#FFB800] transition-colors group cursor-pointer"
-            >
-              <Briefcase className="w-4 h-4 text-[#FFB800] shrink-0 group-hover:scale-110 transition-transform" />
-              <span>Become a Seller</span>
-            </button>
-
-            {/* Advertise */}
-            <button 
-              onClick={() => onNavigate('contact')}
-              className="inline-flex items-center gap-2 hover:text-[#FFB800] transition-colors group cursor-pointer"
-            >
-              <Sparkles className="w-4 h-4 text-[#FFB800] shrink-0 group-hover:scale-110 transition-transform" />
-              <span>Advertise</span>
-            </button>
-
-            {/* Gift Cards */}
-            <button 
-              onClick={() => onNavigate('festive')}
-              className="inline-flex items-center gap-2 hover:text-[#FFB800] transition-colors group cursor-pointer"
-            >
-              <Gift className="w-4 h-4 text-[#FFB800] shrink-0 group-hover:scale-110 transition-transform" />
-              <span>Gift Cards</span>
-            </button>
-
-            {/* Help Center */}
-            <button 
-              onClick={() => onNavigate('contact')}
-              className="inline-flex items-center gap-2 hover:text-[#FFB800] transition-colors group cursor-pointer"
-            >
-              <HelpCircle className="w-4 h-4 text-[#FFB800] shrink-0 group-hover:scale-110 transition-transform" />
-              <span>Help Center</span>
-            </button>
-          </div>
 
           {/* Copyright notice (Flipkart style) */}
           <div className="text-stone-300 text-xs text-center xl:text-left whitespace-nowrap">

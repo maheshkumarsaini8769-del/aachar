@@ -1,9 +1,9 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef } from'react';
 
 /**
  * Reusable shimmering placeholder box
  */
-export const SkeletonShimmer = ({ className = '', style = {} }) => (
+export const SkeletonShimmer = ({ className ='', style = {} }) => (
   <div 
     className={`relative overflow-hidden bg-[#EFE7DA]/70 rounded-xl before:absolute before:inset-0 before:-translate-x-full before:animate-[shimmer_1.8s_infinite] before:bg-gradient-to-r before:from-transparent before:via-white/60 before:to-transparent ${className}`}
     style={style}
@@ -47,7 +47,7 @@ export const ProductCardSkeleton = () => (
 /**
  * Full Page Skeleton for Suspense fallback on route navigation
  */
-export const PageSkeletonLoader = ({ title = 'Loading handcrafted pickles...' }) => (
+export const PageSkeletonLoader = ({ title ='Loading handcrafted pickles...'}) => (
   <div className="min-h-screen max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 animate-fade-in">
     {/* Breadcrumbs Skeleton */}
     <div className="flex items-center gap-2">
@@ -85,7 +85,7 @@ export const PageSkeletonLoader = ({ title = 'Loading handcrafted pickles...' })
 /**
  * Section Skeleton Loader for below-the-fold home page sections
  */
-export const SectionSkeletonLoader = ({ height = '320px', label = 'Loading section...' }) => (
+export const SectionSkeletonLoader = ({ height ='320px', label ='Loading section...'}) => (
   <div 
     className="w-full max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-8"
     style={{ minHeight: height }}
@@ -107,13 +107,13 @@ export const SectionSkeletonLoader = ({ height = '320px', label = 'Loading secti
  * DeferredSection: High-performance IntersectionObserver wrapper
  * Keeps initial bundle tiny and renders heavy components only when near viewport
  */
-export const DeferredSection = ({ children, fallbackHeight = '340px', label }) => {
+export const DeferredSection = ({ children, fallbackHeight ='340px', label }) => {
   const [isInView, setIsInView] = useState(false);
   const containerRef = useRef(null);
 
   useEffect(() => {
     // If IntersectionObserver is not supported, render immediately
-    if (typeof window === 'undefined' || !('IntersectionObserver' in window)) {
+    if (typeof window ==='undefined'|| !('IntersectionObserver'in window)) {
       setIsInView(true);
       return;
     }
@@ -128,7 +128,7 @@ export const DeferredSection = ({ children, fallbackHeight = '340px', label }) =
         });
       },
       {
-        rootMargin: '250px 0px', // Pre-fetch 250px before user reaches the section
+        rootMargin:'250px 0px', // Pre-fetch 250px before user reaches the section
         threshold: 0.01
       }
     );

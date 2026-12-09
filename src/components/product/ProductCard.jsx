@@ -1,7 +1,7 @@
-import React, { useState, useEffect, useRef, useMemo } from 'react';
-import { Heart, Star, ShoppingBag, Eye, Check, ChevronLeft, ChevronRight, Leaf, Flame } from 'lucide-react';
-import { useCart } from '../../context/CartContext';
-import { useWishlist } from '../../context/WishlistContext';
+import React, { useState, useEffect, useRef, useMemo } from'react';
+import { Heart, Star, ShoppingBag, Eye, Check, ChevronLeft, ChevronRight, Leaf, Flame } from'lucide-react';
+import { useCart } from'../../context/CartContext';
+import { useWishlist } from'../../context/WishlistContext';
 
 export const ProductCard = ({ product, onNavigate, onQuickView, activePriceRange }) => {
   const { addToCart } = useCart();
@@ -10,7 +10,7 @@ export const ProductCard = ({ product, onNavigate, onQuickView, activePriceRange
   const [selectedSize, setSelectedSize] = useState(() => {
     return product.packSizes && product.packSizes.length > 0 
       ? product.packSizes[1]?.size || product.packSizes[0].size 
-      : '500 g';
+      :'500 g';
   });
 
   // When a price range filter (e.g. ₹100-₹200, ₹200-₹300, ₹300-₹500) is active, auto-select the matching pack size
@@ -61,7 +61,7 @@ export const ProductCard = ({ product, onNavigate, onQuickView, activePriceRange
   const [isSwiping, setIsSwiping] = useState(false);
   const [dragOffset, setDragOffset] = useState(0);
 
-  const currentImg = galleryImages[activeImgIdx] || galleryImages[0] || '';
+  const currentImg = galleryImages[activeImgIdx] || galleryImages[0] ||'';
 
   // Gesture refs for 1-finger mobile touch & 2-finger laptop touchpad scroll
   const touchStartX = useRef(null);
@@ -158,7 +158,7 @@ export const ProductCard = ({ product, onNavigate, onQuickView, activePriceRange
 
   const handleAddToCart = (e) => {
     e.stopPropagation();
-    const spiceText = selectedSpice === 'Low' ? 'Mild' : selectedSpice;
+    const spiceText = selectedSpice ==='Low'?'Mild': selectedSpice;
     addToCart(product, selectedSize, 1, `Spice: ${spiceText}`);
     setAddedAnim(true);
     setTimeout(() => setAddedAnim(false), 1200);
@@ -184,27 +184,27 @@ export const ProductCard = ({ product, onNavigate, onQuickView, activePriceRange
   const isFavorited = isInWishlist(product.id);
 
   const getBadgeStyle = () => {
-    if (product.badge === 'Bestseller' || product.badgeType === 'bestseller') {
-      return 'bg-gradient-to-r from-amber-700 via-amber-600 to-amber-700 text-amber-50 border-amber-400/60 shadow-amber-950/20';
+    if (product.badge ==='Bestseller'|| product.badgeType ==='bestseller') {
+      return'bg-[#2D1810]/90 text-[#F5A623] border-[#4A2B1E]';
     }
-    if (product.badge === 'Spicy' || product.badgeType === 'spicy') {
-      return 'bg-gradient-to-r from-red-700 via-rose-700 to-red-800 text-rose-50 border-rose-400/60 shadow-rose-950/20';
+    if (product.badge ==='Spicy'|| product.badgeType ==='spicy') {
+      return'bg-[#8B1E1E]/90 text-white border-[#731818]';
     }
-    if (product.badge === 'New' || product.badgeType === 'new') {
-      return 'bg-gradient-to-r from-emerald-800 via-emerald-700 to-emerald-800 text-emerald-50 border-emerald-400/60 shadow-emerald-950/20';
+    if (product.badge ==='New'|| product.badgeType ==='new') {
+      return'bg-[#1E5631]/90 text-white border-[#174326]';
     }
-    return 'bg-gradient-to-r from-amber-700 to-yellow-700 text-amber-50 border-amber-300/60';
+    return'bg-[#2D1810]/90 text-[#FAF4E6] border-[#4A2B1E]';
   };
 
   const spiceDetails = {
-    Low: { label: 'Mild', color: 'text-[#8C5E35]', chilis: '🌶️' },
-    Medium: { label: 'Medium', color: 'text-[#8C4309]', chilis: '🌶️🌶️' },
-    Spicy: { label: 'Spicy', color: 'text-[#B91C1C]', chilis: '🌶️🌶️🌶️' }
+    Low: { label:'Mild', level: 1 },
+    Medium: { label:'Medium', level: 2 },
+    Spicy: { label:'Spicy', level: 3 }
   };
 
   const handleSpiceCycle = (e) => {
     e.stopPropagation();
-    const cycle = ['Medium', 'Spicy', 'Low'];
+    const cycle = ['Medium','Spicy','Low'];
     const next = cycle[(cycle.indexOf(selectedSpice) + 1) % cycle.length];
     setSelectedSpice(next);
   };
@@ -214,39 +214,34 @@ export const ProductCard = ({ product, onNavigate, onQuickView, activePriceRange
   return (
     <div 
       onClick={handleCardClick}
-      className="group bg-gradient-to-b from-[#FFFDF9] via-[#FAF4E6] to-[#F5EAD6] rounded-t-[32px] sm:rounded-t-[38px] rounded-b-2xl sm:rounded-b-3xl border-2 border-[#D8BE95] hover:border-[#C59A3F] shadow-[0_8px_24px_rgba(45,24,16,0.08)] hover:shadow-[0_22px_44px_rgba(45,24,16,0.18)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col cursor-pointer relative overflow-hidden"
+      className="group bg-[#FFFDF9] rounded-2xl border border-[#E2D6C3] hover:border-[#B45309] transition-colors duration-200 flex flex-col cursor-pointer relative overflow-hidden"
     >
-      {/* Decorative Antique Corner Studs */}
-      <span className="absolute top-2 left-2 text-[9px] text-[#C59A3F]/60 select-none pointer-events-none">✦</span>
-      <span className="absolute top-2 right-2 text-[9px] text-[#C59A3F]/60 select-none pointer-events-none">✦</span>
-
-      {/* Product Image Stage with Organic Wave Line Divider at Bottom */}
+      {/* Product Image Stage with Signature Wave Divider */}
       <div 
         onClick={handleImageTap}
         onWheel={handleWheel}
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
-        className="relative aspect-square w-full bg-gradient-to-b from-[#EFE3CF] via-[#E5D4BC] to-[#DBC5A8] overflow-hidden flex items-center justify-center p-2.5 sm:p-3 select-none touch-pan-y rounded-t-[30px] sm:rounded-t-[36px]"
+        className="relative aspect-square w-full bg-[#EFE6D8] overflow-hidden flex items-center justify-center p-2.5 sm:p-3 select-none touch-pan-y"
       >
-        {/* Arched Inner Picture Frame */}
+        {/* Inner Picture Frame */}
         <div 
-          className="w-full h-full relative rounded-t-[24px] sm:rounded-t-[28px] rounded-b-xl overflow-hidden shadow-sm border border-[#D5C2A5]/70"
+          className="w-full h-full relative rounded-xl overflow-hidden border border-[#D8CBB8]"
           style={{
             transform: dragOffset ? `translateX(${dragOffset}px)` : undefined,
-            transition: isSwiping ? 'none' : 'transform 0.3s ease-out'
+            transition: isSwiping ?'none':'transform 0.3s ease-out'
           }}
         >
           <img 
             src={currentImg} 
             alt={`${product.name} - View ${activeImgIdx + 1}`} 
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out will-change-transform" 
+            className="w-full h-full object-cover" 
             loading="lazy"
             decoding="async"
             draggable={false}
           />
-          {/* Subtle bottom gradient vignette */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent pointer-events-none" />
         </div>
 
         {/* Left / Right Subtle Chevrons on Hover (Desktop) */}
@@ -256,7 +251,7 @@ export const ProductCard = ({ product, onNavigate, onQuickView, activePriceRange
               type="button"
               onClick={handlePrevImg}
               aria-label="Previous image"
-              className="hidden sm:flex absolute left-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-white/95 hover:bg-white text-[#2D1810] items-center justify-center shadow-xs opacity-0 group-hover:opacity-100 transition-opacity z-10 border border-amber-300"
+              className="hidden sm:flex absolute left-4 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-white/95 hover:bg-white text-[#2D1810] items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-10 border border-[#D8CBB8]"
             >
               <ChevronLeft className="w-3.5 h-3.5" />
             </button>
@@ -264,110 +259,71 @@ export const ProductCard = ({ product, onNavigate, onQuickView, activePriceRange
               type="button"
               onClick={handleNextImg}
               aria-label="Next image"
-              className="hidden sm:flex absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-white/95 hover:bg-white text-[#2D1810] items-center justify-center shadow-xs opacity-0 group-hover:opacity-100 transition-opacity z-10 border border-amber-300"
+              className="hidden sm:flex absolute right-4 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-white/95 hover:bg-white text-[#2D1810] items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-10 border border-[#D8CBB8]"
             >
               <ChevronRight className="w-3.5 h-3.5" />
             </button>
           </>
         )}
 
-        {/* Top Badge */}
-        <div className="absolute top-2.5 sm:top-3 left-2.5 sm:left-3 flex flex-col gap-1 z-10 pointer-events-none">
-          {product.badge && (
-            <span className={`text-[9px] sm:text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full border shadow-sm backdrop-blur-xs flex items-center gap-1 ${getBadgeStyle()}`}>
-              <span>★ {product.badge}</span>
-            </span>
-          )}
-        </div>
-
         {/* Wishlist Button */}
         <button
           onClick={handleWishlist}
-          className={`absolute top-2.5 sm:top-3 right-2.5 sm:right-3 w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-all z-10 shadow-xs backdrop-blur-xs ${
+          className={`absolute top-4 right-4 w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-colors z-10 backdrop-blur-xs ${
             isFavorited 
-              ? 'bg-rose-50 text-rose-600 border border-rose-300 scale-105' 
-              : 'bg-white/95 text-[#2D1810] hover:text-rose-600 hover:bg-white border border-amber-300/80 hover:scale-105'
+              ?'bg-rose-50 text-rose-600 border border-rose-300'
+              :'bg-white/95 text-[#2D1810] hover:text-rose-600 hover:bg-white border border-[#D8CBB8]'
           }`}
-          title={isFavorited ? 'Remove from Wishlist' : 'Add to Wishlist'}
+          title={isFavorited ?'Remove from Wishlist':'Add to Wishlist'}
         >
-          <Heart className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${isFavorited ? 'fill-current text-rose-600' : ''}`} />
+          <Heart className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${isFavorited ?'fill-current text-rose-600':''}`} />
         </button>
-
-        {/* Stamp Tag on Image */}
-        <div className="absolute bottom-4 left-2.5 pointer-events-none z-10 flex items-center gap-1 bg-[#1A0C06]/85 backdrop-blur-xs text-[#FBBF24] text-xs font-semibold px-2.5 py-0.5 rounded-full border border-amber-500/40 shadow-xs">
-          <span>🏺 Mustard Oil • Sun Aged</span>
-        </div>
-
-        {/* Slide Indicator Dots */}
-        {galleryImages.length > 1 && (
-          <div 
-            onClick={(e) => e.stopPropagation()}
-            className="absolute bottom-4 right-2.5 flex items-center gap-1 z-10 bg-black/55 backdrop-blur-xs px-2 py-1 rounded-full"
-          >
-            {galleryImages.map((_, idx) => (
-              <button
-                key={idx}
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setActiveImgIdx(idx);
-                }}
-                aria-label={`View image ${idx + 1}`}
-                className={`rounded-full transition-all ${
-                  activeImgIdx === idx
-                    ? 'w-3 h-1.5 bg-[#FBBF24]'
-                    : 'w-1.5 h-1.5 bg-white/75 hover:bg-white'
-                }`}
-              />
-            ))}
-          </div>
-        )}
 
         {/* Quick View Button on Hover */}
         {onQuickView && (
           <button
             onClick={(e) => { e.stopPropagation(); onQuickView(product); }}
-            className="absolute bottom-9 left-1/2 -translate-x-1/2 bg-white/95 hover:bg-white text-[#2D1810] text-xs font-bold py-1.5 px-3.5 rounded-full opacity-0 group-hover:opacity-100 transition-all duration-200 shadow-md flex items-center gap-1.5 border border-amber-400 z-10 whitespace-nowrap"
+            className="hidden sm:flex absolute bottom-11 left-1/2 -translate-x-1/2 bg-white/95 hover:bg-white text-[#2D1810] text-xs font-medium py-1.5 px-3 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 items-center gap-1.5 border border-[#D8CBB8] z-10 whitespace-nowrap"
           >
             <Eye className="w-3.5 h-3.5 text-[#1E5631]" /> Quick View
           </button>
         )}
 
-        {/* Signature Layered Wave Line Transition (Curved line style like the footer wave) */}
+        {/* Signature Layered Wave Line Transition */}
         <div className="absolute -bottom-0.5 inset-x-0 overflow-hidden leading-none z-10 pointer-events-none">
-          <svg className="w-full h-3.5 sm:h-4 text-[#FAF4E6] fill-current block" viewBox="0 0 300 20" preserveAspectRatio="none">
-            <path d="M0,6 C75,18 150,2 225,12 C265,17 285,5 300,8 L300,20 L0,20 Z" fill="#D9C2A3" opacity="0.4" />
+          <svg className="w-full h-3 sm:h-3.5 text-[#FFFDF9] fill-current block" viewBox="0 0 300 20" preserveAspectRatio="none">
+            <path d="M0,6 C75,18 150,2 225,12 C265,17 285,5 300,8 L300,20 L0,20 Z" fill="#E2D6C3" opacity="0.45" />
             <path d="M0,9 C70,1 145,17 215,8 C260,3 285,14 300,9 L300,20 L0,20 Z" fill="currentColor" />
           </svg>
         </div>
       </div>
 
       {/* Product Content Details */}
-      <div className="p-3 sm:p-4 flex-1 flex flex-col justify-between space-y-2.5">
+      <div className="p-3.5 sm:p-4 flex-1 flex flex-col justify-between space-y-3">
         <div>
           {/* Origin Tag & Star Rating */}
           <div className="flex items-center justify-between gap-1 text-xs mb-1">
-            <span className="font-bold text-[#8C5E35] uppercase tracking-wider text-xs truncate">
-              {product.categoryName || 'Sikar • Sun-Cured'}
+            <span className="font-medium text-[#8C5E35] truncate">
+              {product.categoryName ||'Sikar • Sun-Cured'}
             </span>
-            <div className="flex items-center gap-1 text-amber-950 bg-amber-100/80 border border-amber-300/80 px-2 py-0.5 rounded-full font-bold text-xs shrink-0 shadow-2xs">
-              <Star className="w-3 h-3 text-amber-600 fill-current" />
+            <div className="flex items-center gap-1 text-[#2D1810] font-medium text-xs shrink-0 tabular-nums">
+              <Star className="w-3.5 h-3.5 text-[#D97706] fill-current" />
               <span>{product.rating}</span>
-              <span className="text-xs text-[#8C5E35] font-medium">
+              <span className="text-[#8C7A6B]">
                 ({product.reviewCount > 999 ? `${(product.reviewCount/1000).toFixed(1)}k` : product.reviewCount})
               </span>
             </div>
           </div>
 
           {/* Title */}
-          <h3 className="font-serif font-bold text-base sm:text-lg text-[#231209] group-hover:text-[#B45309] transition-colors line-clamp-1 leading-snug">
+          <h3 className="font-serif font-semibold text-base sm:text-lg text-[#1F110B] group-hover:text-[#9A4707] transition-colors line-clamp-1 leading-snug">
             {product.name}
           </h3>
         </div>
 
         {/* Pack Size Segmented Dial */}
         {product.packSizes && product.packSizes.length > 1 && (
-          <div className="bg-[#EFE2CE] p-1 rounded-xl border border-[#DFC4A2] flex items-center gap-1 shadow-inner">
+          <div className="bg-[#FAF4E6] p-1 rounded-xl border border-[#E2D6C3] flex items-center gap-1">
             {product.packSizes.map(p => {
               const isSel = selectedSize === p.size;
               return (
@@ -375,10 +331,10 @@ export const ProductCard = ({ product, onNavigate, onQuickView, activePriceRange
                   key={p.size}
                   type="button"
                   onClick={(e) => { e.stopPropagation(); setSelectedSize(p.size); }}
-                  className={`flex-1 py-1 rounded-lg text-[10px] sm:text-xs font-black transition-all cursor-pointer text-center ${
+                  className={`flex-1 py-1 rounded-lg text-[11px] sm:text-xs font-medium transition-colors cursor-pointer text-center tabular-nums ${
                     isSel
-                      ? 'bg-[#2A1408] text-[#FBBF24] shadow-xs'
-                      : 'text-[#5C4535] hover:text-[#2A1408]'
+                      ?'bg-[#2D1810] text-white'
+                      :'text-[#5A493F] hover:text-[#1F110B]'
                   }`}
                 >
                   {p.size}
@@ -388,74 +344,70 @@ export const ProductCard = ({ product, onNavigate, onQuickView, activePriceRange
           </div>
         )}
 
-        {/* Interactive Single-Tap Spice Indicator Strip (Exact design matching user reference) */}
+        {/* Interactive Single-Tap Spice Indicator Strip */}
         <div 
           onClick={handleSpiceCycle}
-          className="flex items-center justify-between px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl sm:rounded-2xl border border-[#F5D096] bg-[#FFFDF5] hover:bg-[#FFF9EA] cursor-pointer transition-all shadow-2xs active:scale-[0.98] group/spice select-none"
+          className="flex items-center justify-between gap-1 px-2 sm:px-3 py-1.5 rounded-xl border border-[#E2D6C3] bg-[#FAF4E6]/60 hover:bg-[#FAF4E6] cursor-pointer transition-colors select-none overflow-hidden"
           title="Click to change spice level"
         >
           <div className="flex items-center gap-1 min-w-0 flex-nowrap">
-            <Flame className="w-3.5 h-3.5 text-[#B45309] shrink-0" />
-            <span className="text-[10px] sm:text-xs font-black text-[#2A1408] whitespace-nowrap">Spice:</span>
-            <span className="text-[10px] sm:text-xs font-black text-[#8C4309] whitespace-nowrap">
+            <Flame className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#9A4707] shrink-0" />
+            <span className="text-[11px] sm:text-xs font-medium text-[#5A493F] whitespace-nowrap hidden sm:inline">Spice:</span>
+            <span className="text-[11px] sm:text-xs font-semibold text-[#1F110B] whitespace-nowrap truncate">
               {currentSpice.label}
             </span>
-            <span className="text-[10px] sm:text-xs tracking-tighter whitespace-nowrap inline-flex items-center">
-              {currentSpice.chilis}
+            <span className="inline-flex items-center gap-0.5 ml-0.5 shrink-0" aria-hidden="true">
+              {[1, 2, 3].map((dot) => (
+                <span
+                  key={dot}
+                  className={`w-1.5 h-1.5 rounded-full ${
+                    dot <= currentSpice.level ?'bg-[#B45309]':'bg-[#D8CBB8]'
+                  }`}
+                />
+              ))}
             </span>
           </div>
-          <span className="text-[9px] sm:text-[10px] font-black text-[#8C4309] uppercase tracking-wider underline hover:text-[#5C2B04] group-hover/spice:text-[#5C2B04] transition-colors shrink-0 whitespace-nowrap ml-1">
-            <span className="hidden sm:inline">CHANGE </span>↻
+          <span className="text-[10px] sm:text-[11px] font-medium text-[#8C5E35] hover:text-[#1F110B] transition-colors shrink-0 whitespace-nowrap">
+            Change
           </span>
         </div>
 
-        {/* Price & Add to Cart Section with Decorative Curved Stitch Divider */}
-        <div className="pt-1.5 relative">
-          {/* Decorative Wave Stitch Line Divider (Inspired by Footer Curve Accent) */}
-          <div className="w-full flex items-center justify-center gap-2 mb-2">
-            <svg className="flex-1 h-2 text-[#DFC4A2]" viewBox="0 0 120 8" fill="none" preserveAspectRatio="none">
-              <path d="M0,4 Q30,8 60,4 T120,4" stroke="currentColor" strokeWidth="1.2" strokeDasharray="4 3" />
-            </svg>
-            <span className="text-[8px] text-[#B45309] select-none font-serif">✦</span>
-            <svg className="flex-1 h-2 text-[#DFC4A2]" viewBox="0 0 120 8" fill="none" preserveAspectRatio="none">
-              <path d="M0,4 Q30,0 60,4 T120,4" stroke="currentColor" strokeWidth="1.2" strokeDasharray="4 3" />
-            </svg>
-          </div>
-
-          <div className="flex items-baseline justify-between mb-2">
-            <div className="flex items-baseline gap-1.5">
-              <span className="text-xl sm:text-2xl font-black text-[#1F110B] font-serif">
+        {/* Price & Add to Cart Section */}
+        <div className="pt-1 relative">
+          <div className="flex items-baseline justify-between mb-2.5">
+            <div className="flex items-baseline gap-1.5 tabular-nums">
+              <span className="text-lg sm:text-xl font-semibold text-[#1F110B]">
                 ₹{currentVariant.price}
               </span>
               {currentVariant.mrp && currentVariant.mrp > currentVariant.price && (
-                <span className="text-xs text-gray-500 line-through font-bold">
+                <span className="text-xs text-[#8C7A6B] line-through font-medium">
                   ₹{currentVariant.mrp}
                 </span>
               )}
             </div>
             {currentVariant.mrp && currentVariant.mrp > currentVariant.price && (
-              <span className="text-[10px] sm:text-xs font-black text-amber-950 bg-amber-100/90 border border-amber-300 px-2 py-0.5 rounded-full">
-                {product.discount || '17% OFF'}
+              <span className="text-[11px] font-medium text-[#1E5631] bg-[#EDF5EF] border border-[#C6DFCD] px-2 py-0.5 rounded-md tabular-nums">
+                {product.discount ||'17% OFF'}
               </span>
             )}
           </div>
 
           <button
             onClick={handleAddToCart}
-            className={`w-full py-2.5 sm:py-3 px-3 rounded-xl sm:rounded-2xl font-black text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-md active:scale-95 cursor-pointer border ${
+            className={`w-full py-2.5 px-3 rounded-xl font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer ${
               addedAnim
-                ? 'bg-[#1E5631] text-white border-emerald-400'
-                : 'bg-gradient-to-r from-[#144525] via-[#1B5E33] to-[#144525] hover:from-[#0E351B] hover:to-[#174F2B] text-white border-[#FBBF24]/50 shadow-emerald-950/25 hover:shadow-lg hover:border-[#FBBF24]'
+                ?'bg-[#174326] text-white'
+                :'bg-[#1E5631] hover:bg-[#174326] text-white'
             }`}
           >
             {addedAnim ? (
               <>
-                <Check className="w-4 h-4 text-emerald-200 stroke-[3]" />
-                <span>Added to Cart!</span>
+                <Check className="w-4 h-4 text-white" />
+                <span>Added to Cart</span>
               </>
             ) : (
               <>
-                <ShoppingBag className="w-4 h-4 text-[#FBBF24]" />
+                <ShoppingBag className="w-4 h-4 text-[#F5A623]" />
                 <span>Add to Cart</span>
               </>
             )}

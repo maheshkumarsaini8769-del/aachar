@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState } from'react';
 import { 
   X, 
   Trash2, 
@@ -10,10 +10,10 @@ import {
   Check, 
   Truck,
   Sparkles
-} from 'lucide-react';
-import { useCart } from '../../context/CartContext';
-import { useAuth } from '../../context/AuthContext';
-import { products } from '../../data/products';
+} from'lucide-react';
+import { useCart } from'../../context/CartContext';
+import { useAuth } from'../../context/AuthContext';
+import { products } from'../../data/products';
 
 export const CartDrawer = ({ onNavigate }) => {
   const { 
@@ -40,10 +40,10 @@ export const CartDrawer = ({ onNavigate }) => {
   const [couponInput, setCouponInput] = useState('');
 
   const AVAILABLE_COUPONS = [
-    { code: 'DESI10', label: '10% OFF', minOrder: 300, desc: 'Min order ₹300' },
-    { code: 'FESTIVE15', label: '15% OFF', minOrder: 500, desc: 'Min order ₹500' },
-    { code: 'FREESHIP', label: 'FREE SHIP', minOrder: 299, desc: 'Min order ₹299' },
-    { code: 'BUY3GET1', label: '25% OFF', minOrder: 600, desc: 'Min order ₹600' }
+    { code:'DESI10', label:'10% OFF', minOrder: 300, desc:'Min order ₹300'},
+    { code:'FESTIVE15', label:'15% OFF', minOrder: 500, desc:'Min order ₹500'},
+    { code:'FREESHIP', label:'FREE SHIP', minOrder: 299, desc:'Min order ₹299'},
+    { code:'BUY3GET1', label:'25% OFF', minOrder: 600, desc:'Min order ₹600'}
   ];
 
   const handleQuickApply = (code) => {
@@ -83,35 +83,29 @@ export const CartDrawer = ({ onNavigate }) => {
         className="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity" 
       />
 
-      {/* Drawer Panel with Luxury Champagne Arch Tile Texture */}
+      {/* Clean Pure-White Cart Drawer */}
       <div 
-        className="relative w-full max-w-md bg-[#FDFBF7] h-full shadow-2xl flex flex-col z-10 border-l border-[#E5D9C5] animate-slide-left overflow-hidden"
-        style={{
-          backgroundImage: `linear-gradient(rgba(255, 252, 245, 0.35), rgba(253, 248, 238, 0.45)), url('/images/wallpapers/wallpaper-10-champagne-tile.jpg')`,
-          backgroundRepeat: 'repeat',
-          backgroundSize: '240px auto',
-          backgroundPosition: 'top center'
-        }}
+        className="relative w-full max-w-md bg-white h-full shadow-2xl flex flex-col z-10 border-l border-gray-200 animate-slide-left overflow-hidden"
       >
         
-        {/* Header with Warm Heritage Border & Logo */}
-        <div className="p-4 bg-white/90 backdrop-blur-md border-b border-[#E8DDCD] flex items-center justify-between z-10 shadow-xs">
+        {/* Header */}
+        <div className="p-4 bg-white border-b border-gray-200 flex items-center justify-between z-10">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-full bg-[#FAF5EC] border border-[#E5D9C5] flex items-center justify-center text-[#B45309] shadow-xs shrink-0">
+            <div className="w-8 h-8 rounded-full bg-gray-100 border border-gray-200 flex items-center justify-center text-[#1F110B] shrink-0">
               <ShoppingBag className="w-4 h-4 text-[#B45309]" />
             </div>
             <div>
-              <h3 className="font-serif text-lg font-black text-[#1F110B] leading-tight">
+              <h3 className="font-serif text-lg font-bold text-[#1F110B] leading-tight">
                 Your Achar Basket
               </h3>
-              <span className="text-xs font-sans font-bold text-[#8C6542]">
-                {cartItems.length} {cartItems.length === 1 ? 'handcrafted item' : 'handcrafted items'}
+              <span className="text-xs font-medium text-gray-500">
+                {cartItems.length} {cartItems.length === 1 ?'item':'items'}
               </span>
             </div>
           </div>
           <button 
             onClick={closeCart}
-            className="p-1.5 text-[#5C3D2E] hover:bg-[#FAF5EC] hover:text-[#1F110B] rounded-full transition-colors cursor-pointer"
+            className="p-1.5 text-gray-500 hover:bg-gray-100 hover:text-[#1F110B] rounded-full transition-colors cursor-pointer"
             aria-label="Close Cart"
           >
             <X className="w-5 h-5" />
@@ -119,44 +113,40 @@ export const CartDrawer = ({ onNavigate }) => {
         </div>
 
         {/* Free Shipping Progress Indicator */}
-        <div className="bg-[#FFFDF9]/95 backdrop-blur-xs px-4 py-2.5 border-b border-[#F0E6D2] z-10 shadow-xs">
-          <div className="flex items-center justify-between text-xs font-bold text-[#78350F] mb-1.5">
+        <div className="bg-gray-50 px-4 py-2.5 border-b border-gray-200 z-10">
+          <div className="flex items-center justify-between text-xs font-semibold text-gray-700 mb-1.5">
             <span className="flex items-center gap-1.5">
-              <Truck className="w-4 h-4 text-[#D97706]" />
+              <Truck className="w-4 h-4 text-[#B45309]" />
               {isFreeShipping ? (
-                <span className="text-[#15803D] font-black">🎉 You unlocked FREE Pan-India Delivery!</span>
+                <span className="text-[#15803D] font-bold">You unlocked FREE Pan-India Delivery!</span>
               ) : (
                 <span>Add <strong className="text-[#B45309]">₹{remainingForFreeShipping}</strong> more for <strong className="text-[#15803D]">FREE Delivery</strong></span>
               )}
             </span>
-            <span className="font-extrabold text-[#B45309]">{freeShippingProgress}%</span>
+            <span className="font-bold text-[#B45309]">{freeShippingProgress}%</span>
           </div>
-          <div className="w-full bg-[#F3EAD9] rounded-full h-2 overflow-hidden shadow-inner">
+          <div className="w-full bg-gray-200 rounded-full h-1.5 overflow-hidden">
             <div 
-              className="bg-gradient-to-r from-[#D97706] to-[#15803D] h-full rounded-full transition-all duration-300"
+              className="bg-[#15803D] h-full rounded-full transition-all duration-300"
               style={{ width: `${freeShippingProgress}%` }}
             />
           </div>
         </div>
 
         {/* Items List */}
-        <div className="flex-1 overflow-y-auto p-4 space-y-3.5 relative z-10">
+        <div className="flex-1 overflow-y-auto p-4 space-y-3 relative z-10 bg-white">
           {cartItems.length === 0 ? (
-            <div className="text-center py-14 space-y-4 bg-white/85 backdrop-blur-xs rounded-2xl p-6 border border-[#E8DDCD] shadow-sm my-4">
-              <div className="w-20 h-20 rounded-full mx-auto flex items-center justify-center shadow-inner overflow-hidden border-2 border-[#D97706]/30 bg-[#FFFDF9]">
-                <img 
-                  src="/images/marusthali-logo.svg" 
-                  alt="Marusthali Achar Logo" 
-                  className="w-14 h-14 object-contain"
-                />
+            <div className="text-center py-14 space-y-4 bg-white rounded-2xl p-6 border border-gray-200 my-4">
+              <div className="w-16 h-16 rounded-full mx-auto flex items-center justify-center border border-gray-200 bg-gray-50">
+                <ShoppingBag className="w-7 h-7 text-[#B45309]" />
               </div>
-              <h4 className="font-serif text-xl font-black text-[#1F110B]">Your basket is empty</h4>
-              <p className="text-xs sm:text-sm text-[#785E4F] max-w-xs mx-auto font-medium leading-relaxed">
-                Explore our sun-cured traditional achar and bring the authentic taste of Dadi's kitchen home!
+              <h4 className="font-serif text-xl font-bold text-[#1F110B]">Your basket is empty</h4>
+              <p className="text-xs sm:text-sm text-gray-500 max-w-xs mx-auto leading-relaxed">
+                Explore our traditional homemade pickles and add your favorites to the cart.
               </p>
               <button
                 onClick={() => { closeCart(); onNavigate('all-products'); }}
-                className="px-6 py-2.5 bg-[#1F110B] hover:bg-[#B45309] text-white rounded-full font-bold text-xs uppercase tracking-wider transition-all shadow-md hover:scale-105 cursor-pointer"
+                className="px-6 py-2.5 bg-[#1F110B] hover:bg-[#B45309] text-white rounded-full font-semibold text-xs uppercase tracking-wider transition-all cursor-pointer"
               >
                 Browse All Achar
               </button>
@@ -165,13 +155,13 @@ export const CartDrawer = ({ onNavigate }) => {
             cartItems.map((item) => (
               <div 
                 key={item.id}
-                className="bg-white/95 backdrop-blur-xs rounded-xl p-3 border border-[#E8DDCD] flex gap-3 shadow-xs hover:border-[#D97706]/60 hover:shadow-md transition-all group"
+                className="bg-white rounded-xl p-3 border border-gray-200 flex gap-3 hover:border-gray-300 transition-all group"
               >
                 {/* Image */}
                 <img 
                   src={item.image} 
                   alt={item.name} 
-                  className="w-18 h-18 sm:w-20 sm:h-20 object-cover rounded-lg border border-[#E8DDCD] bg-[#FAF5EC] shrink-0 group-hover:scale-102 transition-transform" 
+                  className="w-18 h-18 sm:w-20 sm:h-20 object-cover rounded-lg border border-gray-200 bg-gray-50 shrink-0" 
                 />
 
                 {/* Info */}
@@ -189,22 +179,22 @@ export const CartDrawer = ({ onNavigate }) => {
                         <Trash2 className="w-4 h-4" />
                       </button>
                     </div>
-                    <span className="inline-block text-[11px] font-semibold text-[#8C6542] bg-[#FAF5EC] border border-[#EBDCC8] px-2 py-0.5 rounded mt-1">
+                    <span className="inline-block text-[11px] font-medium text-gray-600 bg-gray-100 border border-gray-200 px-2 py-0.5 rounded mt-1">
                       Pack: {item.size}
                     </span>
                     {item.customNote && (
-                      <div className="mt-1 text-[10px] font-bold text-amber-900 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-md leading-snug">
-                        📝 Custom: {item.customNote}
+                      <div className="mt-1 text-[10px] font-semibold text-amber-900 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-md leading-snug">
+                         Custom: {item.customNote}
                       </div>
                     )}
                   </div>
 
                   {/* Quantity & Price */}
                   <div className="flex items-center justify-between mt-2">
-                    <div className="flex items-center border border-[#E0D2BF] rounded-lg bg-[#FAF5EC]">
+                    <div className="flex items-center border border-gray-200 rounded-lg bg-gray-50">
                       <button 
                         onClick={() => updateQuantity(item.id, -1)}
-                        className="p-1 hover:bg-[#EADBCC] text-[#1F110B] rounded-l-lg transition-colors cursor-pointer"
+                        className="p-1 hover:bg-gray-200 text-[#1F110B] rounded-l-lg transition-colors cursor-pointer"
                       >
                         <Minus className="w-3.5 h-3.5" />
                       </button>
@@ -213,7 +203,7 @@ export const CartDrawer = ({ onNavigate }) => {
                       </span>
                       <button 
                         onClick={() => updateQuantity(item.id, 1)}
-                        className="p-1 hover:bg-[#EADBCC] text-[#1F110B] rounded-r-lg transition-colors cursor-pointer"
+                        className="p-1 hover:bg-gray-200 text-[#1F110B] rounded-r-lg transition-colors cursor-pointer"
                       >
                         <Plus className="w-3.5 h-3.5" />
                       </button>
@@ -224,7 +214,7 @@ export const CartDrawer = ({ onNavigate }) => {
                         ₹{item.price * item.quantity}
                       </span>
                       {item.mrp && item.mrp > item.price && (
-                        <span className="block text-[10px] text-stone-400 line-through">
+                        <span className="block text-[10px] text-gray-400 line-through">
                           ₹{item.mrp * item.quantity}
                         </span>
                       )}
@@ -238,15 +228,15 @@ export const CartDrawer = ({ onNavigate }) => {
 
         {/* Footer Summary & Checkout */}
         {cartItems.length > 0 && (
-          <div className="p-4 bg-white/95 backdrop-blur-md border-t border-[#E8DDCD] space-y-3 z-10 shadow-xl">
+          <div className="p-4 bg-white border-t border-gray-200 space-y-3 z-10 shadow-lg">
             
-            {/* Minimal Premium Smooth Coupon Bar */}
+            {/* Coupon Bar */}
             <div className="space-y-1.5 pt-0.5">
               {appliedCoupon ? (
-                <div className="flex items-center justify-between px-3 py-1.5 bg-emerald-50/90 border border-emerald-300/80 rounded-full text-xs shadow-2xs">
+                <div className="flex items-center justify-between px-3 py-1.5 bg-emerald-50 border border-emerald-200 rounded-full text-xs">
                   <div className="flex items-center gap-1.5 text-emerald-900 font-semibold truncate">
                     <Check className="w-3.5 h-3.5 text-emerald-700 stroke-[2.5] shrink-0" />
-                    <span className="font-mono font-black text-emerald-950 text-[11px] bg-emerald-200/70 px-1.5 py-0.2 rounded">
+                    <span className="font-mono font-bold text-emerald-950 text-[11px] bg-emerald-100 px-1.5 py-0.5 rounded">
                       {appliedCoupon.code}
                     </span>
                     <span className="text-[11px] truncate">
@@ -275,21 +265,21 @@ export const CartDrawer = ({ onNavigate }) => {
                   }
                 }
                 return (
-                  <div className="p-2.5 bg-amber-50/95 border border-amber-300/80 rounded-xl text-xs space-y-2 shadow-2xs">
+                  <div className="p-2.5 bg-amber-50 border border-amber-200 rounded-xl text-xs space-y-2">
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-1.5 text-amber-950 font-semibold min-w-0">
                         <Tag className="w-3.5 h-3.5 text-[#B45309] shrink-0" />
-                        <span className="font-mono font-bold text-amber-950 bg-amber-200/70 px-1.5 py-0.5 rounded shrink-0">
+                        <span className="font-mono font-bold text-amber-950 bg-amber-100 px-1.5 py-0.5 rounded shrink-0">
                           {pendingCoupon.code}
                         </span>
-                        <span className="text-[#78350F] truncate">
+                        <span className="text-amber-900 truncate">
                           Add ₹{amountNeeded} more to unlock!
                         </span>
                       </div>
                       <button 
                         type="button"
                         onClick={removeCoupon}
-                        className="text-stone-500 hover:text-red-700 font-semibold shrink-0 cursor-pointer hover:underline"
+                        className="text-gray-500 hover:text-red-700 font-semibold shrink-0 cursor-pointer hover:underline"
                       >
                         Cancel
                       </button>
@@ -300,12 +290,12 @@ export const CartDrawer = ({ onNavigate }) => {
                           <p className="text-xs font-semibold text-[#1F110B] truncate">
                             {bestMatch.product.name} ({bestMatch.pack.size})
                           </p>
-                          <p className="text-xs text-[#6E5246]">₹{bestMatch.pack.price}</p>
+                          <p className="text-xs text-gray-500">₹{bestMatch.pack.price}</p>
                         </div>
                         <button
                           type="button"
                           onClick={() => addToCart(bestMatch.product, bestMatch.pack.size, 1)}
-                          className="px-2.5 py-1 bg-[#2D1810] hover:bg-[#B45309] text-white rounded-lg text-xs font-semibold shrink-0 cursor-pointer transition-colors"
+                          className="px-2.5 py-1 bg-[#1F110B] hover:bg-[#B45309] text-white rounded-lg text-xs font-semibold shrink-0 cursor-pointer transition-colors"
                         >
                           + Add ₹{bestMatch.pack.price}
                         </button>
@@ -316,35 +306,35 @@ export const CartDrawer = ({ onNavigate }) => {
               })() : (
                 <>
                   <form onSubmit={handleApplyCoupon} className="relative flex items-center">
-                    <Tag className="w-3.5 h-3.5 text-[#8C6542] absolute left-3 pointer-events-none" />
+                    <Tag className="w-3.5 h-3.5 text-gray-400 absolute left-3 pointer-events-none" />
                     <input
                       type="text"
                       value={couponInput}
                       onChange={(e) => setCouponInput(e.target.value)}
                       placeholder="Coupon code (e.g. DESI10)"
-                      className="w-full bg-[#FAF6F0] hover:bg-white focus:bg-white border border-[#E2D5C3] focus:border-[#B45309] rounded-full pl-8.5 pr-20 py-1.5 text-xs text-[#1F110B] uppercase font-bold tracking-wider placeholder:normal-case placeholder:font-normal placeholder:tracking-normal placeholder:text-stone-400 focus:outline-none focus:ring-1 focus:ring-[#D97706]/20 transition-all shadow-2xs"
+                      className="w-full bg-gray-50 hover:bg-white focus:bg-white border border-gray-200 focus:border-[#1F110B] rounded-full pl-8.5 pr-20 py-1.5 text-xs text-[#1F110B] uppercase font-bold tracking-wider placeholder:normal-case placeholder:font-normal placeholder:tracking-normal placeholder:text-gray-400 focus:outline-none transition-all"
                     />
                     <button
                       type="submit"
                       disabled={!couponInput.trim()}
-                      className="absolute right-1 px-3 py-1 bg-[#1F110B] hover:bg-[#B45309] disabled:opacity-40 disabled:hover:bg-[#1F110B] text-white rounded-full text-[11px] font-bold transition-all cursor-pointer shadow-2xs"
+                      className="absolute right-1 px-3 py-1 bg-[#1F110B] hover:bg-[#B45309] disabled:opacity-40 text-white rounded-full text-[11px] font-bold transition-all cursor-pointer"
                     >
                       Apply
                     </button>
                   </form>
 
-                  {/* Smooth Micro-Pills (Single Elegant Row) */}
+                  {/* Coupon Micro-Pills */}
                   <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5">
-                    <span className="text-[10px] font-bold text-[#8C6542] shrink-0">Offers:</span>
+                    <span className="text-[10px] font-semibold text-gray-500 shrink-0">Offers:</span>
                     {AVAILABLE_COUPONS.map((c) => (
                       <button
                         key={c.code}
                         type="button"
                         onClick={() => handleQuickApply(c.code)}
-                        className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FAF5EC] hover:bg-[#F3E8D3] border border-[#E5D7C3] hover:border-[#B45309] text-[10px] text-[#2D1810] transition-all cursor-pointer shrink-0 active:scale-95 group shadow-2xs"
+                        className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-gray-50 hover:bg-gray-100 border border-gray-200 hover:border-gray-300 text-[10px] text-[#1F110B] transition-all cursor-pointer shrink-0 active:scale-95"
                       >
-                        <span className="font-mono font-extrabold text-[#92400E] group-hover:text-[#B45309]">{c.code}</span>
-                        <span className="text-[#6D5344] font-medium">({c.label})</span>
+                        <span className="font-mono font-bold text-[#B45309]">{c.code}</span>
+                        <span className="text-gray-500 font-medium">({c.label})</span>
                       </button>
                     ))}
                   </div>
@@ -357,9 +347,9 @@ export const CartDrawer = ({ onNavigate }) => {
             </div>
 
             {/* Calculations Breakdown */}
-            <div className="space-y-1 text-xs text-[#5C3D2E] pt-1">
+            <div className="space-y-1 text-xs text-gray-600 pt-1">
               <div className="flex justify-between">
-                <span className="text-[#8C6542]">Subtotal</span>
+                <span>Subtotal</span>
                 <span className="font-semibold text-[#1F110B]">₹{subtotal}</span>
               </div>
               {discountAmount > 0 && (
@@ -369,12 +359,12 @@ export const CartDrawer = ({ onNavigate }) => {
                 </div>
               )}
               <div className="flex justify-between">
-                <span className="text-[#8C6542]">Shipping</span>
+                <span>Shipping</span>
                 <span className="font-semibold text-[#1F110B]">
                   {shippingFee === 0 ? <span className="text-[#15803D] font-bold">FREE</span> : `₹${shippingFee}`}
                 </span>
               </div>
-              <div className="border-t border-[#E8DDCD] pt-2 flex justify-between text-sm font-bold text-[#1F110B]">
+              <div className="border-t border-gray-200 pt-2 flex justify-between text-sm font-bold text-[#1F110B]">
                 <span>Total Amount</span>
                 <span className="text-base font-extrabold text-[#15803D]">₹{finalTotal}</span>
               </div>
@@ -384,7 +374,7 @@ export const CartDrawer = ({ onNavigate }) => {
             <div className="space-y-2 pt-1">
               <button
                 onClick={handleProceedCheckout}
-                className="w-full bg-gradient-to-r from-[#D97706] to-[#B45309] hover:from-[#B45309] hover:to-[#92400E] text-white py-3 rounded-full font-extrabold text-sm flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all cursor-pointer"
+                className="w-full bg-[#15803D] hover:bg-[#166534] text-white py-3 rounded-full font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer"
               >
                 <span>Proceed to Checkout</span>
                 <ArrowRight className="w-4 h-4" />
@@ -392,7 +382,7 @@ export const CartDrawer = ({ onNavigate }) => {
 
               <button
                 onClick={() => { closeCart(); onNavigate('cart'); }}
-                className="w-full bg-[#FAF5EC] border border-[#E0D2BF] hover:bg-[#F0E6D2] text-[#1F110B] py-2 rounded-full font-bold text-xs transition-colors cursor-pointer"
+                className="w-full bg-white border border-gray-200 hover:bg-gray-50 text-[#1F110B] py-2 rounded-full font-semibold text-xs transition-colors cursor-pointer"
               >
                 View Full Cart Details
               </button>

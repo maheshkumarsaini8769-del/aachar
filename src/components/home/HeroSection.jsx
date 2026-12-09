@@ -1,10 +1,15 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect } from'react';
 import { 
+  ArrowRight,
+  Leaf,
+  Package,
   Pause, 
   Play, 
+  ShieldCheck,
+  Users,
   Volume2, 
   VolumeX
-} from 'lucide-react';
+} from'lucide-react';
 
 export const HeroSection = ({ onNavigate }) => {
   const [isPlayingVideo, setIsPlayingVideo] = useState(false);
@@ -13,11 +18,11 @@ export const HeroSection = ({ onNavigate }) => {
   const [dragOffset, setDragOffset] = useState(0);
   const [isSwiping, setIsSwiping] = useState(false);
   const [isDesktop, setIsDesktop] = useState(() =>
-    typeof window !== 'undefined' ? window.innerWidth >= 768 : true
+    typeof window !=='undefined'? window.innerWidth >= 768 : true
   );
 
   useEffect(() => {
-    if (typeof window === 'undefined' || !window.matchMedia) return;
+    if (typeof window ==='undefined'|| !window.matchMedia) return;
     const mq = window.matchMedia('(min-width: 768px)');
     setIsDesktop(mq.matches);
     const onChange = (e) => setIsDesktop(e.matches);
@@ -41,73 +46,73 @@ export const HeroSection = ({ onNavigate }) => {
   // 4 Curated Slides: 3 Product Slides (tap -> all-products) + 1 Combo Pack Slide (tap -> combo-builder)
   const slides = [
     {
-      id: 'slide-0',
-      tag: 'MARUSTHALI ACHAR • SIKAR RAJASTHAN',
-      title1: 'Authentic Homemade Taste,',
-      title2: 'Delivered to Every Doorstep',
-      desc: 'Traditional Rajasthani homemade pickles, prepared with stone-ground spices, pure mustard oil, and authentic family warmth.',
-      primaryBtn: 'Shop Pickles →',
-      primaryTarget: 'all-products',
-      secondaryBtn: 'Explore Combos',
-      secondaryTarget: 'combo-builder',
-      imageTapTarget: 'all-products',
-      imageTapLabel: 'Tap Image to View All Products →',
-      bgImage: '/images/banners/hero-master-banner.jpg',
-      badge1: '100% Homemade',
-      badge2: 'No Preservatives',
-      badge3: 'Made by Rural Women'
+      id:'slide-0',
+      tag:'Marusthali Achar • Sikar, Rajasthan',
+      title1:'Authentic Homemade Taste,',
+      title2:'Delivered to Every Doorstep',
+      desc:'Traditional Rajasthani homemade pickles, prepared with stone-ground spices, pure mustard oil, and authentic family warmth.',
+      primaryBtn:'Shop Pickles',
+      primaryTarget:'all-products',
+      secondaryBtn:'Explore Combos',
+      secondaryTarget:'combo-builder',
+      imageTapTarget:'all-products',
+      imageTapLabel:'View All Products',
+      bgImage:'/images/hero/hero-1.jpg',
+      badge1:'100% Homemade',
+      badge2:'No Preservatives',
+      badge3:'Made by Rural Women'
     },
     {
-      id: 'slide-1',
-      tag: '100% HOMEMADE & PURE',
-      title1: 'Cherished Family Recipes,',
-      title2: 'Straight from Ceramic Barnis',
-      desc: 'Pure cold-pressed mustard oil, sun-ripened green mangoes, and cherished traditional recipes.',
-      primaryBtn: 'Explore All Pickles →',
-      primaryTarget: 'all-products',
-      secondaryBtn: 'Explore Combos',
-      secondaryTarget: 'combo-builder',
-      imageTapTarget: 'all-products',
-      imageTapLabel: 'Tap Image to View All Products →',
-      bgImage: '/images/banners/hero-slide-barni.jpg',
-      badge1: 'Sun-Cured Ceramic Jar',
-      badge2: 'Zero Chemicals',
-      badge3: 'Village Heritage'
+      id:'slide-1',
+      tag:'100% Homemade & Pure',
+      title1:'Cherished Family Recipes,',
+      title2:'Straight from Ceramic Barnis',
+      desc:'Pure cold-pressed mustard oil, sun-ripened green mangoes, and cherished traditional recipes.',
+      primaryBtn:'Explore All Pickles',
+      primaryTarget:'all-products',
+      secondaryBtn:'Explore Combos',
+      secondaryTarget:'combo-builder',
+      imageTapTarget:'all-products',
+      imageTapLabel:'View All Products',
+      bgImage:'/images/hero/hero-2.jpg',
+      badge1:'Sun-Cured Ceramic Jar',
+      badge2:'Zero Chemicals',
+      badge3:'Village Heritage'
     },
     {
-      id: 'slide-2',
-      tag: 'AUTHENTIC SPICES & SOLAR CURED',
-      title1: 'Stone-Ground Spices,',
-      title2: 'Pure Mustard Oil',
-      desc: 'Zero chemical preservatives, 21-day solar-cured pickles in authentic Banarasi and Ramkela recipes.',
-      primaryBtn: 'Shop All Pickles →',
-      primaryTarget: 'all-products',
-      secondaryBtn: 'Explore Combos',
-      secondaryTarget: 'combo-builder',
-      imageTapTarget: 'all-products',
-      imageTapLabel: 'Tap Image to View All Products →',
-      bgImage: '/images/banners/hero-slide-spices.jpg',
-      badge1: 'Stone-Ground Spices',
-      badge2: 'Cold-Pressed Mustard Oil',
-      badge3: '21-Day Solar Aged'
+      id:'slide-2',
+      tag:'Stone-Ground Spices & Solar Cured',
+      title1:'Stone-Ground Spices,',
+      title2:'Pure Mustard Oil',
+      desc:'Zero chemical preservatives, 21-day solar-cured pickles in authentic Banarasi and Ramkela recipes.',
+      primaryBtn:'Shop All Pickles',
+      primaryTarget:'all-products',
+      secondaryBtn:'Explore Combos',
+      secondaryTarget:'combo-builder',
+      imageTapTarget:'all-products',
+      imageTapLabel:'View All Products',
+      bgImage:'/images/hero/hero-3.jpg',
+      badge1:'Stone-Ground Spices',
+      badge2:'Cold-Pressed Mustard Oil',
+      badge3:'21-Day Solar Aged'
     },
     {
-      id: 'slide-3',
-      tag: 'SPECIAL COMBO PACK OFFER',
-      title1: 'Build Your Own Achar Combo,',
-      title2: 'Pick 2, 3 or 4 Jars & Save 23%',
-      desc: 'Choose your favorite Marusthali Achar glass jar boxes in a custom Combo Pack with free wooden spoon & shockproof packing.',
-      primaryBtn: 'Build Your Combo Pack →',
-      primaryTarget: 'combo-builder',
-      secondaryBtn: 'View All Products',
-      secondaryTarget: 'all-products',
-      imageTapTarget: 'combo-builder',
-      imageTapLabel: '🎁 Combo Pack Image • Tap to Open Combo Page →',
+      id:'slide-3',
+      tag:'Custom Combo Pack',
+      title1:'Build Your Own Achar Combo,',
+      title2:'Pick 2, 3 or 4 Jars & Save 23%',
+      desc:'Choose your favorite Marusthali Achar glass jar boxes in a custom Combo Pack with free wooden spoon & shockproof packing.',
+      primaryBtn:'Build Your Combo Pack',
+      primaryTarget:'combo-builder',
+      secondaryBtn:'View All Products',
+      secondaryTarget:'all-products',
+      imageTapTarget:'combo-builder',
+      imageTapLabel:'Open Combo Builder',
       isComboSlide: true,
-      bgImage: '/images/products/combo-2pack-duo.jpg',
-      badge1: 'Custom 2/3/4 Jar Box',
-      badge2: 'Save Up to 23%',
-      badge3: 'Free Wooden Spoon'
+      bgImage:'/images/hero/hero-4.jpg',
+      badge1:'Custom 2/3/4 Jar Box',
+      badge2:'Save Up to 23%',
+      badge3:'Free Wooden Spoon'
     }
   ];
 
@@ -287,10 +292,10 @@ export const HeroSection = ({ onNavigate }) => {
   const handleImageTap = (slide) => {
     if (didSwipeRef.current || touchDidMoveRef.current) return;
     const targetSlide = slide || currentSlide;
-    if (targetSlide.isComboSlide || targetSlide.imageTapTarget === 'combo-builder') {
+    if (targetSlide.isComboSlide || targetSlide.imageTapTarget ==='combo-builder') {
       onNavigate('combo-builder');
     } else {
-      onNavigate(targetSlide.imageTapTarget || 'all-products');
+      onNavigate(targetSlide.imageTapTarget ||'all-products');
     }
   };
 
@@ -322,14 +327,14 @@ export const HeroSection = ({ onNavigate }) => {
 
   return (
     <section 
-      className="relative w-full bg-transparent overflow-hidden border-b border-[#E8DDCD]/60"
+      className="relative w-full bg-white overflow-hidden border-b border-gray-100"
     >
       
-      {/* ================= DESKTOP LAYOUT (2-Finger Trackpad Scroll + Auto-Scroll, No Arrows) ================= */}
-      <div className="hidden md:block py-4 lg:py-6">
+      {/* ================= DESKTOP LAYOUT (Full-Width Hero, Swipe/Trackpad Slide) ================= */}
+      <div className="hidden md:block">
         <div 
           onClick={() => handleImageTap(currentSlide)}
-          className="relative w-[92%] max-w-[1360px] mx-auto min-h-[500px] lg:min-h-[560px] rounded-3xl overflow-hidden shadow-xl border border-[#E8DDCD] select-none cursor-pointer touch-pan-y group"
+          className="relative w-full min-h-[760px] lg:min-h-[860px] overflow-hidden select-none cursor-pointer touch-pan-y group"
           onMouseDown={handleMouseDown}
           onMouseMove={handleMouseMove}
           onMouseUp={handleMouseUp}
@@ -343,373 +348,102 @@ export const HeroSection = ({ onNavigate }) => {
           {/* Dynamic Background Slider Track with Smooth Horizontal Slide */}
           <div className="absolute inset-0 w-full h-full overflow-hidden">
             <div 
-              className={`flex w-full h-full ${isSwiping ? 'transition-none' : 'transition-transform duration-600 ease-out'}`}
+              className={`flex w-full h-full ${isSwiping ?'transition-none':'transition-transform duration-600 ease-out'}`}
               style={{ transform: `translateX(calc(-${activeSlide * 100}% + ${dragOffset}px))` }}
             >
-              {slides.map((s, idx) => (
+              {slides.map((s) => (
                 <div key={s.id} className="w-full h-full shrink-0 relative overflow-hidden">
-                  {idx === 0 && isDesktop ? (
-                    <video
-                      ref={heroDesktopVidRef}
-                      src="/videos/hero-video2.mp4"
-                      autoPlay
-                      loop
-                      muted={isMuted}
-                      playsInline
-                      preload="auto"
-                      className="w-full h-full object-cover object-center select-none group-hover:scale-[1.01] transition-transform duration-500"
-                    />
-                  ) : (
-                    <img
-                      src={s.bgImage}
-                      alt={s.title1}
-                      className="w-full h-full object-cover object-right lg:object-center select-none group-hover:scale-[1.01] transition-transform duration-500"
-                      draggable="false"
-                    />
-                  )}
-                  {/* Subtle left-side warm gradient for effortless card contrast */}
-                  <div className="absolute inset-0 bg-gradient-to-r from-black/30 via-transparent to-transparent pointer-events-none" />
+                  <img
+                    src={s.bgImage}
+                    alt={s.title1}
+                    className="w-full h-full object-cover object-center select-none"
+                    draggable="false"
+                  />
+                  {/* Subtle left-side scrim for text legibility */}
+                  <div className="absolute inset-0 bg-gradient-to-r from-black/55 via-black/20 to-transparent pointer-events-none" />
                 </div>
               ))}
             </div>
-
-            {/* Ambient Video Player (Mounted ONLY when isPlayingVideo is true) */}
-            {isPlayingVideo && (
-              <video
-                ref={videoRef}
-                src="/videos/hero-video2.mp4"
-                autoPlay
-                loop
-                muted={isMuted}
-                playsInline
-                className="absolute inset-0 w-full h-full object-cover transition-opacity duration-700 z-2 opacity-90"
-              />
-            )}
-          </div>
-
-          {/* Top-Right Clickable Image Badge */}
-          <div className="absolute top-5 right-6 z-20 pointer-events-none">
-            <span className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold shadow-md backdrop-blur-md border ${
-              currentSlide.isComboSlide
-                ? 'bg-[#2D1810]/90 text-[#FBBF24] border-[#F5A623]'
-                : 'bg-black/55 text-white border-white/25'
-            }`}>
-              <span>{currentSlide.imageTapLabel}</span>
-            </span>
           </div>
 
           {/* Foreground Content Container */}
-          <div className="w-full min-h-[500px] lg:min-h-[560px] relative z-10 flex flex-col justify-between px-8 lg:px-14 pt-8 lg:pt-12 pb-5 pointer-events-none">
+          <div className="w-full max-w-[1360px] mx-auto min-h-[760px] lg:min-h-[860px] relative z-10 flex items-center px-8 lg:px-14 pt-32 pb-20 pointer-events-none">
             
-            {/* High-Contrast Card (Hides completely with smooth fade/scale when video plays so the user sees FULL video!) */}
+            {/* Transparent Card with Subtle Border & Shadow */}
             <div 
               onClick={(e) => e.stopPropagation()}
-              className={`my-auto bg-[#FFFDF9]/95 backdrop-blur-md rounded-3xl p-6 sm:p-7 lg:p-8 border-2 border-[#E5D9C5] shadow-2xl max-w-lg lg:max-w-[520px] transition-all duration-500 cursor-default pointer-events-auto ${
-                isPlayingVideo 
-                  ? 'opacity-0 scale-95 pointer-events-none translate-y-6 invisible' 
-                  : 'opacity-100 scale-100 translate-y-0 visible'
-              }`}
+              className="bg-transparent border border-white/25 rounded-3xl p-6 sm:p-8 shadow-[0_12px_40px_rgba(0,0,0,0.45)] max-w-lg lg:max-w-[540px] cursor-default pointer-events-auto"
             >
-              
-              {/* Tag with Golden Amber Accent Line */}
-              <div className="flex items-center gap-2.5 mb-2">
-                <span className="text-xs font-black tracking-wider text-[#1F110B] uppercase">
-                  {currentSlide.tag}
-                </span>
-                <div className="w-8 h-[2.5px] bg-[#D97706]" />
-              </div>
-
-              {/* Main Headline */}
-              <h1 className="font-serif text-2xl sm:text-3xl lg:text-[38px] xl:text-[42px] font-black text-[#1F110B] leading-[1.15] mb-2.5">
+              {/* 3D Fluffy / Plush Headline */}
+              <h1 className="font-sans text-2xl sm:text-3xl lg:text-[42px] font-extrabold text-white leading-[1.14] tracking-tight mb-3 [text-shadow:0_2px_0_rgba(255,255,255,0.28),0_4px_0_rgba(120,53,15,0.25),0_10px_24px_rgba(0,0,0,0.35)]">
                 {currentSlide.title1} <br />
-                <span className="text-[#B45309]">{currentSlide.title2}</span>
+                <span className="bg-gradient-to-r from-[#FFE8B3] via-[#FFD6E0] to-[#FFF0C2] bg-clip-text text-transparent drop-shadow-[0_3px_10px_rgba(0,0,0,0.28)]">
+                  {currentSlide.title2}
+                </span>
               </h1>
 
               {/* Description */}
-              <p className="text-xs sm:text-sm font-bold text-[#2D1810] leading-relaxed mb-5 max-w-md">
+              <p className="text-sm text-white/95 font-medium leading-relaxed max-w-md drop-shadow-xs">
                 {currentSlide.desc}
               </p>
-
-              {/* CTA Buttons Row */}
-              <div className="flex flex-wrap items-center gap-3 mb-5">
-                <button
-                  onClick={(e) => { e.stopPropagation(); onNavigate(currentSlide.primaryTarget, currentSlide.primaryParams || {}); }}
-                  className="bg-[#F5A623] hover:bg-[#E09415] text-[#1F110B] font-black text-xs sm:text-sm px-6 py-2.5 sm:py-3 rounded-full shadow-md flex items-center gap-1.5 transform hover:-translate-y-0.5 active:scale-95 transition-all cursor-pointer"
-                >
-                  <span>{currentSlide.primaryBtn}</span>
-                </button>
-
-                <button
-                  onClick={(e) => { e.stopPropagation(); onNavigate(currentSlide.secondaryTarget); }}
-                  className="bg-white hover:bg-[#FAF6EE] text-[#1F110B] font-extrabold text-xs sm:text-sm px-6 py-2.5 sm:py-3 rounded-full border-2 border-[#C8B9A6] shadow-xs active:scale-95 transition-all cursor-pointer"
-                >
-                  <span>{currentSlide.secondaryBtn}</span>
-                </button>
-              </div>
-
-              {/* 3 Trust Badges */}
-              <div className="flex flex-wrap items-center gap-4 pt-3.5 border-t border-[#E5D9C5] text-[11px] sm:text-xs font-extrabold text-[#1F110B]">
-                <div className="flex items-center gap-1.5">
-                  <span className="text-emerald-700 text-sm">🍃</span>
-                  <span>{currentSlide.badge1}</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <span className="text-emerald-700 text-sm">⚗️</span>
-                  <span>{currentSlide.badge2}</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <span className="text-emerald-700 text-sm">👥</span>
-                  <span>{currentSlide.badge3}</span>
-                </div>
-              </div>
-
-            </div>
-
-            {/* Bottom Controls Bar (Video Pill + Pagination Dots) */}
-            <div 
-              onClick={(e) => e.stopPropagation()}
-              className="flex items-center justify-between pt-4 z-20 pointer-events-auto"
-            >
-              
-              {/* Left: Video Play/Pause Pill */}
-              <div className="flex items-center gap-2">
-                <button
-                  onClick={toggleVideo}
-                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold backdrop-blur-md transition-all shadow-md cursor-pointer border ${
-                    isPlayingVideo 
-                      ? 'bg-[#1C120C]/90 text-[#FBBF24] border-[#C88214] scale-105' 
-                      : 'bg-black/70 hover:bg-black/85 text-white border-white/20'
-                  }`}
-                >
-                  <div className="w-4 h-4 rounded-full bg-white/20 flex items-center justify-center text-white">
-                    {isPlayingVideo ? (
-                      <Pause className="w-2.5 h-2.5 fill-current" />
-                    ) : (
-                      <Play className="w-2.5 h-2.5 fill-current ml-0.5" />
-                    )}
-                  </div>
-                  <span>
-                    {isPlayingVideo ? 'Full Video Playing • Click to Stop & Return' : 'Play Video'}
-                  </span>
-                </button>
-
-                {isPlayingVideo && (
-                  <button
-                    onClick={() => setIsMuted(!isMuted)}
-                    className="p-2 rounded-full bg-[#1C120C]/90 hover:bg-black text-white border border-[#C88214] backdrop-blur-md transition-all cursor-pointer shadow-md"
-                    title={isMuted ? 'Unmute Audio' : 'Mute Audio'}
-                  >
-                    {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4 text-[#F5A623]" />}
-                  </button>
-                )}
-              </div>
-
-              {/* Center: 4 Pagination Dots Indicator */}
-              <div className="flex items-center gap-2 bg-black/45 px-3.5 py-1.5 rounded-full backdrop-blur-md border border-white/20 shadow-sm">
-                {slides.map((_, idx) => (
-                  <button
-                    key={idx}
-                    onClick={() => handleSelectDot(idx)}
-                    className={`h-2.5 rounded-full transition-all cursor-pointer ${
-                      activeSlide === idx
-                        ? 'w-8 bg-[#F5A623]'
-                        : 'w-2.5 bg-white/60 hover:bg-white'
-                    }`}
-                    aria-label={`Slide ${idx + 1}`}
-                  />
-                ))}
-              </div>
             </div>
 
           </div>
         </div>
       </div>
 
-      {/* ================= MOBILE LAYOUT (< md) 1-Finger Touch Swipe + Auto-Scroll, No Arrows ================= */}
-      <div className="md:hidden flex flex-col bg-transparent py-3">
-        
-        {/* Top Hero Image Container (92% Width, Rounded, Shadow, 1-Finger Swipe + Tap to Navigate) */}
-        <div className="w-[92%] mx-auto">
+      {/* ================= MOBILE LAYOUT (< md) Full-Screen Image with Overlaid Text ================= */}
+      <div className="md:hidden relative w-full">
+        <div 
+          onClick={() => handleImageTap(currentSlide)}
+          onTouchStart={handleTouchStart}
+          onTouchMove={handleTouchMove}
+          onTouchEnd={handleTouchEnd}
+          onWheel={handleWheel}
+          className="relative w-full h-[78svh] min-h-[500px] bg-stone-900 overflow-hidden cursor-pointer touch-pan-y select-none"
+        >
+          
+          {/* Real Horizontal Sliding Track on Mobile */}
           <div 
-            onClick={() => {
-              if (isPlayingVideo) {
-                toggleVideo();
-              } else {
-                handleImageTap(currentSlide);
-              }
-            }}
-            onTouchStart={handleTouchStart}
-            onTouchMove={handleTouchMove}
-            onTouchEnd={handleTouchEnd}
-            onWheel={handleWheel}
-            className={`relative w-full transition-all duration-500 bg-stone-900 rounded-2xl overflow-hidden shadow-md border border-[#E8DDCD] cursor-pointer touch-pan-y select-none ${
-              isPlayingVideo ? 'aspect-[4/3] sm:aspect-[16/10] ring-2 ring-[#C88214]' : 'aspect-[16/10]'
-            }`}
+            className={`flex w-full h-full ${isSwiping ?'transition-none':'transition-transform duration-500 ease-out'}`}
+            style={{ transform: `translateX(calc(-${activeSlide * 100}% + ${dragOffset}px))` }}
           >
-            
-            {/* Real Horizontal Sliding Track on Mobile */}
-            <div 
-              className={`flex w-full h-full ${isSwiping ? 'transition-none' : 'transition-transform duration-500 ease-out'}`}
-              style={{ transform: `translateX(calc(-${activeSlide * 100}% + ${dragOffset}px))` }}
-            >
-              {slides.map((s, idx) => (
-                <div key={s.id} className="w-full h-full shrink-0 relative overflow-hidden">
-                  {idx === 0 && !isDesktop ? (
-                    <video
-                      ref={heroMobileVidRef}
-                      src="/videos/hero-video2.mp4"
-                      autoPlay
-                      loop
-                      muted={isMuted}
-                      playsInline
-                      preload="auto"
-                      className="w-full h-full object-cover object-center select-none"
-                    />
-                  ) : (
-                    <img
-                      src={s.bgImage}
-                      alt={s.title1}
-                      className="w-full h-full object-cover object-right select-none"
-                      draggable="false"
-                    />
-                  )}
-                </div>
-              ))}
-            </div>
-
-            {/* Mobile Tap Badge on Image (Hidden when video plays) */}
-            {!isPlayingVideo && (
-              <div className="absolute top-2.5 left-2.5 z-10 pointer-events-none">
-                <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black shadow-sm backdrop-blur-md ${
-                  currentSlide.isComboSlide
-                    ? 'bg-[#2D1810]/90 text-[#FBBF24] border border-[#F5A623]'
-                    : 'bg-black/60 text-white'
-                }`}>
-                  {currentSlide.isComboSlide ? '🎁 Tap for Combo Pack →' : 'Tap for Products →'}
-                </span>
-              </div>
-            )}
-
-            {isPlayingVideo && (
-              <>
-                <video
-                  src="/videos/hero-video2.mp4"
-                  autoPlay
-                  loop
-                  muted={isMuted}
-                  playsInline
-                  className="absolute inset-0 w-full h-full object-cover z-2"
+            {slides.map((s) => (
+              <div key={s.id} className="w-full h-full shrink-0 relative overflow-hidden">
+                <img
+                  src={s.bgImage}
+                  alt={s.title1}
+                  className="w-full h-full object-cover object-center select-none"
+                  draggable="false"
                 />
-                {/* Floating pill over video on mobile */}
-                <div className="absolute top-3 right-3 z-10 flex items-center gap-1.5">
-                  <button
-                    onClick={(e) => { e.stopPropagation(); setIsMuted(!isMuted); }}
-                    className="p-1.5 rounded-full bg-black/75 text-white backdrop-blur-md shadow-md"
-                    aria-label="Toggle mute"
-                  >
-                    {isMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5 text-[#FBBF24]" />}
-                  </button>
-                  <button
-                    onClick={(e) => { e.stopPropagation(); toggleVideo(); }}
-                    className="px-2.5 py-1 rounded-full bg-black/75 text-[#FBBF24] text-[10px] font-black backdrop-blur-md shadow-md flex items-center gap-1 border border-[#C88214]/50"
-                  >
-                    <Pause className="w-2.5 h-2.5 fill-current" />
-                    <span>Close Video</span>
-                  </button>
-                </div>
-              </>
-            )}
-
-            {/* Soft Bottom Gradient */}
-            <div className="absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-black/30 to-transparent z-3 pointer-events-none" />
-          </div>
-        </div>
-
-        {/* Bottom Clean Soft Card (92% Width) - Hides when video plays so full video is seen */}
-        {!isPlayingVideo ? (
-          <div className="w-[92%] mx-auto px-1 pt-3.5 pb-2 flex flex-col relative transition-opacity duration-300">
-            
-            {/* Subtitle tag */}
-            <div className="flex items-center gap-2 mb-1">
-              <span className="text-[10px] font-black tracking-wider text-[#2D1810] uppercase">
-                {currentSlide.tag}
-              </span>
-              <div className="w-7 h-[2px] bg-[#E59400]" />
-            </div>
-
-            {/* Headline */}
-            <h1 className="font-serif text-xl sm:text-2xl font-black text-[#2D1810] leading-tight mb-1.5">
-              {currentSlide.title1} <br />
-              <span className="text-[#D97706]">{currentSlide.title2}</span>
-            </h1>
-
-            {/* Description */}
-            <p className="text-xs font-semibold text-[#5A493F] leading-relaxed mb-3.5">
-              {currentSlide.desc}
-            </p>
-
-            {/* Action Buttons Row */}
-            <div className="flex items-center gap-2.5 w-full mb-3">
-              <button
-                onClick={() => onNavigate(currentSlide.primaryTarget, currentSlide.primaryParams || {})}
-                className="flex-1 bg-[#F5A623] hover:bg-[#E09415] text-[#2D1810] font-black text-xs py-2.5 px-3 rounded-full shadow-md flex items-center justify-center gap-1.5 active:scale-95 transition-all"
-              >
-                <span>{currentSlide.primaryBtn}</span>
-              </button>
-
-              <button
-                onClick={() => onNavigate(currentSlide.secondaryTarget)}
-                className="flex-1 bg-white hover:bg-stone-50 text-[#2D1810] font-bold text-xs py-2.5 px-3 rounded-full border border-[#D5C7B8] shadow-2xs active:scale-95 transition-all"
-              >
-                <span>{currentSlide.secondaryBtn}</span>
-              </button>
-            </div>
-
-            {/* Mobile Bottom Row: Carousel Dots + Video Pause/Play Button */}
-            <div className="flex items-center justify-between pt-1">
-              {/* Dots */}
-              <div className="flex items-center gap-1.5 py-1">
-                {slides.map((_, idx) => (
-                  <button
-                    key={idx}
-                    onClick={() => handleSelectDot(idx)}
-                    className={`h-2 rounded-full transition-all cursor-pointer ${
-                      activeSlide === idx
-                        ? 'w-7 bg-[#F5A623]'
-                        : 'w-2 bg-stone-300'
-                    }`}
-                    aria-label={`Slide ${idx + 1}`}
-                  />
-                ))}
+                {/* Gradient scrim for text legibility */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/15 pointer-events-none" />
               </div>
-
-              {/* Video Play Button on Bottom-Right */}
-              <button
-                onClick={toggleVideo}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#1C120C] text-[#FBBF24] border border-[#C88214] text-xs font-bold shadow-sm active:scale-90 transition-transform"
-                aria-label="Play video"
-              >
-                <Play className="w-3.5 h-3.5 fill-current" />
-                <span>Play Video</span>
-              </button>
-            </div>
-
+            ))}
           </div>
-        ) : (
-          <div className="w-[92%] mx-auto px-1 pt-3 pb-1 flex items-center justify-between">
-            <span className="text-xs font-bold text-[#1C120C] flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              Full Process Video Playing
-            </span>
-            <button
-              onClick={toggleVideo}
-              className="text-xs font-extrabold text-[#C88214] hover:underline"
+
+          {/* Overlaid Shadow-Only Text Card Inside Mobile Hero */}
+          <div className="absolute inset-0 z-10 flex items-center px-4 pt-8 pb-8 pointer-events-none">
+            <div 
+              onClick={(e) => e.stopPropagation()}
+              className="bg-transparent border border-white/25 rounded-3xl p-5 shadow-[0_12px_40px_rgba(0,0,0,0.45)] cursor-default pointer-events-auto"
             >
-              Show Offer Details →
-            </button>
-          </div>
-        )}
+              {/* 3D Fluffy / Plush Headline */}
+              <h1 className="font-sans text-2xl font-extrabold text-white leading-[1.15] tracking-tight mb-2 [text-shadow:0_2px_0_rgba(255,255,255,0.28),0_4px_0_rgba(120,53,15,0.25),0_8px_20px_rgba(0,0,0,0.35)]">
+                {currentSlide.title1} <br />
+                <span className="bg-gradient-to-r from-[#FFE8B3] via-[#FFD6E0] to-[#FFF0C2] bg-clip-text text-transparent drop-shadow-[0_3px_10px_rgba(0,0,0,0.28)]">
+                  {currentSlide.title2}
+                </span>
+              </h1>
 
+              {/* Description */}
+              <p className="text-xs sm:text-sm text-white/95 font-medium leading-relaxed drop-shadow-xs">
+                {currentSlide.desc}
+              </p>
+            </div>
+          </div>
+
+        </div>
       </div>
 
     </section>

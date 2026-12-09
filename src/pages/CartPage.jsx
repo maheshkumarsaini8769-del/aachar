@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState } from'react';
 import { 
   ShoppingBag, 
   Trash2, 
@@ -11,11 +11,11 @@ import {
   ChevronRight,
   ShieldCheck,
   Sparkles
-} from 'lucide-react';
-import { useCart } from '../context/CartContext';
-import { useAuth } from '../context/AuthContext';
-import { products } from '../data/products';
-import { ProductCard } from '../components/product/ProductCard';
+} from'lucide-react';
+import { useCart } from'../context/CartContext';
+import { useAuth } from'../context/AuthContext';
+import { products } from'../data/products';
+import { ProductCard } from'../components/product/ProductCard';
 
 export const CartPage = ({ onNavigate, onQuickView }) => {
   const {
@@ -65,16 +65,7 @@ export const CartPage = ({ onNavigate, onQuickView }) => {
   const upsellProducts = products.filter(p => !cartItems.some(i => i.productId === p.id)).slice(0, 4);
 
   return (
-    <div 
-      className="min-h-screen py-8"
-      style={{
-        backgroundImage: `linear-gradient(rgba(255, 252, 245, 0.40), rgba(253, 248, 238, 0.50)), url('/images/wallpapers/wallpaper-10-champagne-tile.jpg')`,
-        backgroundRepeat: 'repeat',
-        backgroundSize: '260px auto',
-        backgroundPosition: 'top center',
-        backgroundAttachment: 'fixed'
-      }}
-    >
+    <div className="min-h-screen py-8 bg-white">
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Breadcrumbs */}
@@ -111,7 +102,7 @@ export const CartPage = ({ onNavigate, onQuickView }) => {
         {cartItems.length === 0 ? (
           <div className="bg-white rounded-3xl p-12 text-center border border-brand-border space-y-4 max-w-md mx-auto my-12">
             <div className="w-20 h-20 bg-brand-cream rounded-full mx-auto flex items-center justify-center text-4xl">
-              🏺
+              
             </div>
             <h2 className="font-serif text-2xl font-bold text-brand-brown">
               Your cart is currently empty
@@ -138,7 +129,7 @@ export const CartPage = ({ onNavigate, onQuickView }) => {
                   <span className="flex items-center gap-1.5">
                     <Truck className="w-4 h-4 text-brand-yellow" />
                     {isFreeShipping ? (
-                      <span className="text-brand-green">🎉 You have qualified for FREE Pan-India Delivery!</span>
+                      <span className="text-brand-green"> You have qualified for FREE Pan-India Delivery!</span>
                     ) : (
                       <span>Add <strong>₹{remainingForFreeShipping}</strong> more to unlock <strong>FREE Delivery</strong></span>
                     )}
@@ -176,7 +167,7 @@ export const CartPage = ({ onNavigate, onQuickView }) => {
                         </span>
                         {item.customNote && (
                           <div className="mt-1 text-[11px] font-bold text-amber-900 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-md w-fit">
-                            📝 Custom Kitchen Request: {item.customNote}
+                             Custom Kitchen Request: {item.customNote}
                           </div>
                         )}
                         <div className="text-xs text-brand-brownMuted mt-1 sm:hidden">
@@ -339,10 +330,10 @@ export const CartPage = ({ onNavigate, onQuickView }) => {
                       <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-1">
                         <span className="text-[10px] font-bold text-[#8C6542] shrink-0">Offers:</span>
                         {[
-                          { code: 'DESI10', label: '10% OFF' },
-                          { code: 'FESTIVE15', label: '15% OFF' },
-                          { code: 'FREESHIP', label: 'Free Ship' },
-                          { code: 'BUY3GET1', label: '25% OFF' }
+                          { code:'DESI10', label:'10% OFF'},
+                          { code:'FESTIVE15', label:'15% OFF'},
+                          { code:'FREESHIP', label:'Free Ship'},
+                          { code:'BUY3GET1', label:'25% OFF'}
                         ].map((c) => (
                           <button
                             key={c.code}

@@ -1,5 +1,5 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
-import { validCoupons } from '../data/offers';
+import React, { createContext, useContext, useState, useEffect } from'react';
+import { validCoupons } from'../data/offers';
 
 const CartContext = createContext();
 
@@ -25,7 +25,7 @@ export const CartProvider = ({ children }) => {
     }
   }, [cartItems]);
 
-  const addToCart = (product, selectedSize = '500 g', qty = 1, customNote = '') => {
+  const addToCart = (product, selectedSize ='500 g', qty = 1, customNote ='') => {
     // Determine price based on selected size
     let price = product.price;
     let mrp = product.mrp;
@@ -37,7 +37,7 @@ export const CartProvider = ({ children }) => {
       }
     }
 
-    const cleanedNote = (customNote || '').trim();
+    const cleanedNote = (customNote ||'').trim();
     const itemKey = cleanedNote ? `${product.id}-${selectedSize}-${cleanedNote}` : `${product.id}-${selectedSize}`;
 
     setCartItems(prev => {
@@ -77,16 +77,16 @@ export const CartProvider = ({ children }) => {
       ...prev,
       {
         id: itemKey,
-        productId: 'custom-combo',
+        productId:'custom-combo',
         name: `Custom ${comboData.packSize} Combo Box`,
-        size: `${comboData.flavours.length} x 400g Jars (${comboData.packagingTheme || 'Royal Box'})`,
+        size: `${comboData.flavours.length} x 400g Jars (${comboData.packagingTheme ||'Royal Box'})`,
         price: comboData.price,
         mrp: comboData.mrp,
         quantity: 1,
-        image: '/images/products/combo-3pack-heritage.jpg',
+        image:'/images/products/combo-3pack-heritage.jpg',
         isCombo: true,
         comboFlavours: comboData.flavours,
-        packagingTheme: comboData.packagingTheme || 'Royal Maroon',
+        packagingTheme: comboData.packagingTheme ||'Royal Maroon',
         giftNote: comboData.giftNote || null
       }
     ]);
@@ -118,7 +118,7 @@ export const CartProvider = ({ children }) => {
   };
 
   const applyCoupon = (code) => {
-    const upper = (code || '').trim().toUpperCase();
+    const upper = (code ||'').trim().toUpperCase();
     setCouponError('');
     if (!upper) return false;
 

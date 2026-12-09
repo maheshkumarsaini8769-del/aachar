@@ -1,19 +1,19 @@
-import React, { useState } from 'react';
-import { Gift, Sparkles, ChevronRight, Check } from 'lucide-react';
-import { products } from '../data/products';
-import { ProductCard } from '../components/product/ProductCard';
+import React, { useState } from'react';
+import { Gift, Sparkles, ChevronRight, Check } from'lucide-react';
+import { products } from'../data/products';
+import { ProductCard } from'../components/product/ProductCard';
 
 export const FestiveCollectionPage = ({ onNavigate, onQuickView }) => {
   const [selectedOccasion, setSelectedOccasion] = useState('all');
 
-  const festiveProducts = products.filter(p => p.category === 'festive');
+  const festiveProducts = products.filter(p => p.category ==='festive');
 
   const occasions = [
-    { id: 'all', name: 'All Festive Hampers' },
-    { id: 'diwali', name: 'Diwali Special' },
-    { id: 'rakhi', name: 'Raksha Bandhan' },
-    { id: 'wedding', name: 'Wedding Gifting' },
-    { id: 'holi', name: 'Holi Celebrations' },
+    { id:'all', name:'All Festive Hampers'},
+    { id:'diwali', name:'Diwali Special'},
+    { id:'rakhi', name:'Raksha Bandhan'},
+    { id:'wedding', name:'Wedding Gifting'},
+    { id:'holi', name:'Holi Celebrations'},
   ];
 
   return (
@@ -65,8 +65,8 @@ export const FestiveCollectionPage = ({ onNavigate, onQuickView }) => {
               onClick={() => setSelectedOccasion(occ.id)}
               className={`px-4 py-2 rounded-full text-xs font-bold transition-all whitespace-nowrap border ${
                 selectedOccasion === occ.id
-                  ? 'bg-brand-red text-white border-brand-red shadow-xs'
-                  : 'bg-white text-brand-brown border-brand-border hover:bg-brand-cream'
+                  ?'bg-brand-red text-white border-brand-red shadow-xs'
+                  :'bg-white text-brand-brown border-brand-border hover:bg-brand-cream'
               }`}
             >
               {occ.name}

@@ -1,6 +1,6 @@
-import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
-import * as THREE from 'three';
-import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import React, { useState, useEffect, useRef, useMemo, useCallback } from'react';
+import * as THREE from'three';
+import { OrbitControls } from'three/examples/jsm/controls/OrbitControls.js';
 import { 
   Rotate3d, 
   ZoomIn, 
@@ -22,15 +22,15 @@ import {
   Plus,
   Compass,
   ArrowRight
-} from 'lucide-react';
-import { buildMangoAcharScene } from './threeJarBuilder';
-import { createStudioEnvironment } from './studioEnvironment';
-import { get3DSettings } from '../../utils/threeSettingsStorage';
+} from'lucide-react';
+import { buildMangoAcharScene } from'./threeJarBuilder';
+import { createStudioEnvironment } from'./studioEnvironment';
+import { get3DSettings } from'../../utils/threeSettingsStorage';
 
 export const MangoAchar3DViewer = ({ 
   onClose, 
-  productName = 'Classic Mango Pickle', 
-  fallbackImage = '/images/products/marusthali-mango-jar.jpg' 
+  productName ='Classic Mango Pickle', 
+  fallbackImage ='/images/products/marusthali-mango-jar.jpg'
 }) => {
   const containerRef = useRef(null);
   const canvasRef = useRef(null);
@@ -38,11 +38,11 @@ export const MangoAchar3DViewer = ({
   // Configuration from persistent storage / admin
   const [settings, setSettings] = useState(get3DSettings);
 
-  // View Modes: 'default' | 'inside' | 'explore' | 'animate' | 'closeup'
+  // View Modes:'default'|'inside'|'explore'|'animate'|'closeup'
   const [viewMode, setViewMode] = useState('default');
   const [selectedIngredient, setSelectedIngredient] = useState(() => settings.ingredients[0]);
   const [selectedLayer, setSelectedLayer] = useState(null);
-  const [backgroundTheme, setBackgroundTheme] = useState(settings.defaultBackground || 'warm-studio');
+  const [backgroundTheme, setBackgroundTheme] = useState(settings.defaultBackground ||'warm-studio');
   const [showBgMenu, setShowBgMenu] = useState(false);
   const [isAutoRotating, setIsAutoRotating] = useState(false);
   const [isZoomedIn, setIsZoomedIn] = useState(false);
@@ -110,7 +110,7 @@ export const MangoAchar3DViewer = ({
         canvas: canvasRef.current,
         antialias: true,
         alpha: true,
-        powerPreference: 'high-performance'
+        powerPreference:'high-performance'
       });
       renderer.setSize(width, height);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -254,14 +254,14 @@ export const MangoAchar3DViewer = ({
     const { builder } = threeRef.current;
     if (!builder) return;
 
-    if (viewMode === 'default') {
+    if (viewMode ==='default') {
       builder.resetToDefault();
       threeRef.current.targetCamPos.set(0, 0.35, 5.4);
       threeRef.current.targetLookAt.set(0, 0, 0);
       threeRef.current.isTransitioningCam = true;
       setIsPlayingAnim(false);
       setIsZoomedIn(false);
-    } else if (viewMode === 'inside') {
+    } else if (viewMode ==='inside') {
       builder.setLidOpen(1);
       builder.setHighlightVisible(false);
       // Angled downward camera to look inside open jar mouth
@@ -270,7 +270,7 @@ export const MangoAchar3DViewer = ({
       threeRef.current.isTransitioningCam = true;
       setIsPlayingAnim(false);
       setIsZoomedIn(false);
-    } else if (viewMode === 'explore') {
+    } else if (viewMode ==='explore') {
       builder.setLidOpen(0.85);
       builder.setHighlightVisible(true, new THREE.Vector3(0.35, 0.25, 0.35));
       // Close angled focus on the highlighted mango chunk
@@ -279,7 +279,7 @@ export const MangoAchar3DViewer = ({
       threeRef.current.isTransitioningCam = true;
       setIsPlayingAnim(false);
       setIsZoomedIn(false);
-    } else if (viewMode === 'animate') {
+    } else if (viewMode ==='animate') {
       threeRef.current.targetCamPos.set(0, 0.7, 5.2);
       threeRef.current.targetLookAt.set(0, 0.15, 0);
       threeRef.current.isTransitioningCam = true;
@@ -287,7 +287,7 @@ export const MangoAchar3DViewer = ({
       setAnimProgress(0);
       animTimeRef.current = 0;
       setIsZoomedIn(false);
-    } else if (viewMode === 'closeup') {
+    } else if (viewMode ==='closeup') {
       builder.setLidOpen(0);
       builder.setHighlightVisible(false);
       // Extreme close-up on the glistening achar texture and spices
@@ -300,7 +300,7 @@ export const MangoAchar3DViewer = ({
 
   // Ingredient Animation Loop (Stage 1 -> 2 -> 3 -> 4)
   useEffect(() => {
-    if (viewMode !== 'animate' || !isPlayingAnim) {
+    if (viewMode !=='animate'|| !isPlayingAnim) {
       if (animRequestRef.current) cancelAnimationFrame(animRequestRef.current);
       return;
     }
@@ -372,13 +372,13 @@ export const MangoAchar3DViewer = ({
   // Background Theme Styling
   const bgStyle = useMemo(() => {
     switch (backgroundTheme) {
-      case 'marble':
-        return 'bg-gradient-to-b from-[#F3F4F6] via-[#E5E7EB] to-[#D1D5DB]';
-      case 'rustic':
-        return 'bg-gradient-to-b from-[#2E1D13] via-[#1E120A] to-[#120A05] text-white';
-      case 'warm-studio':
+      case'marble':
+        return'bg-gradient-to-b from-[#F3F4F6] via-[#E5E7EB] to-[#D1D5DB]';
+      case'rustic':
+        return'bg-gradient-to-b from-[#2E1D13] via-[#1E120A] to-[#120A05] text-white';
+      case'warm-studio':
       default:
-        return 'bg-gradient-to-b from-[#FDFBF7] via-[#F6EFE2] to-[#ECE1D0]';
+        return'bg-gradient-to-b from-[#FDFBF7] via-[#F6EFE2] to-[#ECE1D0]';
     }
   }, [backgroundTheme]);
 
@@ -405,7 +405,7 @@ export const MangoAchar3DViewer = ({
     <div 
       ref={containerRef}
       className={`relative w-full aspect-square max-h-[380px] sm:max-h-none rounded-2xl sm:rounded-3xl overflow-hidden border-2 border-brand-border shadow-warm transition-colors duration-500 select-none ${bgStyle} ${
-        isFullscreen ? 'fixed inset-0 z-50 rounded-none w-screen h-screen max-h-none aspect-auto' : ''
+        isFullscreen ?'fixed inset-0 z-50 rounded-none w-screen h-screen max-h-none aspect-auto':''
       }`}
     >
       {/* WebGL Canvas */}
@@ -445,7 +445,7 @@ export const MangoAchar3DViewer = ({
       <div className="absolute top-12 right-3 flex flex-col gap-1.5 z-20">
         
         {/* Explore Ingredients */}
-        {viewMode !== 'explore' && (
+        {viewMode !=='explore'&& (
           <button
             type="button"
             onClick={() => setViewMode('explore')}
@@ -458,7 +458,7 @@ export const MangoAchar3DViewer = ({
         )}
 
         {/* Show Inside / Close Jar */}
-        {viewMode === 'inside' ? (
+        {viewMode ==='inside'? (
           <button
             type="button"
             onClick={() => setViewMode('default')}
@@ -480,7 +480,7 @@ export const MangoAchar3DViewer = ({
         )}
 
         {/* Animate Ingredients (Available when inside or default) */}
-        {viewMode === 'inside' && (
+        {viewMode ==='inside'&& (
           <button
             type="button"
             onClick={() => setViewMode('animate')}
@@ -506,9 +506,9 @@ export const MangoAchar3DViewer = ({
           {showBgMenu && (
             <div className="absolute right-0 top-full mt-1.5 bg-white rounded-xl shadow-xl border border-brand-border p-1.5 w-38 flex flex-col gap-1 z-30">
               {[
-                { id: 'warm-studio', label: 'Warm Studio', dot: 'bg-[#F6EFE2]' },
-                { id: 'marble', label: 'Marble Kitchen', dot: 'bg-[#E5E7EB]' },
-                { id: 'rustic', label: 'Rustic Shelf', dot: 'bg-[#2E1D13]' }
+                { id:'warm-studio', label:'Warm Studio', dot:'bg-[#F6EFE2]'},
+                { id:'marble', label:'Marble Kitchen', dot:'bg-[#E5E7EB]'},
+                { id:'rustic', label:'Rustic Shelf', dot:'bg-[#2E1D13]'}
               ].map(bg => (
                 <button
                   key={bg.id}
@@ -517,7 +517,7 @@ export const MangoAchar3DViewer = ({
                     setShowBgMenu(false);
                   }}
                   className={`flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-bold text-left transition-colors cursor-pointer ${
-                    backgroundTheme === bg.id ? 'bg-amber-100/70 text-brand-brown' : 'text-gray-700 hover:bg-gray-100'
+                    backgroundTheme === bg.id ?'bg-amber-100/70 text-brand-brown':'text-gray-700 hover:bg-gray-100'
                   }`}
                 >
                   <span className={`w-3 h-3 rounded-full border border-gray-300 ${bg.dot}`} />
@@ -531,7 +531,7 @@ export const MangoAchar3DViewer = ({
       </div>
 
       {/* Rotation Helper Guidance Pill (Panel 1: "Drag to Rotate 360° View") */}
-      {showInteractionHint && !isLoading && viewMode === 'default' && (
+      {showInteractionHint && !isLoading && viewMode ==='default'&& (
         <div className="absolute bottom-16 left-1/2 -translate-x-1/2 pointer-events-none z-10 flex flex-col items-center animate-bounce">
           <div className="bg-black/70 backdrop-blur-md text-white text-[11px] font-bold px-3.5 py-1.5 rounded-full shadow-lg flex items-center gap-2 border border-white/20">
             <Rotate3d className="w-3.5 h-3.5 text-amber-400" />
@@ -550,13 +550,13 @@ export const MangoAchar3DViewer = ({
             ↕ Drag Up / Down: Tilt Angle
           </div>
           <div className="bg-black/55 backdrop-blur-xs text-white text-[10px] font-bold px-2.5 py-1 rounded-lg border border-white/10">
-            🔍 Scroll / Pinch: Zoom Close-up
+             Scroll / Pinch: Zoom Close-up
           </div>
         </div>
       )}
 
       {/* CIRCULAR "EXTREME CLOSE-UP" LOUPE INSET (Panels 2 & 6) */}
-      {viewMode === 'default' && !isLoading && (
+      {viewMode ==='default'&& !isLoading && (
         <div 
           onClick={handleToggleZoom}
           className="absolute bottom-14 right-3 group z-20 cursor-pointer pointer-events-auto"
@@ -579,7 +579,7 @@ export const MangoAchar3DViewer = ({
       )}
 
       {/* Close-Up Active Banner (Panel 6) */}
-      {viewMode === 'closeup' && (
+      {viewMode ==='closeup'&& (
         <div className="absolute top-12 left-3 bg-amber-500/90 backdrop-blur-md text-brand-brown text-xs font-black px-3 py-1.5 rounded-xl shadow-md border border-amber-300 flex items-center gap-1.5 z-20">
           <ZoomIn className="w-3.5 h-3.5" />
           <span>Extreme Close-up Texture View</span>
@@ -587,7 +587,7 @@ export const MangoAchar3DViewer = ({
       )}
 
       {/* LAYER INSPECTION MARKERS (Panel 3: Show Inside View) */}
-      {viewMode === 'inside' && (
+      {viewMode ==='inside'&& (
         <div className="absolute right-3 top-36 flex flex-col gap-2 z-20 max-w-[210px] pointer-events-auto">
           {settings.layers?.map((layer) => (
             <div 
@@ -595,8 +595,8 @@ export const MangoAchar3DViewer = ({
               onClick={() => setSelectedLayer(selectedLayer?.id === layer.id ? null : layer)}
               className={`flex items-center gap-2 p-1.5 sm:p-2 rounded-xl backdrop-blur-md cursor-pointer transition-all shadow-md border ${
                 selectedLayer?.id === layer.id
-                  ? 'bg-brand-brown text-white border-brand-yellow scale-105'
-                  : 'bg-white/95 text-brand-brown border-brand-border/80 hover:bg-white'
+                  ?'bg-brand-brown text-white border-brand-yellow scale-105'
+                  :'bg-white/95 text-brand-brown border-brand-border/80 hover:bg-white'
               }`}
             >
               <span 
@@ -624,26 +624,26 @@ export const MangoAchar3DViewer = ({
       )}
 
       {/* ANIMATE INGREDIENTS OVERLAY (Panel 4) */}
-      {viewMode === 'animate' && (
+      {viewMode ==='animate'&& (
         <div className="absolute inset-0 z-20 pointer-events-none flex flex-col justify-between p-3">
           
           {/* Top 4-Stage Stepper Header */}
           <div className="pointer-events-auto max-w-md mx-auto w-full bg-black/65 backdrop-blur-md p-2 rounded-2xl border border-white/15 shadow-xl">
             <div className="grid grid-cols-4 gap-1 text-center">
               {[
-                { step: 1, name: 'Raw Mangoes' },
-                { step: 2, name: 'Spices' },
-                { step: 3, name: 'Mustard Oil' },
-                { step: 4, name: 'Mix & Seal' }
+                { step: 1, name:'Raw Mangoes'},
+                { step: 2, name:'Spices'},
+                { step: 3, name:'Mustard Oil'},
+                { step: 4, name:'Mix & Seal'}
               ].map(item => (
                 <div 
                   key={item.step} 
                   className={`p-1.5 rounded-xl transition-all ${
                     currentStep === item.step 
-                      ? 'bg-brand-yellow text-brand-brown font-extrabold shadow-md scale-102' 
+                      ?'bg-brand-yellow text-brand-brown font-extrabold shadow-md scale-102'
                       : currentStep > item.step 
-                      ? 'bg-white/20 text-white font-semibold' 
-                      : 'bg-white/10 text-white/45'
+                      ?'bg-white/20 text-white font-semibold'
+                      :'bg-white/10 text-white/45'
                   }`}
                 >
                   <div className="text-[9px] uppercase font-bold tracking-tight">Step {item.step}</div>
@@ -656,17 +656,17 @@ export const MangoAchar3DViewer = ({
           {/* Right Floating Ingredient Photo Cards (Matching Mockup Panel 4!) */}
           <div className="absolute top-20 right-3 flex flex-col gap-2 z-20 max-w-[150px] pointer-events-auto">
             {[
-              { id: 3, title: 'Pure Mustard Oil', img: '/images/process/step-3-spices-oil.jpg' },
-              { id: 2, title: 'Rai & Methi', img: '/images/products/mango-raw-kairi.jpg' },
-              { id: 2, title: 'Red Chilli', img: '/images/products/card-redmirch.jpg' },
-              { id: 1, title: 'Raw Mangoes', img: '/images/products/mango-fresh-harvest.jpg' }
+              { id: 3, title:'Pure Mustard Oil', img:'/images/process/step-3-spices-oil.jpg'},
+              { id: 2, title:'Rai & Methi', img:'/images/products/mango-raw-kairi.jpg'},
+              { id: 2, title:'Red Chilli', img:'/images/products/card-redmirch.jpg'},
+              { id: 1, title:'Raw Mangoes', img:'/images/products/mango-fresh-harvest.jpg'}
             ].map((card, i) => (
               <div 
                 key={i} 
                 className={`flex items-center gap-2 p-1.5 rounded-xl backdrop-blur-md border shadow-md transition-all ${
                   (currentStep === card.id)
-                    ? 'bg-brand-yellow text-brand-brown border-amber-300 font-extrabold scale-105'
-                    : 'bg-white/85 text-brand-brown border-white/40 opacity-80'
+                    ?'bg-brand-yellow text-brand-brown border-amber-300 font-extrabold scale-105'
+                    :'bg-white/85 text-brand-brown border-white/40 opacity-80'
                 }`}
               >
                 <img src={card.img} alt={card.title} className="w-8 h-8 rounded-lg object-cover shrink-0 border border-white" />
@@ -700,9 +700,9 @@ export const MangoAchar3DViewer = ({
               <div className="flex justify-between text-[9px] text-white/70 font-mono">
                 <span>0:00</span>
                 <span>Stage {currentStep} of 4: {
-                  currentStep === 1 ? 'Raw Mangoes' :
-                  currentStep === 2 ? 'Rai & Methi Spices' :
-                  currentStep === 3 ? 'Mustard Oil Pour' : 'Mix & Seal'
+                  currentStep === 1 ?'Raw Mangoes':
+                  currentStep === 2 ?'Rai & Methi Spices':
+                  currentStep === 3 ?'Mustard Oil Pour':'Mix & Seal'
                 }</span>
                 <span>0:12</span>
               </div>
@@ -736,7 +736,7 @@ export const MangoAchar3DViewer = ({
       )}
 
       {/* EXPLORE INGREDIENTS INTERACTIVE CARD & DOCK (Panel 5) */}
-      {viewMode === 'explore' && selectedIngredient && (
+      {viewMode ==='explore'&& selectedIngredient && (
         <div className="absolute inset-x-3 top-14 z-20 pointer-events-auto">
           {/* Floating Ingredient Detail Card with Photo & Checkmarks */}
           <div className="bg-white/95 backdrop-blur-md rounded-2xl p-3 sm:p-4 border border-brand-border shadow-2xl max-w-sm ml-auto space-y-2 animate-fadeIn">
@@ -794,8 +794,8 @@ export const MangoAchar3DViewer = ({
                   onClick={() => setSelectedIngredient(ing)}
                   className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer shrink-0 ${
                     selectedIngredient.id === ing.id
-                      ? 'bg-brand-brown text-white shadow-md scale-105 ring-2 ring-amber-400/50'
-                      : 'hover:bg-amber-50 text-brand-brown'
+                      ?'bg-brand-brown text-white shadow-md scale-105 ring-2 ring-amber-400/50'
+                      :'hover:bg-amber-50 text-brand-brown'
                   }`}
                 >
                   <span className="text-base">{ing.icon}</span>
@@ -816,12 +816,12 @@ export const MangoAchar3DViewer = ({
             type="button"
             onClick={() => setIsAutoRotating(prev => !prev)}
             className={`flex items-center gap-1 text-[11px] font-bold hover:text-amber-400 transition-colors cursor-pointer ${
-              isAutoRotating ? 'text-amber-400' : 'text-white'
+              isAutoRotating ?'text-amber-400':'text-white'
             }`}
             title="Toggle 360 Turntable Rotation"
           >
             <Rotate3d className="w-3.5 h-3.5" />
-            <span>360° {isAutoRotating ? 'On' : 'Rotate'}</span>
+            <span>360° {isAutoRotating ?'On':'Rotate'}</span>
           </button>
 
           {/* Zoom Button */}
@@ -829,12 +829,12 @@ export const MangoAchar3DViewer = ({
             type="button"
             onClick={handleToggleZoom}
             className={`flex items-center gap-1 text-[11px] font-bold hover:text-amber-400 transition-colors cursor-pointer ${
-              isZoomedIn ? 'text-amber-400' : 'text-white'
+              isZoomedIn ?'text-amber-400':'text-white'
             }`}
             title="Inspect Extreme Close-Up Texture"
           >
             {isZoomedIn ? <ZoomOut className="w-3.5 h-3.5" /> : <ZoomIn className="w-3.5 h-3.5" />}
-            <span>{isZoomedIn ? 'Standard' : 'Close-up'}</span>
+            <span>{isZoomedIn ?'Standard':'Close-up'}</span>
           </button>
 
           {/* Reset Camera Button */}
@@ -856,7 +856,7 @@ export const MangoAchar3DViewer = ({
             title="Toggle Fullscreen"
           >
             {isFullscreen ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
-            <span className="hidden sm:inline">{isFullscreen ? 'Exit' : 'Full Screen'}</span>
+            <span className="hidden sm:inline">{isFullscreen ?'Exit':'Full Screen'}</span>
           </button>
 
         </div>

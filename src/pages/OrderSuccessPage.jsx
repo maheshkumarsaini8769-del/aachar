@@ -1,8 +1,8 @@
-import React, { useEffect } from 'react';
-import { CheckCircle2, Truck, ArrowRight, ShoppingBag, MapPin, PackageCheck } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import React, { useEffect } from'react';
+import { CheckCircle2, Truck, ArrowRight, ShoppingBag, MapPin, PackageCheck } from'lucide-react';
+import confetti from'canvas-confetti';
 
-export const OrderSuccessPage = ({ orderId = 'ORD123456789', orderSummary, onNavigate }) => {
+export const OrderSuccessPage = ({ orderId ='ORD123456789', orderSummary, onNavigate }) => {
   useEffect(() => {
     // Fire festive celebration confetti!
     try {
@@ -68,7 +68,7 @@ export const OrderSuccessPage = ({ orderId = 'ORD123456789', orderSummary, onNav
           {/* Actions */}
           <div className="space-y-3 pt-2">
             <button
-              onClick={() => onNavigate('account', { tab: 'orders', activeOrderId: orderId })}
+              onClick={() => onNavigate('account', { tab:'orders', activeOrderId: orderId })}
               className="w-full bg-brand-yellow hover:bg-brand-yellowHover text-brand-brown py-3.5 rounded-full font-extrabold text-sm flex items-center justify-center gap-2 shadow-sm transition-all"
             >
               <Truck className="w-4 h-4" />

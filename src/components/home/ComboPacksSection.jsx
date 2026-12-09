@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState } from'react';
 import { 
   Sparkles, 
   ArrowRight, 
@@ -12,112 +12,112 @@ import {
   RotateCcw,
   Star,
   Award
-} from 'lucide-react';
-import { useCart } from '../../context/CartContext';
-import { useAuth } from '../../context/AuthContext';
+} from'lucide-react';
+import { useCart } from'../../context/CartContext';
+import { useAuth } from'../../context/AuthContext';
 
 const COMBO_PACKS = [
   {
-    id: 'pack-2',
-    name: '2-Jar Starter Combo Box',
+    id:'pack-2',
+    name:'2-Jar Starter Combo Box',
     requiredCount: 2,
     price: 449,
     mrp: 549,
-    discount: '18% OFF',
+    discount:'18% OFF',
     savings: 100,
-    image: '/images/products/combo-2pack-duo.jpg',
-    desc: 'Pick any 2 Marusthali Achar jars (400g each)'
+    image:'/images/products/combo-2pack-duo.jpg',
+    desc:'Pick any 2 Marusthali Achar jars (400g each)'
   },
   {
-    id: 'pack-3',
-    name: '3-Jar Family Combo Box',
+    id:'pack-3',
+    name:'3-Jar Family Combo Box',
     requiredCount: 3,
     price: 649,
     mrp: 799,
-    discount: '19% OFF',
+    discount:'19% OFF',
     savings: 150,
     popular: true,
-    image: '/images/products/combo-3pack-heritage.jpg',
-    desc: 'Pick any 3 Marusthali Achar jars (400g each)'
+    image:'/images/products/combo-3pack-heritage.jpg',
+    desc:'Pick any 3 Marusthali Achar jars (400g each)'
   },
   {
-    id: 'pack-4',
-    name: '4-Jar Royal Combo Box',
+    id:'pack-4',
+    name:'4-Jar Royal Combo Box',
     requiredCount: 4,
     price: 849,
     mrp: 1099,
-    discount: '23% OFF',
+    discount:'23% OFF',
     savings: 250,
     bestValue: true,
-    image: '/images/products/combo-4pack-royal.jpg',
-    desc: 'Pick any 4 Marusthali Achar jars (400g each)'
+    image:'/images/products/combo-4pack-royal.jpg',
+    desc:'Pick any 4 Marusthali Achar jars (400g each)'
   }
 ];
 
 const ACHAR_BOX_FLAVORS = [
   {
-    id: 'mango-classic',
-    name: 'Classic Mango Achar',
-    tag: 'Bestseller Jar',
-    spice: 'Medium Spicy',
-    weight: '400g Glass Jar',
-    image: '/images/products/marusthali-mango-jar.jpg'
+    id:'mango-classic',
+    name:'Classic Mango Achar',
+    tag:'Bestseller Jar',
+    spice:'Medium Spicy',
+    weight:'400g Glass Jar',
+    image:'/images/products/marusthali-mango-jar.jpg'
   },
   {
-    id: 'red-chilli',
-    name: 'Stuffed Red Chilli Achar',
-    tag: 'Rajasthani Special',
-    spice: 'Hot & Zesty',
-    weight: '400g Glass Jar',
-    image: '/images/products/marusthali-chilli-jar.jpg'
+    id:'red-chilli',
+    name:'Stuffed Red Chilli Achar',
+    tag:'Rajasthani Special',
+    spice:'Hot & Zesty',
+    weight:'400g Glass Jar',
+    image:'/images/products/marusthali-chilli-jar.jpg'
   },
   {
-    id: 'nimbu-khatta-meetha',
-    name: 'Khatta-Meetha Nimbu Achar',
-    tag: 'Sun-Cured',
-    spice: 'Mild & Tangy',
-    weight: '400g Glass Jar',
-    image: '/images/products/marusthali-lemon-jar.jpg'
+    id:'nimbu-khatta-meetha',
+    name:'Khatta-Meetha Nimbu Achar',
+    tag:'Sun-Cured',
+    spice:'Mild & Tangy',
+    weight:'400g Glass Jar',
+    image:'/images/products/marusthali-lemon-jar.jpg'
   },
   {
-    id: 'garlic-special',
-    name: 'Desi Lasun (Garlic) Achar',
-    tag: 'Digestive',
-    spice: 'Bold Garlic',
-    weight: '400g Glass Jar',
-    image: '/images/products/marusthali-garlic-jar.jpg'
+    id:'garlic-special',
+    name:'Desi Lasun (Garlic) Achar',
+    tag:'Digestive',
+    spice:'Bold Garlic',
+    weight:'400g Glass Jar',
+    image:'/images/products/marusthali-garlic-jar.jpg'
   },
   {
-    id: 'mixed-pachranga',
-    name: 'Pachranga Mixed Achar',
-    tag: 'Family Favorite',
-    spice: 'Medium Spicy',
-    weight: '400g Glass Jar',
-    image: '/images/products/marusthali-mixed-jar.jpg'
+    id:'mixed-pachranga',
+    name:'Pachranga Mixed Achar',
+    tag:'Family Favorite',
+    spice:'Medium Spicy',
+    weight:'400g Glass Jar',
+    image:'/images/products/marusthali-mixed-jar.jpg'
   },
   {
-    id: 'green-chilli',
-    name: 'Bharwa Hari Mirch Achar',
-    tag: 'Fresh Batch',
-    spice: 'Chatpata',
-    weight: '400g Glass Jar',
-    image: '/images/products/marusthali-green-chilli-jar.jpg'
+    id:'green-chilli',
+    name:'Bharwa Hari Mirch Achar',
+    tag:'Fresh Batch',
+    spice:'Chatpata',
+    weight:'400g Glass Jar',
+    image:'/images/products/marusthali-green-chilli-jar.jpg'
   },
   {
-    id: 'marwari-heritage',
-    name: 'Rajasthani Heritage Methi Achar',
-    tag: 'Sikar Traditional',
-    spice: 'Traditional',
-    weight: '400g Glass Jar',
-    image: '/images/products/marusthali-heritage-jar.jpg'
+    id:'marwari-heritage',
+    name:'Rajasthani Heritage Methi Achar',
+    tag:'Sikar Traditional',
+    spice:'Traditional',
+    weight:'400g Glass Jar',
+    image:'/images/products/marusthali-heritage-jar.jpg'
   },
   {
-    id: 'spiced-kairi',
-    name: 'Marwari Masala Kairi Achar',
-    tag: 'Cold-Pressed Oil',
-    spice: 'Bold Masala',
-    weight: '400g Glass Jar',
-    image: '/images/products/mango-jar-classic.jpg'
+    id:'spiced-kairi',
+    name:'Marwari Masala Kairi Achar',
+    tag:'Cold-Pressed Oil',
+    spice:'Bold Masala',
+    weight:'400g Glass Jar',
+    image:'/images/products/mango-jar-classic.jpg'
   }
 ];
 
@@ -151,7 +151,7 @@ export const ComboPacksSection = ({ onNavigate }) => {
   };
 
   const handleAutoFill = () => {
-    const topIds = ['mango-classic', 'red-chilli', 'nimbu-khatta-meetha', 'garlic-special'];
+    const topIds = ['mango-classic','red-chilli','nimbu-khatta-meetha','garlic-special'];
     setSelectedFlavours(topIds.slice(0, selectedPack.requiredCount));
   };
 
@@ -163,7 +163,7 @@ export const ComboPacksSection = ({ onNavigate }) => {
       packSize: selectedPack.name,
       price: selectedPack.price,
       mrp: selectedPack.mrp,
-      packagingTheme: 'Marusthali Achar Combo Box',
+      packagingTheme:'Marusthali Achar Combo Box',
       flavours: selectedFlavours.map(id => {
         const item = ACHAR_BOX_FLAVORS.find(f => f.id === id);
         return item ? item.name : id;
@@ -184,7 +184,7 @@ export const ComboPacksSection = ({ onNavigate }) => {
   };
 
   return (
-    <section className="py-14 sm:py-20 bg-gradient-to-b from-[#FAF5EC] via-[#FDFBF7] to-[#FAF5EC] border-b border-[#E5D9C5] relative overflow-hidden">
+    <section className="py-14 sm:py-20 bg-white border-b border-gray-100 relative overflow-hidden">
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
@@ -211,8 +211,8 @@ export const ComboPacksSection = ({ onNavigate }) => {
                 onClick={() => handlePackChange(pack)}
                 className={`rounded-3xl p-4 sm:p-5 border-2 transition-all cursor-pointer flex flex-col justify-between relative ${
                   isSelected
-                    ? 'bg-[#FFF9EE] border-[#D97706] shadow-lg ring-2 ring-[#F5A623]/40'
-                    : 'bg-white border-[#E5D9C5] hover:border-[#D97706]'
+                    ?'bg-[#FFF9EE] border-[#D97706] shadow-lg ring-2 ring-[#F5A623]/40'
+                    :'bg-white border-[#E5D9C5] hover:border-[#D97706]'
                 }`}
               >
                 {pack.popular && (
@@ -256,10 +256,10 @@ export const ComboPacksSection = ({ onNavigate }) => {
                   </div>
                   <span className={`px-4 py-2 rounded-xl text-xs font-black transition-all ${
                     isSelected
-                      ? 'bg-[#2D1810] text-[#FBBF24]'
-                      : 'bg-[#FAF6EE] text-[#1F110B] border border-[#D5C7B8]'
+                      ?'bg-[#2D1810] text-[#FBBF24]'
+                      :'bg-[#FAF6EE] text-[#1F110B] border border-[#D5C7B8]'
                   }`}>
-                    {isSelected ? '✓ Selected Box' : 'Select Box'}
+                    {isSelected ?'✓ Selected Box':'Select Box'}
                   </span>
                 </div>
               </div>
@@ -283,8 +283,8 @@ export const ComboPacksSection = ({ onNavigate }) => {
               </div>
               <p className="text-xs sm:text-sm text-[#4A3B32] font-bold mt-1">
                 {isBoxComplete
-                  ? '🎉 Your Marusthali Achar Combo Box is ready! Click "Add Combo to Cart" below.'
-                  : `👇 Click on any Achar Box below to fill your remaining ${remainingCount} jar slot${remainingCount > 1 ? 's' : ''}.`}
+                  ?'Your Marusthali Achar Combo Box is ready! Click "Add Combo to Cart" below.'
+                  : ` Click on any Achar Box below to fill your remaining ${remainingCount} jar slot${remainingCount > 1 ?'s':''}.`}
               </p>
             </div>
 
@@ -324,10 +324,10 @@ export const ComboPacksSection = ({ onNavigate }) => {
 
             <div className={`grid gap-4 ${
               selectedPack.requiredCount === 2
-                ? 'grid-cols-2 max-w-xl mx-auto'
+                ?'grid-cols-2 max-w-xl mx-auto'
                 : selectedPack.requiredCount === 3
-                ? 'grid-cols-1 sm:grid-cols-3 max-w-3xl mx-auto'
-                : 'grid-cols-2 lg:grid-cols-4'
+                ?'grid-cols-1 sm:grid-cols-3 max-w-3xl mx-auto'
+                :'grid-cols-2 lg:grid-cols-4'
             }`}>
               {Array.from({ length: selectedPack.requiredCount }).map((_, idx) => {
                 const flavourId = selectedFlavours[idx];
@@ -338,8 +338,8 @@ export const ComboPacksSection = ({ onNavigate }) => {
                     key={idx}
                     className={`rounded-2xl p-3 transition-all flex flex-col justify-between ${
                       flavour
-                        ? 'bg-white border-2 border-[#FBBF24] shadow-md'
-                        : 'bg-white/10 border-2 border-dashed border-amber-300/50 min-h-[210px] items-center justify-center text-center'
+                        ?'bg-white border-2 border-[#FBBF24] shadow-md'
+                        :'bg-white/10 border-2 border-dashed border-amber-300/50 min-h-[210px] items-center justify-center text-center'
                     }`}
                   >
                     {flavour ? (
@@ -416,10 +416,10 @@ export const ComboPacksSection = ({ onNavigate }) => {
                     onClick={() => !isBoxFull && handleToggleFlavour(flavour.id)}
                     className={`rounded-2xl p-3.5 border-2 transition-all flex flex-col justify-between cursor-pointer ${
                       isSelected
-                        ? 'border-[#1E5631] bg-emerald-50/70 shadow-md ring-2 ring-[#1E5631]/20'
+                        ?'border-[#1E5631] bg-emerald-50/70 shadow-md ring-2 ring-[#1E5631]/20'
                         : isBoxFull
-                        ? 'border-[#E8DDCD] bg-gray-50 opacity-60 cursor-not-allowed'
-                        : 'border-[#E8DDCD] bg-[#FAF6EE]/60 hover:bg-white hover:border-[#D97706] hover:shadow-md'
+                        ?'border-[#E8DDCD] bg-gray-50 opacity-60 cursor-not-allowed'
+                        :'border-[#E8DDCD] bg-[#FAF6EE]/60 hover:bg-white hover:border-[#D97706] hover:shadow-md'
                     }`}
                   >
                     <div>
@@ -456,10 +456,10 @@ export const ComboPacksSection = ({ onNavigate }) => {
                       disabled={isBoxFull}
                       className={`mt-3 w-full py-2.5 px-3 rounded-xl text-xs font-black flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                         isSelected
-                          ? 'bg-[#1E5631] text-white'
+                          ?'bg-[#1E5631] text-white'
                           : isBoxFull
-                          ? 'bg-gray-200 text-gray-500 cursor-not-allowed'
-                          : 'bg-[#F5A623] hover:bg-[#e09210] text-[#1F110B] shadow-2xs'
+                          ?'bg-gray-200 text-gray-500 cursor-not-allowed'
+                          :'bg-[#F5A623] hover:bg-[#e09210] text-[#1F110B] shadow-2xs'
                       }`}
                     >
                       {isSelected ? (
@@ -494,7 +494,7 @@ export const ComboPacksSection = ({ onNavigate }) => {
                 </span>
               </div>
               <p className="text-xs text-[#4A3B32] font-bold mt-0.5">
-                Total Combo Price: <strong className="text-lg font-black text-[#1E5631]">₹{selectedPack.price}</strong>{' '}
+                Total Combo Price: <strong className="text-lg font-black text-[#1E5631]">₹{selectedPack.price}</strong>{''}
                 <span className="line-through text-gray-400">₹{selectedPack.mrp}</span> • Free Wooden Spoon & Safe Glass Packing
               </p>
             </div>
@@ -506,17 +506,17 @@ export const ComboPacksSection = ({ onNavigate }) => {
                 disabled={!isBoxComplete}
                 className={`flex-1 sm:flex-initial px-6 py-3.5 rounded-xl font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer ${
                   isBoxComplete
-                    ? 'bg-[#1E5631] hover:bg-[#153e23] text-white'
-                    : 'bg-gray-200 text-gray-500 cursor-not-allowed'
+                    ?'bg-[#1E5631] hover:bg-[#153e23] text-white'
+                    :'bg-gray-200 text-gray-500 cursor-not-allowed'
                 }`}
               >
                 <ShoppingBag className="w-4 h-4" />
                 <span>
                   {addedSuccess
-                    ? '✓ Combo Box Added to Cart!'
+                    ?'✓ Combo Box Added to Cart!'
                     : isBoxComplete
                     ? `Add ${selectedPack.requiredCount}-Jar Combo to Cart (₹${selectedPack.price})`
-                    : `Pick ${remainingCount} More Achar Box${remainingCount > 1 ? 'es' : ''}`}
+                    : `Pick ${remainingCount} More Achar Box${remainingCount > 1 ?'es':''}`}
                 </span>
               </button>
 

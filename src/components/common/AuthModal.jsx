@@ -1,6 +1,9 @@
-import React, { useState } from 'react';
-import { X, ArrowRight, ArrowLeft, ShieldCheck, CheckCircle2 } from 'lucide-react';
+import React, { useState, useRef } from 'react';
+import { X, ArrowRight, ArrowLeft, CheckCircle2 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+
+const OTP_LENGTH = 6;
+const EXPECTED_OTP = '000000';
 
 export const AuthModal = () => {
   const { isAuthModalOpen, closeAuthModal, login, register, checkUserByPhone } = useAuth();
@@ -8,10 +11,11 @@ export const AuthModal = () => {
   // Steps: 'phone' -> 'otp' -> (if new user) 'register_details'
   const [step, setStep] = useState('phone');
   const [phone, setPhone] = useState('');
-  const [otp, setOtp] = useState('');
+  const [otpDigits, setOtpDigits] = useState(Array(OTP_LENGTH).fill(''));
   const [isChecking, setIsChecking] = useState(false);
   const [existingUser, setExistingUser] = useState(null);
   const [errorMsg, setErrorMsg] = useState('');
+  const otpRefs = useRef([]);
 
   const [profileForm, setProfileForm] = useState({
     name: '',
@@ -26,7 +30,7 @@ export const AuthModal = () => {
   const resetModal = () => {
     setStep('phone');
     setPhone('');
-    setOtp('');
+    setOtpDigits(Array(OTP_LENGTH).fill(''));
     setExistingUser(null);
     setErrorMsg('');
     setProfileForm({ name: '', email: '', pincode: '', city: '', addressLine: '' });
@@ -35,6 +39,20 @@ export const AuthModal = () => {
   const handleClose = () => {
     resetModal();
     closeAuthModal();
+  };
+
+  const handleCrossClick = () => {
+    setErrorMsg('');
+    if (step === 'register_details') {
+      setStep('otp');
+      return;
+    }
+    if (step === 'otp') {
+      setOtpDigits(Array(OTP_LENGTH).fill(''));
+      setStep('phone');
+      return;
+    }
+    handleClose();
   };
 
   // Step 1: Check if phone is already registered, then move to OTP
@@ -51,21 +69,63 @@ export const AuthModal = () => {
     try {
       const result = await checkUserByPhone(cleanPhone);
       setExistingUser(result?.exists ? (result.user || { phone: cleanPhone }) : null);
+      setOtpDigits(Array(OTP_LENGTH).fill(''));
       setStep('otp');
     } catch {
       setExistingUser(null);
+      setOtpDigits(Array(OTP_LENGTH).fill(''));
       setStep('otp');
     } finally {
       setIsChecking(false);
     }
   };
 
-  // Step 2: Verify OTP -> If existing user, login directly; if new user, go to profile completion
+  const handleOtpBoxChange = (idx, rawVal) => {
+    const digitsOnly = rawVal.replace(/\D/g, '');
+    if (!digitsOnly) {
+      const next = [...otpDigits];
+      next[idx] = '';
+      setOtpDigits(next);
+      return;
+    }
+    if (digitsOnly.length > 1) {
+      const next = [...otpDigits];
+      for (let i = 0; i < OTP_LENGTH - idx && i < digitsOnly.length; i++) {
+        next[idx + i] = digitsOnly[i];
+      }
+      setOtpDigits(next);
+      const focusIdx = Math.min(OTP_LENGTH - 1, idx + digitsOnly.length);
+      otpRefs.current[focusIdx]?.focus();
+      return;
+    }
+
+    const next = [...otpDigits];
+    next[idx] = digitsOnly[0];
+    setOtpDigits(next);
+    if (idx < OTP_LENGTH - 1) {
+      otpRefs.current[idx + 1]?.focus();
+    }
+  };
+
+  const handleOtpKeyDown = (idx, e) => {
+    if (e.key === 'Backspace' && !otpDigits[idx] && idx > 0) {
+      const next = [...otpDigits];
+      next[idx - 1] = '';
+      setOtpDigits(next);
+      otpRefs.current[idx - 1]?.focus();
+    }
+  };
+
+  // Step 2: Verify 6-digit OTP against EXPECTED_OTP
   const handleVerifyOtp = (e) => {
     e.preventDefault();
-    const cleanOtp = otp.replace(/\D/g, '');
-    if (cleanOtp.length < 4) {
-      setErrorMsg('Please enter the 4-digit OTP sent to your mobile.');
+    const cleanOtp = otpDigits.join('');
+    if (cleanOtp.length < OTP_LENGTH) {
+      setErrorMsg('Please enter the 6-digit OTP.');
+      return;
+    }
+    if (cleanOtp !== EXPECTED_OTP) {
+      setErrorMsg('Invalid OTP. Please try again.');
       return;
     }
 
@@ -76,7 +136,6 @@ export const AuthModal = () => {
       login(cleanPhone, existingUser.name);
       resetModal();
     } else {
-      // Not registered yet -> proceed directly to registration details
       setStep('register_details');
     }
   };
@@ -116,26 +175,23 @@ export const AuthModal = () => {
         {/* Top Bar */}
         <div className="px-6 pt-6 pb-4 border-b border-[#EFE7DA] flex items-start justify-between">
           <div>
-            <span className="text-xs font-semibold text-[#B45309] uppercase tracking-wider">
-              Marusthali Achar
-            </span>
-            <h3 className="font-serif text-2xl font-bold text-[#1F110B] mt-1">
+            <h3 className="font-serif text-2xl font-bold text-[#1F110B]">
               {step === 'phone' && 'Sign In'}
               {step === 'otp' && 'Verify OTP'}
               {step === 'register_details' && 'Complete Your Profile'}
             </h3>
             <p className="text-sm text-[#6E5246] mt-1">
               {step === 'phone' && 'Enter your mobile number to continue.'}
-              {step === 'otp' && `Enter the 4-digit code sent to +91 ${phone}`}
-              {step === 'register_details' && 'Looks like you are new here. Add your details to finish.'}
+              {step === 'otp' && 'Enter OTP'}
+              {step === 'register_details' && 'Add your details to finish.'}
             </p>
           </div>
 
           <button
             type="button"
-            onClick={handleClose}
+            onClick={handleCrossClick}
             className="w-8 h-8 rounded-full hover:bg-[#FAF6EE] flex items-center justify-center text-[#6E5246] hover:text-[#1F110B] transition-colors cursor-pointer"
-            aria-label="Close"
+            aria-label={step === 'phone' ? 'Close' : 'Back'}
           >
             <X className="w-5 h-5" />
           </button>
@@ -182,23 +238,17 @@ export const AuthModal = () => {
                 <span>{isChecking ? 'Checking...' : 'Continue'}</span>
                 {!isChecking && <ArrowRight className="w-4 h-4" />}
               </button>
-
-              <p className="text-xs text-[#6E5246] text-center pt-1">
-                We automatically check if your number is registered. New customers are guided to setup in the next step.
-              </p>
             </form>
           )}
 
-          {/* STEP 2: VERIFY OTP */}
+          {/* STEP 2: VERIFY 6-DIGIT OTP */}
           {step === 'otp' && (
-            <form onSubmit={handleVerifyOtp} className="space-y-4">
+            <form onSubmit={handleVerifyOtp} autoComplete="off" className="space-y-4">
               <div className="flex items-center justify-between text-xs text-[#6E5246] bg-[#FAF6EE] px-3.5 py-2.5 rounded-xl border border-[#E5D9C5]">
-                <span>
-                  {existingUser ? 'Account found' : 'New mobile number'} • <strong>+91 {phone}</strong>
-                </span>
+                <span className="font-semibold text-[#1F110B] tabular-nums">+91 {phone}</span>
                 <button
                   type="button"
-                  onClick={() => { setStep('phone'); setOtp(''); setErrorMsg(''); }}
+                  onClick={() => { setStep('phone'); setOtpDigits(Array(OTP_LENGTH).fill('')); setErrorMsg(''); }}
                   className="text-[#B45309] font-semibold hover:underline flex items-center gap-1 cursor-pointer"
                 >
                   <ArrowLeft className="w-3 h-3" /> Change
@@ -206,20 +256,27 @@ export const AuthModal = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#4A3B32] uppercase tracking-wider mb-2">
-                  4-Digit OTP
+                <label className="block text-xs font-semibold text-[#4A3B32] mb-2">
+                  Enter OTP
                 </label>
-                <input
-                  type="text"
-                  inputMode="numeric"
-                  maxLength={6}
-                  value={otp}
-                  onChange={(e) => setOtp(e.target.value.replace(/\D/g, ''))}
-                  placeholder="Enter OTP (e.g. 1234)"
-                  className="w-full border border-[#D8C7B4] focus:border-[#B45309] focus:ring-2 focus:ring-[#B45309]/15 rounded-xl bg-[#FDFBF7] px-4 py-3 text-center text-xl font-bold tracking-[0.4em] text-[#1F110B] placeholder:tracking-normal placeholder:text-sm placeholder:font-normal placeholder-[#9E8B7B] focus:outline-none"
-                  autoFocus
-                  required
-                />
+                <div className="grid grid-cols-6 gap-2">
+                  {otpDigits.map((digit, idx) => (
+                    <input
+                      key={idx}
+                      ref={(el) => { otpRefs.current[idx] = el; }}
+                      type="tel"
+                      inputMode="numeric"
+                      autoComplete="off"
+                      maxLength={6}
+                      value={digit}
+                      onChange={(e) => handleOtpBoxChange(idx, e.target.value)}
+                      onKeyDown={(e) => handleOtpKeyDown(idx, e)}
+                      autoFocus={idx === 0}
+                      className="w-full h-12 border border-[#D8C7B4] focus:border-[#B45309] focus:ring-2 focus:ring-[#B45309]/15 rounded-xl bg-[#FDFBF7] text-center text-lg font-semibold text-[#1F110B] tabular-nums focus:outline-none"
+                      aria-label={`OTP digit ${idx + 1}`}
+                    />
+                  ))}
+                </div>
               </div>
 
               <button
@@ -233,7 +290,7 @@ export const AuthModal = () => {
           )}
 
           {/* STEP 3: NEW USER REGISTRATION DETAILS (AUTO-ROUTED WHEN NOT REGISTERED) */}
-          {step === 'register_details' && (
+          {step ==='register_details'&& (
             <form onSubmit={handleCompleteRegistration} className="space-y-3.5">
               <div>
                 <label className="block text-xs font-semibold text-[#4A3B32] mb-1">
@@ -259,7 +316,7 @@ export const AuthModal = () => {
                     type="text"
                     maxLength={6}
                     value={profileForm.pincode}
-                    onChange={(e) => setProfileForm({ ...profileForm, pincode: e.target.value.replace(/\D/g, '') })}
+                    onChange={(e) => setProfileForm({ ...profileForm, pincode: e.target.value.replace(/\D/g,'') })}
                     placeholder="e.g. 332001"
                     className="w-full border border-[#D8C7B4] focus:border-[#B45309] rounded-xl bg-[#FDFBF7] px-3.5 py-2.5 text-sm text-[#1F110B] focus:outline-none"
                   />
@@ -300,12 +357,6 @@ export const AuthModal = () => {
               </button>
             </form>
           )}
-        </div>
-
-        {/* Minimal Footer */}
-        <div className="px-6 py-3 bg-[#FAF6EE] border-t border-[#EFE7DA] flex items-center justify-center gap-1.5 text-xs text-[#6E5246]">
-          <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" />
-          <span>Safe &amp; encrypted customer login</span>
         </div>
       </div>
     </div>

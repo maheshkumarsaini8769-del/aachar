@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState } from'react';
 import { 
   Sparkles, 
   ShieldCheck, 
@@ -13,7 +13,7 @@ import {
   ChevronRight,
   Users,
   FlaskConical
-} from 'lucide-react';
+} from'lucide-react';
 
 export const ThreeTsSection = ({ onNavigate }) => {
   const [selectedBatch, setSelectedBatch] = useState('SKR-2026-AAM');
@@ -22,28 +22,28 @@ export const ThreeTsSection = ({ onNavigate }) => {
 
   const BATCH_DATA = {
     'SKR-2026-AAM': {
-      pickleName: 'Classic Ramkela Mango Pickle',
-      harvestLocation: 'Sikar Orchards, Shekhawati, Rajasthan',
-      artisanLead: 'Shanti Devi & Group (Sikar)',
-      sunCuredDays: '28 Days Solar Curing',
-      oilPurity: '100% Cold-Pressed Mustard Oil',
-      syntheticVinegar: '0.00% (Lab Verified Nil)',
-      benzoates: '0.00% (Lab Verified Nil)',
-      fssaiLicense: 'FSSAI Lic. #12224026000189',
-      packagedDate: '02 Oct 2026',
-      bestBefore: '01 Oct 2028 (24 Months)'
+      pickleName:'Classic Ramkela Mango Pickle',
+      harvestLocation:'Sikar Orchards, Shekhawati, Rajasthan',
+      artisanLead:'Shanti Devi & Group (Sikar)',
+      sunCuredDays:'28 Days Solar Curing',
+      oilPurity:'100% Cold-Pressed Mustard Oil',
+      syntheticVinegar:'0.00% (Lab Verified Nil)',
+      benzoates:'0.00% (Lab Verified Nil)',
+      fssaiLicense:'FSSAI Lic. #12224026000189',
+      packagedDate:'02 Oct 2026',
+      bestBefore:'01 Oct 2028 (24 Months)'
     },
     'SKR-2026-MIRCH': {
-      pickleName: 'Banarasi Stuffed Red Chilli Pickle',
-      harvestLocation: 'Chandauli, UP & Sikar Hub',
-      artisanLead: 'Kamla Bai & Sikar Artisans',
-      sunCuredDays: '21 Days Solar Curing',
-      oilPurity: '100% Cold-Pressed Mustard Oil',
-      syntheticVinegar: '0.00% (Lab Verified Nil)',
-      benzoates: '0.00% (Lab Verified Nil)',
-      fssaiLicense: 'FSSAI Lic. #12224026000189',
-      packagedDate: '28 Sep 2026',
-      bestBefore: '27 Sep 2028 (24 Months)'
+      pickleName:'Banarasi Stuffed Red Chilli Pickle',
+      harvestLocation:'Chandauli, UP & Sikar Hub',
+      artisanLead:'Kamla Bai & Sikar Artisans',
+      sunCuredDays:'21 Days Solar Curing',
+      oilPurity:'100% Cold-Pressed Mustard Oil',
+      syntheticVinegar:'0.00% (Lab Verified Nil)',
+      benzoates:'0.00% (Lab Verified Nil)',
+      fssaiLicense:'FSSAI Lic. #12224026000189',
+      packagedDate:'28 Sep 2026',
+      bestBefore:'27 Sep 2028 (24 Months)'
     }
   };
 
@@ -58,7 +58,7 @@ export const ThreeTsSection = ({ onNavigate }) => {
   const currentBatch = BATCH_DATA[selectedBatch] || BATCH_DATA['SKR-2026-AAM'];
 
   return (
-    <section className="py-16 sm:py-20 bg-gradient-to-b from-[#FAF5EB] via-[#FDFBF7] to-[#FAF5EB] border-b border-brand-yellow/30 relative overflow-hidden">
+    <section className="py-16 sm:py-20 bg-white border-b border-gray-100 relative overflow-hidden">
       {/* Decorative ambient watermarks */}
       <div className="absolute top-1/2 left-0 w-80 h-80 bg-amber-200/20 rounded-full blur-3xl pointer-events-none -translate-y-1/2" />
       <div className="absolute top-1/2 right-0 w-80 h-80 bg-emerald-200/20 rounded-full blur-3xl pointer-events-none -translate-y-1/2" />
@@ -235,7 +235,7 @@ export const ThreeTsSection = ({ onNavigate }) => {
               className="w-full sm:w-auto bg-brand-yellow hover:bg-brand-yellowHover text-brand-brown font-extrabold text-xs sm:text-sm px-6 py-3 rounded-xl flex items-center justify-center gap-2 shadow-xs transition-all shrink-0 hover:scale-105 active:scale-95"
             >
               <Search className="w-4 h-4" />
-              <span>{isVerifying ? 'Verifying Lab Report...' : 'Verify Lab Certificate'}</span>
+              <span>{isVerifying ?'Verifying Lab Report...':'Verify Lab Certificate'}</span>
             </button>
           </div>
         </div>

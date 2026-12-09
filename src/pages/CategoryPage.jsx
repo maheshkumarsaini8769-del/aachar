@@ -1,24 +1,24 @@
-import React, { useState, useMemo } from 'react';
-import { useParams } from 'react-router-dom';
-import { categories } from '../data/categories';
-import { products } from '../data/products';
-import { CategoryHero } from '../components/category/CategoryHero';
-import { ProductCard } from '../components/product/ProductCard';
+import React, { useState, useMemo } from'react';
+import { useParams } from'react-router-dom';
+import { categories } from'../data/categories';
+import { products } from'../data/products';
+import { CategoryHero } from'../components/category/CategoryHero';
+import { ProductCard } from'../components/product/ProductCard';
 
 export const CategoryPage = ({ categoryId: propCategoryId, onNavigate, onQuickView }) => {
   const { categoryId: paramCategoryId } = useParams();
-  const categoryId = propCategoryId || paramCategoryId || 'mango';
+  const categoryId = propCategoryId || paramCategoryId ||'mango';
   const currentCategory = categories.find(c => c.id === categoryId) || categories[1];
   const [sortBy, setSortBy] = useState('popularity');
 
   // Filter products by this category
   const categoryProducts = useMemo(() => {
     let prods = [];
-    if (currentCategory.id === 'jain') {
+    if (currentCategory.id ==='jain') {
       prods = products.filter(p => 
-        p.category !== 'garlic' && 
-        p.category !== 'festive' && 
-        p.category !== 'mix' &&
+        p.category !=='garlic'&& 
+        p.category !=='festive'&& 
+        p.category !=='mix'&&
         !p.id.includes('lahsun') && 
         !p.id.includes('lasun') && 
         !p.id.includes('adrak')
@@ -27,9 +27,9 @@ export const CategoryPage = ({ categoryId: propCategoryId, onNavigate, onQuickVi
       prods = products.filter(p => p.category === currentCategory.id);
     }
 
-    if (sortBy === 'price-low') return [...prods].sort((a, b) => a.price - b.price);
-    if (sortBy === 'price-high') return [...prods].sort((a, b) => b.price - a.price);
-    if (sortBy === 'rating') return [...prods].sort((a, b) => b.rating - a.rating);
+    if (sortBy ==='price-low') return [...prods].sort((a, b) => a.price - b.price);
+    if (sortBy ==='price-high') return [...prods].sort((a, b) => b.price - a.price);
+    if (sortBy ==='rating') return [...prods].sort((a, b) => b.rating - a.rating);
     return prods;
   }, [currentCategory.id, sortBy]);
 
@@ -41,11 +41,11 @@ export const CategoryPage = ({ categoryId: propCategoryId, onNavigate, onQuickVi
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
 
         {/* Special Jain Satvik Assurance Banner when on Jain Category */}
-        {currentCategory.id === 'jain' && (
+        {currentCategory.id ==='jain'&& (
           <div className="mb-8 bg-gradient-to-r from-emerald-900 via-emerald-800 to-green-900 text-white rounded-3xl p-5 sm:p-7 border-2 border-amber-400/60 shadow-lg flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="space-y-1.5 text-center md:text-left">
               <div className="inline-flex items-center gap-1.5 bg-amber-400 text-[#2D1810] px-3 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider">
-                <span>🌿 100% Pure Jain & Satvik Guarantee</span>
+                <span> 100% Pure Jain & Satvik Guarantee</span>
               </div>
               <h3 className="font-serif text-xl sm:text-2xl font-black text-amber-100">
                 Prepared in Separate Utensils • Strictly No Onion, No Garlic & Root-Free
@@ -62,16 +62,11 @@ export const CategoryPage = ({ categoryId: propCategoryId, onNavigate, onQuickVi
           </div>
         )}
 
-        {/* Top Bar: Count & Sort */}
+        {/* Top Bar: Title & Sort */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-          <div>
-            <h2 className="font-serif text-xl sm:text-2xl font-bold text-brand-brown">
-              {currentCategory.name} Varieties
-            </h2>
-            <p className="text-xs text-brand-brownMuted">
-              Showing {categoryProducts.length} authentic handcrafted options
-            </p>
-          </div>
+          <h2 className="font-serif text-xl sm:text-2xl font-bold text-brand-brown">
+            {currentCategory.name}
+          </h2>
 
           <div className="flex items-center gap-2 text-xs font-bold text-brand-brown">
             <span className="hidden sm:inline text-brand-brownMuted">Sort by:</span>
@@ -98,21 +93,6 @@ export const CategoryPage = ({ categoryId: propCategoryId, onNavigate, onQuickVi
               onQuickView={onQuickView}
             />
           ))}
-        </div>
-
-        {/* Category Description & Heritage Box */}
-        <div className="mt-14 bg-brand-cream/60 rounded-3xl p-6 sm:p-8 border border-brand-border">
-          <div className="max-w-3xl space-y-3">
-            <span className="text-xs font-bold text-brand-green uppercase tracking-wider block">
-              Heritage Note
-            </span>
-            <h3 className="font-serif text-lg sm:text-xl font-bold text-brand-brown">
-              About Marusthali Achar's {currentCategory.name}
-            </h3>
-            <p className="text-xs sm:text-sm text-brand-brownMuted leading-relaxed">
-              {currentCategory.description} All ingredients are sourced from farmer cooperatives across Rajasthan, cleaned by hand, and seasoned with authentic stone-ground spices. Guaranteed 100% natural, zero chemical vinegar, and safely packed in premium food-grade glass jars.
-            </p>
-          </div>
         </div>
 
       </div>

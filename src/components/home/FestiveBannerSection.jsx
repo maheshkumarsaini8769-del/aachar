@@ -1,5 +1,5 @@
-import React from 'react';
-import { ArrowRight, Gift, Sparkles } from 'lucide-react';
+import React from'react';
+import { ArrowRight, Gift, Sparkles } from'lucide-react';
 
 export const FestiveBannerSection = ({ onNavigate }) => {
   return (

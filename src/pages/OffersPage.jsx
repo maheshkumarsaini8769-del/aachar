@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
-import { Tag, Sparkles, Copy, Check, ChevronRight, ArrowRight } from 'lucide-react';
-import { offers } from '../data/offers';
-import { useCart } from '../context/CartContext';
+import React, { useState } from'react';
+import { Tag, Sparkles, Copy, Check, ChevronRight, ArrowRight } from'lucide-react';
+import { offers } from'../data/offers';
+import { useCart } from'../context/CartContext';
 
 export const OffersPage = ({ onNavigate }) => {
   const { applyCoupon, openCart } = useCart();
@@ -79,8 +79,8 @@ export const OffersPage = ({ onNavigate }) => {
                   onClick={() => handleCopy(offer.code)}
                   className={`px-5 py-2.5 rounded-xl font-bold text-xs flex items-center gap-1.5 transition-all shadow-xs ${
                     copiedCode === offer.code
-                      ? 'bg-emerald-700 text-white'
-                      : 'bg-brand-brown hover:bg-brand-brownLight text-white'
+                      ?'bg-emerald-700 text-white'
+                      :'bg-brand-brown hover:bg-brand-brownLight text-white'
                   }`}
                 >
                   {copiedCode === offer.code ? (

@@ -1,4 +1,4 @@
-import React from 'react';
+import React from'react';
 
 /**
  * ProductTrustBadges
@@ -8,7 +8,7 @@ import React from 'react';
  * 3. "Sun-Dried" (Radiant golden sun with sun-cured warmth rays)
  * 4. "No Chemical Preservatives" (Chemistry flask with red X badge)
  */
-export const ProductTrustBadges = ({ className = '' }) => {
+export const ProductTrustBadges = ({ className =''}) => {
   return (
     <div className={`w-full bg-white rounded-2xl sm:rounded-3xl border border-[#E8DDCD] p-4 sm:p-6 shadow-xs ${className}`}>
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 items-start">

@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect } from'react';
 import { 
   Star, 
   CheckCircle, 
@@ -14,9 +14,9 @@ import {
   ShoppingBag,
   Filter,
   Check
-} from 'lucide-react';
-import { initialReviews, reviewStats } from '../data/reviews';
-import { products } from '../data/products';
+} from'lucide-react';
+import { initialReviews, reviewStats } from'../data/reviews';
+import { products } from'../data/products';
 
 export const ReviewsPage = ({ onNavigate, viewParams = {} }) => {
   // Load reviews from localStorage or fall back to initialReviews
@@ -30,7 +30,7 @@ export const ReviewsPage = ({ onNavigate, viewParams = {} }) => {
   });
 
   const [ratingFilter, setRatingFilter] = useState('all');
-  const [productFilter, setProductFilter] = useState(viewParams.productId || 'all');
+  const [productFilter, setProductFilter] = useState(viewParams.productId ||'all');
   const [withPhotosOnly, setWithPhotosOnly] = useState(false);
   const [isWriteModalOpen, setIsWriteModalOpen] = useState(Boolean(viewParams.openWriteModal));
   const [lightboxImage, setLightboxImage] = useState(null);
@@ -49,11 +49,11 @@ export const ReviewsPage = ({ onNavigate, viewParams = {} }) => {
 
   // Write review form state
   const [newReview, setNewReview] = useState({
-    productId: viewParams.productId || 'aam-classic',
-    userName: '',
-    location: '',
+    productId: viewParams.productId ||'aam-classic',
+    userName:'',
+    location:'',
     rating: 5,
-    comment: '',
+    comment:'',
     images: []
   });
   const [submittedToast, setSubmittedToast] = useState(false);
@@ -106,7 +106,7 @@ export const ReviewsPage = ({ onNavigate, viewParams = {} }) => {
       reader.readAsDataURL(file);
     });
 
-    if (e.target) e.target.value = '';
+    if (e.target) e.target.value ='';
   };
 
   // Remove uploaded photo
@@ -119,11 +119,11 @@ export const ReviewsPage = ({ onNavigate, viewParams = {} }) => {
 
   // Quick 1-click sample customer photos
   const sampleCustomerPhotos = [
-    { label: 'Classic Ceramic Jar', src: '/images/products/marusthali-mango-jar.jpg', emoji: '🏺' },
-    { label: 'Serving Bowl', src: '/images/products/achar-bowl-serving.jpg', emoji: '🥣' },
-    { label: 'Stuffed Chilli Jar', src: '/images/products/jar-bharwa-mirch.jpg', emoji: '🌶️' },
-    { label: 'Garlic Pickle Jar', src: '/images/products/jar-lahsun-classic.jpg', emoji: '🧄' },
-    { label: 'Mixed Pickle Bowl', src: '/images/products/card-mix.jpg', emoji: '🥗' }
+    { label:'Classic Ceramic Jar', src:'/images/products/marusthali-mango-jar.jpg', emoji:''},
+    { label:'Serving Bowl', src:'/images/products/achar-bowl-serving.jpg', emoji:''},
+    { label:'Stuffed Chilli Jar', src:'/images/products/jar-bharwa-mirch.jpg', emoji:''},
+    { label:'Garlic Pickle Jar', src:'/images/products/jar-lahsun-classic.jpg', emoji:''},
+    { label:'Mixed Pickle Bowl', src:'/images/products/card-mix.jpg', emoji:''}
   ];
 
   const handleAddSamplePhoto = (src) => {
@@ -143,9 +143,9 @@ export const ReviewsPage = ({ onNavigate, viewParams = {} }) => {
       id: `rev-${Date.now()}`,
       productId: newReview.productId,
       userName: newReview.userName,
-      location: newReview.location || 'India',
+      location: newReview.location ||'India',
       rating: newReview.rating,
-      date: 'Just now',
+      date:'Just now',
       verified: true,
       comment: newReview.comment,
       helpfulCount: 0,
@@ -155,11 +155,11 @@ export const ReviewsPage = ({ onNavigate, viewParams = {} }) => {
     saveReviews([item, ...reviewsList]);
     setIsWriteModalOpen(false);
     setNewReview({
-      productId: 'aam-classic',
-      userName: '',
-      location: '',
+      productId:'aam-classic',
+      userName:'',
+      location:'',
       rating: 5,
-      comment: '',
+      comment:'',
       images: []
     });
     setSubmittedToast(true);
@@ -168,10 +168,10 @@ export const ReviewsPage = ({ onNavigate, viewParams = {} }) => {
 
   // Filter logic
   const filteredReviews = reviewsList.filter(r => {
-    if (ratingFilter !== 'all' && r.rating !== Number(ratingFilter)) {
+    if (ratingFilter !=='all'&& r.rating !== Number(ratingFilter)) {
       return false;
     }
-    if (productFilter !== 'all' && r.productId !== productFilter) {
+    if (productFilter !=='all'&& r.productId !== productFilter) {
       return false;
     }
     if (withPhotosOnly && (!r.images || r.images.length === 0)) {
@@ -199,10 +199,10 @@ export const ReviewsPage = ({ onNavigate, viewParams = {} }) => {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-6 border-b border-brand-border gap-4">
           <div>
             <span className="text-xs font-bold text-brand-green uppercase tracking-wider block mb-1">
-              Real Household Experiences • 100% Verified
+              Real Household Experiences
             </span>
             <h1 className="font-serif text-2xl sm:text-4xl font-extrabold text-brand-brown">
-              Customer Reviews (Verified Stories)
+              Customer Reviews
             </h1>
             <p className="text-xs sm:text-sm text-brand-brownMuted mt-1">
               Authentic photo reviews and feedback from families across India
@@ -270,18 +270,18 @@ export const ReviewsPage = ({ onNavigate, viewParams = {} }) => {
             {/* Left: Star Rating Pills */}
             <div className="flex items-center gap-2 overflow-x-auto pb-1">
               {[
-                { id: 'all', label: 'All Ratings' },
-                { id: '5', label: '5 Stars ★' },
-                { id: '4', label: '4 Stars ★' },
-                { id: '3', label: '3 Stars ★' }
+                { id:'all', label:'All Ratings'},
+                { id:'5', label:'5 Stars'},
+                { id:'4', label:'4 Stars'},
+                { id:'3', label:'3 Stars'}
               ].map(f => (
                 <button
                   key={f.id}
                   onClick={() => setRatingFilter(f.id)}
                   className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all border whitespace-nowrap ${
                     ratingFilter === f.id
-                      ? 'bg-brand-brown text-white border-brand-brown shadow-xs'
-                      : 'bg-brand-bg text-brand-brown border-brand-border hover:bg-brand-cream'
+                      ?'bg-brand-brown text-white border-brand-brown shadow-xs'
+                      :'bg-brand-bg text-brand-brown border-brand-border hover:bg-brand-cream'
                   }`}
                 >
                   {f.label}
@@ -293,12 +293,12 @@ export const ReviewsPage = ({ onNavigate, viewParams = {} }) => {
                 onClick={() => setWithPhotosOnly(!withPhotosOnly)}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all border flex items-center gap-1.5 whitespace-nowrap ${
                   withPhotosOnly
-                    ? 'bg-amber-100 text-amber-900 border-amber-300 font-extrabold shadow-xs'
-                    : 'bg-brand-bg text-brand-brown border-brand-border hover:bg-brand-cream'
+                    ?'bg-amber-100 text-amber-900 border-amber-300 font-extrabold shadow-xs'
+                    :'bg-brand-bg text-brand-brown border-brand-border hover:bg-brand-cream'
                 }`}
               >
                 <Camera className="w-3.5 h-3.5 text-amber-700" />
-                <span>With Photos 📸</span>
+                <span>With Photos </span>
               </button>
             </div>
 
@@ -327,25 +327,25 @@ export const ReviewsPage = ({ onNavigate, viewParams = {} }) => {
           <div className="pt-2 border-t border-brand-border/60 flex items-center gap-1.5 overflow-x-auto text-[11px]">
             <span className="text-brand-brownMuted font-bold shrink-0">Popular:</span>
             {[
-              { id: 'aam-classic', label: '🥭 Classic Mango' },
-              { id: 'lal-mirch-bharwa', label: '🌶️ Stuffed Banarasi Chilli' },
-              { id: 'garlic-lahsun', label: '🧄 Country Garlic' },
-              { id: 'nimbu-khatta-meetha', label: '🍋 Sweet & Tangy Lemon' },
-              { id: 'mix-pachranga', label: '🥗 Mixed Pachranga' }
+              { id:'aam-classic', label:'Classic Mango'},
+              { id:'lal-mirch-bharwa', label:'Stuffed Banarasi Chilli'},
+              { id:'garlic-lahsun', label:'Country Garlic'},
+              { id:'nimbu-khatta-meetha', label:'Sweet & Tangy Lemon'},
+              { id:'mix-pachranga', label:'Mixed Pachranga'}
             ].map(chip => (
               <button
                 key={chip.id}
-                onClick={() => setProductFilter(productFilter === chip.id ? 'all' : chip.id)}
+                onClick={() => setProductFilter(productFilter === chip.id ?'all': chip.id)}
                 className={`px-2.5 py-1 rounded-lg border transition-colors whitespace-nowrap font-medium ${
                   productFilter === chip.id
-                    ? 'bg-amber-100 text-amber-900 border-amber-300 font-bold'
-                    : 'bg-white text-brand-brown border-brand-border hover:bg-brand-cream'
+                    ?'bg-amber-100 text-amber-900 border-amber-300 font-bold'
+                    :'bg-white text-brand-brown border-brand-border hover:bg-brand-cream'
                 }`}
               >
                 {chip.label}
               </button>
             ))}
-            {productFilter !== 'all' && (
+            {productFilter !=='all'&& (
               <button
                 onClick={() => setProductFilter('all')}
                 className="text-brand-green hover:underline font-bold text-[11px] ml-2 shrink-0"
@@ -359,7 +359,7 @@ export const ReviewsPage = ({ onNavigate, viewParams = {} }) => {
         {/* Results Counter */}
         <div className="flex items-center justify-between text-xs text-brand-brownMuted mb-4 px-1">
           <span>Showing <strong>{filteredReviews.length}</strong> reviews</span>
-          {productFilter !== 'all' && productMap[productFilter] && (
+          {productFilter !=='all'&& productMap[productFilter] && (
             <span className="text-brand-brown font-semibold">
               Filtered for: {productMap[productFilter].name}
             </span>
@@ -370,7 +370,7 @@ export const ReviewsPage = ({ onNavigate, viewParams = {} }) => {
         {filteredReviews.length === 0 && (
           <div className="bg-white rounded-3xl p-12 text-center border border-brand-border shadow-xs space-y-3">
             <div className="w-16 h-16 bg-amber-50 rounded-full flex items-center justify-center mx-auto text-3xl">
-              🥒
+              
             </div>
             <h3 className="font-serif text-lg font-bold text-brand-brown">
               No reviews found matching your filters
@@ -409,7 +409,7 @@ export const ReviewsPage = ({ onNavigate, viewParams = {} }) => {
                     title="Click to view this pickle product"
                   >
                     <img 
-                      src={product.image || '/images/products/marusthali-mango-jar.jpg'} 
+                      src={product.image ||'/images/products/marusthali-mango-jar.jpg'} 
                       alt={product.name} 
                       className="w-5 h-5 rounded-full object-cover border border-amber-300 group-hover:scale-110 transition-transform" 
                     />
@@ -437,12 +437,6 @@ export const ReviewsPage = ({ onNavigate, viewParams = {} }) => {
                     <div>
                       <div className="flex items-center gap-1.5">
                         <h4 className="font-bold text-sm text-brand-brown">{r.userName}</h4>
-                        {r.verified && (
-                          <span className="inline-flex items-center gap-1 text-[10px] text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full font-bold">
-                            <CheckCircle className="w-3 h-3 text-emerald-600" />
-                            Verified Buyer
-                          </span>
-                        )}
                       </div>
                       <span className="text-[11px] text-brand-brownMuted">{r.location}</span>
                     </div>
@@ -453,7 +447,7 @@ export const ReviewsPage = ({ onNavigate, viewParams = {} }) => {
                       {[...Array(5)].map((_, i) => (
                         <Star
                           key={i}
-                          className={`w-4 h-4 ${i < r.rating ? 'fill-current text-amber-500' : 'text-gray-200'}`}
+                          className={`w-4 h-4 ${i < r.rating ?'fill-current text-amber-500':'text-gray-200'}`}
                         />
                       ))}
                     </div>
@@ -576,21 +570,17 @@ export const ReviewsPage = ({ onNavigate, viewParams = {} }) => {
             onClick={() => setIsWriteModalOpen(false)} 
             className="fixed inset-0 bg-black/60 backdrop-blur-xs" 
           />
-          <div className="relative w-full max-w-xl bg-white rounded-3xl shadow-2xl p-6 sm:p-7 border border-brand-border z-10 space-y-4 my-8 animate-scale-up max-h-[90vh] overflow-y-auto">
+          <div className="relative w-full max-w-md bg-white rounded-2xl shadow-2xl p-5 sm:p-6 border border-gray-200 z-10 space-y-4 my-8 animate-scale-up max-h-[90vh] overflow-y-auto">
             
             {/* Header */}
-            <div className="flex items-center justify-between border-b border-brand-border pb-3.5">
-              <div>
-                <span className="text-[10px] font-bold text-brand-green uppercase tracking-wider block">
-                  Share Your Household Experience
-                </span>
-                <h3 className="font-serif text-xl font-extrabold text-brand-brown">
-                  Write a Pickle Review (Share Your Experience)
-                </h3>
-              </div>
+            <div className="flex items-center justify-between border-b border-gray-100 pb-3">
+              <h3 className="font-serif text-lg font-bold text-[#1F110B]">
+                Write a Review
+              </h3>
               <button 
                 onClick={() => setIsWriteModalOpen(false)} 
-                className="p-1.5 rounded-full hover:bg-brand-cream text-brand-brown"
+                className="p-1.5 rounded-full hover:bg-gray-100 text-gray-600 cursor-pointer"
+                aria-label="Close"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -598,88 +588,35 @@ export const ReviewsPage = ({ onNavigate, viewParams = {} }) => {
 
             <form onSubmit={handleReviewSubmit} className="space-y-4 text-xs">
               
-              {/* 1. PRODUCT PICKER (Crucial User Requirement: "jis product ka dena h") */}
-              <div className="space-y-1.5 bg-amber-50/50 p-3.5 rounded-2xl border border-amber-200/70">
-                <label className="block font-extrabold text-brand-brown text-xs flex items-center justify-between">
-                  <span>1. Select Pickle *</span>
-                  <span className="text-[10px] font-medium text-amber-800">37 Authentic Varieties</span>
+              {/* 1. Product */}
+              <div className="space-y-1.5">
+                <label className="block font-semibold text-[#1F110B]">
+                  Product *
                 </label>
-                
                 <select
                   value={newReview.productId}
                   onChange={(e) => setNewReview({ ...newReview, productId: e.target.value })}
-                  className="w-full bg-white border border-brand-border rounded-xl p-2.5 text-xs text-brand-brown font-bold focus:outline-none focus:ring-1 focus:ring-brand-green"
+                  className="w-full bg-gray-50 border border-gray-200 focus:border-[#B45309] focus:bg-white rounded-xl p-2.5 text-xs text-[#1F110B] font-medium focus:outline-none"
                 >
                   {products.map(p => (
                     <option key={p.id} value={p.id}>
-                      {p.name} ({p.hindiName}) - {p.categoryName}
+                      {p.name}
                     </option>
                   ))}
                 </select>
-
-                {/* Selected Product Visual Card Preview */}
-                <div className="mt-2.5 flex items-center gap-3 bg-white p-2.5 rounded-xl border border-amber-200 shadow-2xs">
-                  <img
-                    src={selectedFormProduct.image || '/images/products/marusthali-mango-jar.jpg'}
-                    alt={selectedFormProduct.name}
-                    className="w-12 h-12 object-cover rounded-lg border border-brand-border shrink-0"
-                  />
-                  <div className="flex-1 min-w-0">
-                    <h5 className="font-bold text-xs text-brand-brown truncate">
-                      {selectedFormProduct.name}
-                    </h5>
-                    <p className="text-[11px] text-amber-800 font-medium">
-                      {selectedFormProduct.hindiName}
-                    </p>
-                    <div className="flex items-center gap-2 mt-0.5">
-                      <span className="text-[10px] bg-brand-cream px-2 py-0.5 rounded-full text-brand-brown font-semibold">
-                        {selectedFormProduct.categoryName}
-                      </span>
-                      <span className="text-[10px] font-bold text-brand-green">
-                        ₹{selectedFormProduct.price}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Quick 1-click popular pickle chips */}
-                <div className="pt-2 flex items-center gap-1 overflow-x-auto text-[10px]">
-                  <span className="text-brand-brownMuted font-bold shrink-0">Quick Pick:</span>
-                  {[
-                    { id: 'aam-classic', label: '🥭 Classic Mango' },
-                    { id: 'lal-mirch-bharwa', label: '🌶️ Stuffed Chilli' },
-                    { id: 'garlic-lahsun', label: '🧄 Country Garlic' },
-                    { id: 'nimbu-khatta-meetha', label: '🍋 Sweet Lemon' },
-                    { id: 'mix-pachranga', label: '🥗 Mixed Pickle' }
-                  ].map(item => (
-                    <button
-                      type="button"
-                      key={item.id}
-                      onClick={() => setNewReview({ ...newReview, productId: item.id })}
-                      className={`px-2 py-0.5 rounded-md border whitespace-nowrap transition-colors ${
-                        newReview.productId === item.id
-                          ? 'bg-amber-200 text-amber-900 border-amber-400 font-bold'
-                          : 'bg-white text-brand-brown border-brand-border hover:bg-brand-cream'
-                      }`}
-                    >
-                      {item.label}
-                    </button>
-                  ))}
-                </div>
               </div>
 
-              {/* 2. PHOTO UPLOADER (Crucial User Requirement: "uss ki images dal ske okk") */}
+              {/* 2. Photos */}
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <label className="block font-extrabold text-brand-brown text-xs">
-                    2. Attach Photos (Max 6)
+                  <label className="block font-semibold text-[#1F110B]">
+                    Photos (Optional)
                   </label>
-                  <span className="text-[10px] text-brand-brownMuted font-mono">
-                    {newReview.images.length}/6 attached
+                  <span className="text-[11px] text-gray-400">
+                    {newReview.images.length}/6
                   </span>
                 </div>
 
-                {/* Hidden file input */}
                 <input
                   type="file"
                   ref={fileInputRef}
@@ -689,142 +626,99 @@ export const ReviewsPage = ({ onNavigate, viewParams = {} }) => {
                   className="hidden"
                 />
 
-                {/* Upload Trigger Area */}
-                <div 
+                <button
+                  type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="border-2 border-dashed border-amber-300 hover:border-amber-500 bg-amber-50/40 hover:bg-amber-50/80 rounded-2xl p-4 text-center cursor-pointer transition-all space-y-1"
+                  className="w-full border border-dashed border-gray-300 hover:border-[#B45309] bg-gray-50 hover:bg-white rounded-xl py-3 px-4 flex items-center justify-center gap-2 text-xs font-semibold text-[#1F110B] cursor-pointer transition-colors"
                 >
-                  <div className="w-10 h-10 rounded-full bg-white border border-amber-200 flex items-center justify-center mx-auto text-amber-700 shadow-2xs">
-                    <Upload className="w-5 h-5" />
-                  </div>
-                  <p className="font-bold text-xs text-brand-brown">
-                    Click to browse photos from phone/computer
-                  </p>
-                  <p className="text-[10px] text-brand-brownMuted">
-                    Supports JPG, PNG, WEBP (Unboxing, Jar, Dining thali)
-                  </p>
-                </div>
+                  <Upload className="w-4 h-4 text-gray-500" />
+                  <span>Add Photos</span>
+                </button>
 
-                {/* Quick 1-click Authentic Sample Photos */}
-                <div className="p-2.5 bg-brand-cream/60 rounded-xl border border-brand-border/60 space-y-1.5">
-                  <span className="text-[10px] font-bold text-brand-brown flex items-center gap-1">
-                    <Sparkles className="w-3 h-3 text-amber-600" />
-                    Or add quick authentic achar photos with 1-click:
-                  </span>
-                  <div className="flex flex-wrap gap-1.5">
-                    {sampleCustomerPhotos.map(sample => (
-                      <button
-                        key={sample.label}
-                        type="button"
-                        onClick={() => handleAddSamplePhoto(sample.src)}
-                        className="text-[10px] px-2.5 py-1 rounded-lg bg-white border border-brand-border hover:border-amber-400 text-brand-brown flex items-center gap-1 font-medium transition-colors"
-                      >
-                        <span>{sample.emoji}</span>
-                        <span>{sample.label}</span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Uploaded Photo Preview Strip */}
                 {newReview.images.length > 0 && (
-                  <div className="space-y-1 pt-1">
-                    <span className="text-[10px] font-bold text-emerald-800 flex items-center gap-1">
-                      <Check className="w-3 h-3" />
-                      Attached Photos ({newReview.images.length}):
-                    </span>
-                    <div className="flex flex-wrap gap-2">
-                      {newReview.images.map((img, idx) => (
-                        <div key={idx} className="relative group w-16 h-16 rounded-xl border border-brand-border overflow-hidden bg-white shadow-2xs">
-                          <img
-                            src={img}
-                            alt="Uploaded preview"
-                            className="w-full h-full object-cover"
-                          />
-                          <button
-                            type="button"
-                            onClick={() => handleRemovePhoto(idx)}
-                            className="absolute top-1 right-1 w-5 h-5 rounded-full bg-black/70 text-white flex items-center justify-center hover:bg-rose-600 transition-colors"
-                            title="Remove photo"
-                          >
-                            <X className="w-3 h-3" />
-                          </button>
-                        </div>
-                      ))}
-                    </div>
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    {newReview.images.map((img, idx) => (
+                      <div key={idx} className="relative w-14 h-14 rounded-lg border border-gray-200 overflow-hidden bg-white">
+                        <img
+                          src={img}
+                          alt="Preview"
+                          className="w-full h-full object-cover"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => handleRemovePhoto(idx)}
+                          className="absolute top-0.5 right-0.5 w-4 h-4 rounded-full bg-black/70 text-white flex items-center justify-center"
+                          title="Remove"
+                        >
+                          <X className="w-2.5 h-2.5" />
+                        </button>
+                      </div>
+                    ))}
                   </div>
                 )}
               </div>
 
-              {/* 3. Star Rating */}
+              {/* 3. Rating */}
               <div>
-                <label className="block font-bold text-brand-brown mb-1">
-                  3. Your Rating *
+                <label className="block font-semibold text-[#1F110B] mb-1">
+                  Rating *
                 </label>
-                <div className="flex items-center gap-2">
-                  <div className="flex gap-1.5">
-                    {[1, 2, 3, 4, 5].map(star => (
-                      <button
-                        key={star}
-                        type="button"
-                        onClick={() => setNewReview({ ...newReview, rating: star })}
-                        className="p-1 hover:scale-110 transition-transform"
-                      >
-                        <Star
-                          className={`w-7 h-7 ${
-                            star <= newReview.rating ? 'fill-current text-amber-500' : 'text-gray-300'
-                          }`}
-                        />
-                      </button>
-                    ))}
-                  </div>
-                  <span className="font-bold text-brand-brown text-xs pl-2">
-                    {newReview.rating === 5 && '🌟 Outstanding Flavor'}
-                    {newReview.rating === 4 && '👍 Very Good'}
-                    {newReview.rating === 3 && '😐 Average'}
-                    {newReview.rating <= 2 && '👎 Needs Improvement'}
-                  </span>
+                <div className="flex gap-1">
+                  {[1, 2, 3, 4, 5].map(star => (
+                    <button
+                      key={star}
+                      type="button"
+                      onClick={() => setNewReview({ ...newReview, rating: star })}
+                      className="p-1 cursor-pointer"
+                    >
+                      <Star
+                        className={`w-6 h-6 ${
+                          star <= newReview.rating ? 'fill-current text-amber-500' : 'text-gray-300'
+                        }`}
+                      />
+                    </button>
+                  ))}
                 </div>
               </div>
 
-              {/* 4. Full Name & Location */}
+              {/* 4. Name & City */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-bold text-brand-brown mb-1">Your Full Name *</label>
+                  <label className="block font-semibold text-[#1F110B] mb-1">Name *</label>
                   <input
                     type="text"
                     required
                     value={newReview.userName}
                     onChange={(e) => setNewReview({ ...newReview, userName: e.target.value })}
-                    placeholder="e.g. Ramesh Chandra"
-                    className="w-full bg-brand-bg border border-brand-border rounded-xl p-2.5 text-xs text-brand-brown focus:outline-none focus:ring-1 focus:ring-brand-green"
+                    placeholder="Your name"
+                    className="w-full bg-gray-50 border border-gray-200 focus:border-[#B45309] focus:bg-white rounded-xl p-2.5 text-xs text-[#1F110B] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-bold text-brand-brown mb-1">City / State</label>
+                  <label className="block font-semibold text-[#1F110B] mb-1">City</label>
                   <input
                     type="text"
                     value={newReview.location}
                     onChange={(e) => setNewReview({ ...newReview, location: e.target.value })}
-                    placeholder="e.g. Jaipur, Rajasthan"
-                    className="w-full bg-brand-bg border border-brand-border rounded-xl p-2.5 text-xs text-brand-brown focus:outline-none focus:ring-1 focus:ring-brand-green"
+                    placeholder="Your city"
+                    className="w-full bg-gray-50 border border-gray-200 focus:border-[#B45309] focus:bg-white rounded-xl p-2.5 text-xs text-[#1F110B] focus:outline-none"
                   />
                 </div>
               </div>
 
-              {/* 5. Detailed Review Text */}
+              {/* 5. Review */}
               <div>
-                <label className="block font-bold text-brand-brown mb-1">
-                  Your Honest Review *
+                <label className="block font-semibold text-[#1F110B] mb-1">
+                  Review *
                 </label>
                 <textarea
                   rows={3}
                   required
                   value={newReview.comment}
                   onChange={(e) => setNewReview({ ...newReview, comment: e.target.value })}
-                  placeholder="How did you like the aroma of mustard oil, stone-ground spices, and jar packaging?"
-                  className="w-full bg-brand-bg border border-brand-border rounded-xl p-2.5 text-xs text-brand-brown focus:outline-none focus:ring-1 focus:ring-brand-green"
+                  placeholder="Write your review..."
+                  className="w-full bg-gray-50 border border-gray-200 focus:border-[#B45309] focus:bg-white rounded-xl p-2.5 text-xs text-[#1F110B] focus:outline-none"
                 />
               </div>
 
@@ -842,7 +736,7 @@ export const ReviewsPage = ({ onNavigate, viewParams = {} }) => {
                   className="w-2/3 bg-brand-yellow hover:bg-brand-yellowHover text-brand-brown py-2.5 rounded-full font-extrabold text-xs shadow-xs transition-all flex items-center justify-center gap-2"
                 >
                   <CheckCircle className="w-4 h-4" />
-                  <span>Submit Verified Review</span>
+                  <span>Submit Review</span>
                 </button>
               </div>
             </form>

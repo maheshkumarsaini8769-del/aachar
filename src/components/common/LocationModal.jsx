@@ -1,17 +1,17 @@
-import React, { useState } from 'react';
-import { X, MapPin, CheckCircle2, AlertCircle, Truck, Calendar } from 'lucide-react';
-import { useLocation } from '../../context/LocationContext';
+import React, { useState } from'react';
+import { X, MapPin, CheckCircle2, AlertCircle, Truck, Calendar } from'lucide-react';
+import { useLocation } from'../../context/LocationContext';
 
 export const LocationModal = () => {
   const { isLocationModalOpen, closeLocationModal, currentLocation, checkPincode, lookupPincodeLive, updateLocation } = useLocation();
-  const [pinInput, setPinInput] = useState(currentLocation?.pincode || '');
+  const [pinInput, setPinInput] = useState(currentLocation?.pincode ||'');
   const [feedback, setFeedback] = useState(null);
   const [loading, setLoading] = useState(false);
 
   if (!isLocationModalOpen) return null;
 
   const runCheck = async (targetPin) => {
-    const clean = (targetPin || '').trim();
+    const clean = (targetPin ||'').trim();
     const syncRes = checkPincode(clean);
     setFeedback(syncRes);
 
@@ -38,7 +38,7 @@ export const LocationModal = () => {
   };
 
   const handlePinChange = (e) => {
-    const val = e.target.value.replace(/\D/g, '').slice(0, 6);
+    const val = e.target.value.replace(/\D/g,'').slice(0, 6);
     setPinInput(val);
     if (val.length === 6) {
       runCheck(val);
@@ -98,7 +98,7 @@ export const LocationModal = () => {
                 type="submit"
                 className="bg-[#1E5631] hover:bg-[#164225] text-white px-5 py-2.5 rounded-xl text-xs font-black transition-colors cursor-pointer"
               >
-                {loading ? 'Checking...' : 'Check'}
+                {loading ?'Checking...':'Check'}
               </button>
             </div>
           </form>
@@ -110,7 +110,7 @@ export const LocationModal = () => {
                 ✓ Serviceable Location
               </span>
               <span className="inline-flex items-center gap-1 bg-[#F5A623] text-[#1F110B] text-xs font-black px-3 py-0.5 rounded-full">
-                <Truck className="w-3.5 h-3.5" /> {feedback?.days || currentLocation.estimate || '1-2 Days'}
+                <Truck className="w-3.5 h-3.5" /> {feedback?.days || currentLocation.estimate ||'1-2 Days'}
               </span>
             </div>
 
@@ -118,7 +118,7 @@ export const LocationModal = () => {
               <p className="text-sm sm:text-base font-black text-[#1F110B] flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4 text-[#1E5631] shrink-0" />
                 <span>
-                  📍 {feedback?.area || currentLocation.area || currentLocation.city}, {feedback?.city || currentLocation.city} ({feedback?.state || currentLocation.state})
+                   {feedback?.area || currentLocation.area || currentLocation.city}, {feedback?.city || currentLocation.city} ({feedback?.state || currentLocation.state})
                 </span>
               </p>
               <p className="text-xs font-mono font-bold text-[#4A3B32] mt-0.5">
@@ -129,7 +129,7 @@ export const LocationModal = () => {
             <div className="pt-2 border-t border-[#E5D9C5] flex items-center justify-between text-xs font-extrabold text-[#1E5631]">
               <span className="flex items-center gap-1">
                 <Calendar className="w-3.5 h-3.5" />
-                Expected Delivery: By {feedback?.expectedDate || currentLocation.expectedDate || '2 Days'}
+                Expected Delivery: By {feedback?.expectedDate || currentLocation.expectedDate ||'2 Days'}
               </span>
               <span className="text-[#B45309]">COD Available ✓</span>
             </div>
@@ -149,10 +149,10 @@ export const LocationModal = () => {
             </span>
             <div className="grid grid-cols-2 gap-2 text-xs">
               {[
-                { pin: '332001', city: 'Sikar', days: '1 Day' },
-                { pin: '302001', city: 'Jaipur', days: '1-2 Days' },
-                { pin: '110001', city: 'New Delhi', days: '2-3 Days' },
-                { pin: '400001', city: 'Mumbai', days: '3-4 Days' }
+                { pin:'332001', city:'Sikar', days:'1 Day'},
+                { pin:'302001', city:'Jaipur', days:'1-2 Days'},
+                { pin:'110001', city:'New Delhi', days:'2-3 Days'},
+                { pin:'400001', city:'Mumbai', days:'3-4 Days'}
               ].map((item) => (
                 <button
                   key={item.pin}

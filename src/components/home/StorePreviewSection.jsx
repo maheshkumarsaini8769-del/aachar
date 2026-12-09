@@ -1,6 +1,6 @@
-import React from 'react';
-import { MapPin, Phone, Clock, ArrowRight, ExternalLink } from 'lucide-react';
-import { stores } from '../../data/stores';
+import React from'react';
+import { MapPin, Phone, Clock, ArrowRight, ExternalLink } from'lucide-react';
+import { stores } from'../../data/stores';
 
 export const StorePreviewSection = ({ onNavigate }) => {
   const mainStore = stores[0];

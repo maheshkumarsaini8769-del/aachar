@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from'react';
 import { 
   Sparkles, 
   Check, 
@@ -11,173 +11,173 @@ import {
   CheckCircle2,
   Zap,
   RotateCcw
-} from 'lucide-react';
-import { useCart } from '../context/CartContext';
-import { useAuth } from '../context/AuthContext';
+} from'lucide-react';
+import { useCart } from'../context/CartContext';
+import { useAuth } from'../context/AuthContext';
 
 // 3 Combo Pack Box Options
 const COMBO_PACK_OPTIONS = [
   {
-    id: 'pack-2',
-    name: '2-Jar Starter Combo Box',
-    subtitle: 'Classic Starter Pair',
+    id:'pack-2',
+    name:'2-Jar Starter Combo Box',
+    subtitle:'Classic Starter Pair',
     requiredCount: 2,
     price: 449,
     mrp: 549,
-    discount: '18% OFF',
+    discount:'18% OFF',
     savings: 100,
-    image: '/images/products/combo-2pack-duo.jpg',
-    desc: 'Pick any 2 Marusthali Achar jar boxes (400g each).'
+    image:'/images/products/combo-2pack-duo.jpg',
+    desc:'Pick any 2 Marusthali Achar jar boxes (400g each).'
   },
   {
-    id: 'pack-3',
-    name: '3-Jar Family Combo Box',
-    subtitle: 'Most Loved Family Selection',
+    id:'pack-3',
+    name:'3-Jar Family Combo Box',
+    subtitle:'Most Loved Family Selection',
     requiredCount: 3,
     price: 649,
     mrp: 799,
-    discount: '19% OFF',
+    discount:'19% OFF',
     savings: 150,
     popular: true,
-    image: '/images/products/combo-3pack-heritage.jpg',
-    desc: 'Our bestselling 3-jar combo box for daily family meals.'
+    image:'/images/products/combo-3pack-heritage.jpg',
+    desc:'Our bestselling 3-jar combo box for daily family meals.'
   },
   {
-    id: 'pack-4',
-    name: '4-Jar Royal Combo Box',
-    subtitle: 'Grand Family Crate',
+    id:'pack-4',
+    name:'4-Jar Royal Combo Box',
+    subtitle:'Grand Family Crate',
     requiredCount: 4,
     price: 849,
     mrp: 1099,
-    discount: '23% OFF',
+    discount:'23% OFF',
     savings: 250,
     bestValue: true,
-    image: '/images/products/combo-4pack-royal.jpg',
-    desc: 'Best value combo box with 4 full 400g Marusthali Achar jars.'
+    image:'/images/products/combo-4pack-royal.jpg',
+    desc:'Best value combo box with 4 full 400g Marusthali Achar jars.'
   }
 ];
 
 // 12 Authentic Marusthali Achar Jar Boxes
 const FLAVOUR_CATALOG = [
   { 
-    id: 'mango-classic', 
-    name: 'Classic Mango Achar', 
-    image: '/images/products/marusthali-mango-jar.jpg', 
-    tag: 'Bestseller Jar', 
-    spice: 'Medium Spicy 🌶️', 
-    weight: '400g Glass Jar',
-    category: 'mango',
-    desc: 'Tart Ramkela mangoes sun-cured with stone-ground spices in cold-pressed mustard oil.'
+    id:'mango-classic', 
+    name:'Classic Mango Achar', 
+    image:'/images/products/marusthali-mango-jar.jpg', 
+    tag:'Bestseller Jar', 
+    spice:'Medium Spicy', 
+    weight:'400g Glass Jar',
+    category:'mango',
+    desc:'Tart Ramkela mangoes sun-cured with stone-ground spices in cold-pressed mustard oil.'
   },
   { 
-    id: 'nimbu-khatta-meetha', 
-    name: 'Sweet & Tangy Nimbu Achar', 
-    image: '/images/products/marusthali-lemon-jar.jpg', 
-    tag: 'Sun-Cured Jar', 
-    spice: 'Mild & Sweet 🍋', 
-    weight: '400g Glass Jar',
-    category: 'citrus',
-    desc: 'Thin-skin Kagzi lemons aged in digestive black salt and pure jaggery.'
+    id:'nimbu-khatta-meetha', 
+    name:'Sweet & Tangy Nimbu Achar', 
+    image:'/images/products/marusthali-lemon-jar.jpg', 
+    tag:'Sun-Cured Jar', 
+    spice:'Mild & Sweet', 
+    weight:'400g Glass Jar',
+    category:'citrus',
+    desc:'Thin-skin Kagzi lemons aged in digestive black salt and pure jaggery.'
   },
   { 
-    id: 'stuffed-red-chilli', 
-    name: 'Stuffed Red Chilli Achar', 
-    image: '/images/products/marusthali-chilli-jar.jpg', 
-    tag: 'Fiery Heritage', 
-    spice: 'Hot & Zesty 🌶️🌶️', 
-    weight: '400g Glass Jar',
-    category: 'spicy',
-    desc: 'Whole sun-dried red chillies generously stuffed with roasted amchur-rai masala.'
+    id:'stuffed-red-chilli', 
+    name:'Stuffed Red Chilli Achar', 
+    image:'/images/products/marusthali-chilli-jar.jpg', 
+    tag:'Fiery Heritage', 
+    spice:'Hot & Zesty', 
+    weight:'400g Glass Jar',
+    category:'spicy',
+    desc:'Whole sun-dried red chillies generously stuffed with roasted amchur-rai masala.'
   },
   { 
-    id: 'mix-pachranga', 
-    name: 'Pachranga Mixed Achar', 
-    image: '/images/products/marusthali-mixed-jar.jpg', 
-    tag: 'Pachranga Blend', 
-    spice: 'Medium Spicy 🌶️', 
-    weight: '400g Glass Jar',
-    category: 'all',
-    desc: 'Wholesome medley of mango, carrot, green chilli, lime, and ginger.'
+    id:'mix-pachranga', 
+    name:'Pachranga Mixed Achar', 
+    image:'/images/products/marusthali-mixed-jar.jpg', 
+    tag:'Pachranga Blend', 
+    spice:'Medium Spicy', 
+    weight:'400g Glass Jar',
+    category:'all',
+    desc:'Wholesome medley of mango, carrot, green chilli, lime, and ginger.'
   },
   { 
-    id: 'country-garlic', 
-    name: 'Desi Lasun (Garlic) Achar', 
-    image: '/images/products/marusthali-garlic-jar.jpg', 
-    tag: 'Digestive Jar', 
-    spice: 'Rich & Pungent 🧄', 
-    weight: '400g Glass Jar',
-    category: 'spicy',
-    desc: 'Golden hand-peeled garlic cloves steeped in mustard paste and aromatic spices.'
+    id:'country-garlic', 
+    name:'Desi Lasun (Garlic) Achar', 
+    image:'/images/products/marusthali-garlic-jar.jpg', 
+    tag:'Digestive Jar', 
+    spice:'Rich & Pungent', 
+    weight:'400g Glass Jar',
+    category:'spicy',
+    desc:'Golden hand-peeled garlic cloves steeped in mustard paste and aromatic spices.'
   },
   { 
-    id: 'green-chilli-bharwa', 
-    name: 'Rajasthani Green Chilli Achar', 
-    image: '/images/products/marusthali-green-chilli-jar.jpg', 
-    tag: 'Fresh Batch', 
-    spice: 'Chatpata 🌶️', 
-    weight: '400g Glass Jar',
-    category: 'spicy',
-    desc: 'Crisp green chillies stuffed with yellow rai, fennel, and tangy amchur masala.'
+    id:'green-chilli-bharwa', 
+    name:'Rajasthani Green Chilli Achar', 
+    image:'/images/products/marusthali-green-chilli-jar.jpg', 
+    tag:'Fresh Batch', 
+    spice:'Chatpata', 
+    weight:'400g Glass Jar',
+    category:'spicy',
+    desc:'Crisp green chillies stuffed with yellow rai, fennel, and tangy amchur masala.'
   },
   { 
-    id: 'rajasthani-marwari', 
-    name: 'Royal Marwari Heritage Achar', 
-    image: '/images/products/marusthali-heritage-jar.jpg', 
-    tag: 'Sikar Special', 
-    spice: 'Medium Spicy 🌶️', 
-    weight: '400g Glass Jar',
-    category: 'mango',
-    desc: 'Royal Shekhawati recipe prepared in glazed ceramic barnis with compounded hing.'
+    id:'rajasthani-marwari', 
+    name:'Royal Marwari Heritage Achar', 
+    image:'/images/products/marusthali-heritage-jar.jpg', 
+    tag:'Sikar Special', 
+    spice:'Medium Spicy', 
+    weight:'400g Glass Jar',
+    category:'mango',
+    desc:'Royal Shekhawati recipe prepared in glazed ceramic barnis with compounded hing.'
   },
   { 
-    id: 'methi-dana-aam', 
-    name: 'Methi Dana & Mango Achar', 
-    image: '/images/products/marusthali-heritage-jar.jpg', 
-    tag: 'Ayurvedic Jar', 
-    spice: 'Mild & Wholesome 🌿', 
-    weight: '400g Glass Jar',
-    category: 'all',
-    desc: 'Plump sprouted methi seeds soaked in tangy raw mango extract.'
+    id:'methi-dana-aam', 
+    name:'Methi Dana & Mango Achar', 
+    image:'/images/products/marusthali-heritage-jar.jpg', 
+    tag:'Ayurvedic Jar', 
+    spice:'Mild & Wholesome', 
+    weight:'400g Glass Jar',
+    category:'all',
+    desc:'Plump sprouted methi seeds soaked in tangy raw mango extract.'
   },
   { 
-    id: 'kachha-kairi', 
-    name: 'Crisp Green Kairi Achar', 
-    image: '/images/products/mango-jar-classic.jpg', 
-    tag: 'Fresh Harvest', 
-    spice: 'Tangy Crunch 🥭', 
-    weight: '400g Glass Jar',
-    category: 'mango',
-    desc: 'Early harvest raw baby mango chunks tossed with kalonji and cold-pressed mustard oil.'
+    id:'kachha-kairi', 
+    name:'Crisp Green Kairi Achar', 
+    image:'/images/products/mango-jar-classic.jpg', 
+    tag:'Fresh Harvest', 
+    spice:'Tangy Crunch', 
+    weight:'400g Glass Jar',
+    category:'mango',
+    desc:'Early harvest raw baby mango chunks tossed with kalonji and cold-pressed mustard oil.'
   },
   { 
-    id: 'chatpata-spiced', 
-    name: 'Tangy Chatpata Mango Achar', 
-    image: '/images/products/mango-jar-spiced.jpg', 
-    tag: 'Extra Tangy', 
-    spice: 'Zesty & Fiery 🌶️', 
-    weight: '400g Glass Jar',
-    category: 'spicy',
-    desc: 'Stone-ground cracked black pepper, roasted jeera, and dry amchur punch.'
+    id:'chatpata-spiced', 
+    name:'Tangy Chatpata Mango Achar', 
+    image:'/images/products/mango-jar-spiced.jpg', 
+    tag:'Extra Tangy', 
+    spice:'Zesty & Fiery', 
+    weight:'400g Glass Jar',
+    category:'spicy',
+    desc:'Stone-ground cracked black pepper, roasted jeera, and dry amchur punch.'
   },
   { 
-    id: 'marwari-masala-mango', 
-    name: 'Thick Masala Mango Achar', 
-    image: '/images/products/marusthali-mango-jar.jpg', 
-    tag: 'Rich Masala', 
-    spice: 'Spicy Masala 🌶️', 
-    weight: '400g Glass Jar',
-    category: 'mango',
-    desc: 'Generous clinging masala paste prepared with yellow rai and whole fennel.'
+    id:'marwari-masala-mango', 
+    name:'Thick Masala Mango Achar', 
+    image:'/images/products/marusthali-mango-jar.jpg', 
+    tag:'Rich Masala', 
+    spice:'Spicy Masala', 
+    weight:'400g Glass Jar',
+    category:'mango',
+    desc:'Generous clinging masala paste prepared with yellow rai and whole fennel.'
   },
   { 
-    id: 'gunda-lesua', 
-    name: 'Royal Gunda & Kairi Achar', 
-    image: '/images/products/mango-jar-spiced.jpg', 
-    tag: 'Desert Delicacy', 
-    spice: 'Traditional 🏺', 
-    weight: '400g Glass Jar',
-    category: 'all',
-    desc: 'Wild green Lasoda berries stuffed with grated mango and sun-cured in clay pots.'
+    id:'gunda-lesua', 
+    name:'Royal Gunda & Kairi Achar', 
+    image:'/images/products/mango-jar-spiced.jpg', 
+    tag:'Desert Delicacy', 
+    spice:'Traditional', 
+    weight:'400g Glass Jar',
+    category:'all',
+    desc:'Wild green Lasoda berries stuffed with grated mango and sun-cured in clay pots.'
   }
 ];
 
@@ -204,9 +204,9 @@ export const ComboBuilderPage = ({ onNavigate, viewParams }) => {
 
   const [includeGiftNote, setIncludeGiftNote] = useState(false);
   const [giftNoteData, setGiftNoteData] = useState({
-    to: '',
-    from: '',
-    message: ''
+    to:'',
+    from:'',
+    message:''
   });
 
   const [addedSuccess, setAddedSuccess] = useState(false);
@@ -256,7 +256,7 @@ export const ComboBuilderPage = ({ onNavigate, viewParams }) => {
       packSize: selectedPack.name,
       price: selectedPack.price,
       mrp: selectedPack.mrp,
-      packagingTheme: 'Marusthali Achar Combo Box',
+      packagingTheme:'Marusthali Achar Combo Box',
       flavours: selectedFlavours.map(id => {
         const item = FLAVOUR_CATALOG.find(f => f.id === id);
         return item ? item.name : id;
@@ -296,10 +296,10 @@ export const ComboBuilderPage = ({ onNavigate, viewParams }) => {
   };
 
   const filteredFlavours = FLAVOUR_CATALOG.filter(f => {
-    if (filterCategory === 'all') return true;
-    if (filterCategory === 'mango') return f.category === 'mango';
-    if (filterCategory === 'spicy') return f.category === 'spicy';
-    if (filterCategory === 'citrus') return f.category === 'citrus';
+    if (filterCategory ==='all') return true;
+    if (filterCategory ==='mango') return f.category ==='mango';
+    if (filterCategory ==='spicy') return f.category ==='spicy';
+    if (filterCategory ==='citrus') return f.category ==='citrus';
     return true;
   });
 
@@ -383,8 +383,8 @@ export const ComboBuilderPage = ({ onNavigate, viewParams }) => {
                   onClick={() => handlePackChange(pack)}
                   className={`text-left p-4 sm:p-5 rounded-2xl border-2 transition-all relative flex flex-col justify-between cursor-pointer ${
                     isSelected
-                      ? 'border-[#D97706] bg-[#FFF9EE] shadow-md ring-2 ring-[#D97706]/40'
-                      : 'border-[#E8DDCD] bg-white hover:border-[#D97706]/60 hover:bg-[#FAF6EE]'
+                      ?'border-[#D97706] bg-[#FFF9EE] shadow-md ring-2 ring-[#D97706]/40'
+                      :'border-[#E8DDCD] bg-white hover:border-[#D97706]/60 hover:bg-[#FAF6EE]'
                   }`}
                 >
                   {pack.popular && (
@@ -394,7 +394,7 @@ export const ComboBuilderPage = ({ onNavigate, viewParams }) => {
                   )}
                   {pack.bestValue && (
                     <span className="absolute -top-3 left-4 bg-[#1E5631] text-white font-black text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full shadow-xs">
-                      👑 Best Value Pack
+                       Best Value Pack
                     </span>
                   )}
 
@@ -480,10 +480,10 @@ export const ComboBuilderPage = ({ onNavigate, viewParams }) => {
               <span className="text-white flex items-center gap-2">
                 <Package className="w-4 h-4 text-[#FBBF24]" />
                 <span>Your {selectedPack.name}:</span>
-                <span className={isBoxComplete ? 'text-emerald-300' : 'text-[#FBBF24]'}>
+                <span className={isBoxComplete ?'text-emerald-300':'text-[#FBBF24]'}>
                   {isBoxComplete 
-                    ? '✓ All Achar Boxes Packed!' 
-                    : `Select ${remainingCount} more Achar Box${remainingCount > 1 ? 'es' : ''}`}
+                    ?'✓ All Achar Boxes Packed!'
+                    : `Select ${remainingCount} more Achar Box${remainingCount > 1 ?'es':''}`}
                 </span>
               </span>
               <span className="text-[#1F110B] bg-[#FBBF24] px-3 py-1 rounded-full font-black">
@@ -494,10 +494,10 @@ export const ComboBuilderPage = ({ onNavigate, viewParams }) => {
             {/* Slots Grid */}
             <div className={`grid gap-4 ${
               selectedPack.requiredCount === 2 
-                ? 'grid-cols-2 max-w-xl mx-auto' 
+                ?'grid-cols-2 max-w-xl mx-auto'
                 : selectedPack.requiredCount === 3 
-                ? 'grid-cols-1 sm:grid-cols-3 max-w-3xl mx-auto' 
-                : 'grid-cols-2 sm:grid-cols-4'
+                ?'grid-cols-1 sm:grid-cols-3 max-w-3xl mx-auto'
+                :'grid-cols-2 sm:grid-cols-4'
             }`}>
               {Array.from({ length: selectedPack.requiredCount }).map((_, idx) => {
                 const flavourId = selectedFlavours[idx];
@@ -508,8 +508,8 @@ export const ComboBuilderPage = ({ onNavigate, viewParams }) => {
                     key={idx}
                     className={`rounded-2xl p-3 flex flex-col justify-between transition-all ${
                       flavour 
-                        ? 'bg-white border-2 border-[#FBBF24] shadow-md' 
-                        : 'border-2 border-dashed border-amber-300/60 bg-white/10 min-h-[210px] items-center justify-center text-center'
+                        ?'bg-white border-2 border-[#FBBF24] shadow-md'
+                        :'border-2 border-dashed border-amber-300/60 bg-white/10 min-h-[210px] items-center justify-center text-center'
                     }`}
                   >
                     {flavour ? (
@@ -567,18 +567,18 @@ export const ComboBuilderPage = ({ onNavigate, viewParams }) => {
           {/* --- CATEGORY FILTER TABS --- */}
           <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
             {[
-              { id: 'all', label: 'All 12 Achar Boxes' },
-              { id: 'mango', label: '🥭 Mango Achar Boxes' },
-              { id: 'spicy', label: '🌶️ Spicy Mirch & Lasun Boxes' },
-              { id: 'citrus', label: '🍋 Nimbu & Tangy Boxes' }
+              { id:'all', label:'All 12 Achar Boxes'},
+              { id:'mango', label:'Mango Achar Boxes'},
+              { id:'spicy', label:'Spicy Mirch & Lasun Boxes'},
+              { id:'citrus', label:'Nimbu & Tangy Boxes'}
             ].map(tab => (
               <button
                 key={tab.id}
                 onClick={() => setFilterCategory(tab.id)}
                 className={`px-4 py-2 rounded-xl text-xs font-extrabold transition-all whitespace-nowrap cursor-pointer ${
                   filterCategory === tab.id
-                    ? 'bg-[#2D1810] text-[#FBBF24] shadow-xs'
-                    : 'bg-[#FAF5EC] text-[#1F110B] border border-[#D5C7B8] hover:bg-amber-100'
+                    ?'bg-[#2D1810] text-[#FBBF24] shadow-xs'
+                    :'bg-[#FAF5EC] text-[#1F110B] border border-[#D5C7B8] hover:bg-amber-100'
                 }`}
               >
                 {tab.label}
@@ -598,10 +598,10 @@ export const ComboBuilderPage = ({ onNavigate, viewParams }) => {
                   onClick={() => !isBoxFull && handleToggleFlavour(flavour.id)}
                   className={`p-3.5 sm:p-4 rounded-2xl border-2 transition-all flex flex-col justify-between cursor-pointer ${
                     isSelected
-                      ? 'border-[#1E5631] bg-emerald-50/70 shadow-md ring-2 ring-[#1E5631]/20'
+                      ?'border-[#1E5631] bg-emerald-50/70 shadow-md ring-2 ring-[#1E5631]/20'
                       : isBoxFull
-                      ? 'border-[#E8DDCD] bg-gray-50 opacity-60 cursor-not-allowed'
-                      : 'border-[#E8DDCD] bg-white hover:border-[#D97706] hover:shadow-md'
+                      ?'border-[#E8DDCD] bg-gray-50 opacity-60 cursor-not-allowed'
+                      :'border-[#E8DDCD] bg-white hover:border-[#D97706] hover:shadow-md'
                   }`}
                 >
                   <div className="space-y-2.5">
@@ -644,10 +644,10 @@ export const ComboBuilderPage = ({ onNavigate, viewParams }) => {
                       disabled={isBoxFull}
                       className={`w-full py-2 px-3 rounded-xl text-xs font-black flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                         isSelected
-                          ? 'bg-[#1E5631] text-white shadow-xs'
+                          ?'bg-[#1E5631] text-white shadow-xs'
                           : isBoxFull
-                          ? 'bg-gray-200 text-gray-500'
-                          : 'bg-[#F5A623] hover:bg-[#E09415] text-[#1F110B] shadow-xs'
+                          ?'bg-gray-200 text-gray-500'
+                          :'bg-[#F5A623] hover:bg-[#E09415] text-[#1F110B] shadow-xs'
                       }`}
                     >
                       {isSelected ? (
@@ -741,19 +741,19 @@ export const ComboBuilderPage = ({ onNavigate, viewParams }) => {
         {/* 4 Trust Inclusions */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center text-xs font-extrabold text-[#1F110B]">
           <div className="bg-white rounded-2xl p-3 border border-[#E8DDCD]">
-            <span className="text-base block mb-0.5">🏺</span>
+            <span className="text-base block mb-0.5"></span>
             <span>100% Mustard Oil</span>
           </div>
           <div className="bg-white rounded-2xl p-3 border border-[#E8DDCD]">
-            <span className="text-base block mb-0.5">📦</span>
+            <span className="text-base block mb-0.5"></span>
             <span>Marusthali Combo Box</span>
           </div>
           <div className="bg-white rounded-2xl p-3 border border-[#E8DDCD]">
-            <span className="text-base block mb-0.5">🥄</span>
+            <span className="text-base block mb-0.5"></span>
             <span>Free Wooden Spoon</span>
           </div>
           <div className="bg-white rounded-2xl p-3 border border-[#E8DDCD]">
-            <span className="text-base block mb-0.5">🚚</span>
+            <span className="text-base block mb-0.5"></span>
             <span>Safe Courier Packing</span>
           </div>
         </div>
@@ -782,7 +782,7 @@ export const ComboBuilderPage = ({ onNavigate, viewParams }) => {
                 </span>
               ) : (
                 <span className="text-[#B45309] font-extrabold">
-                  Pick {remainingCount} more Achar Box{remainingCount > 1 ? 'es' : ''} to complete
+                  Pick {remainingCount} more Achar Box{remainingCount > 1 ?'es':''} to complete
                 </span>
               )}
             </p>
@@ -807,16 +807,16 @@ export const ComboBuilderPage = ({ onNavigate, viewParams }) => {
                 disabled={!isBoxComplete}
                 className={`px-4 sm:px-6 py-2.5 sm:py-3 rounded-full font-black text-xs sm:text-sm flex items-center gap-1.5 transition-all shadow-md cursor-pointer ${
                   isBoxComplete
-                    ? 'bg-[#F5A623] hover:bg-[#E09415] text-[#1F110B] active:scale-95'
-                    : 'bg-gray-200 text-gray-400 cursor-not-allowed'
+                    ?'bg-[#F5A623] hover:bg-[#E09415] text-[#1F110B] active:scale-95'
+                    :'bg-gray-200 text-gray-400 cursor-not-allowed'
                 }`}
               >
                 <ShoppingBag className="w-4 h-4" />
                 <span>
                   {addedSuccess 
-                    ? '✓ Added!' 
+                    ?'✓ Added!'
                     : isBoxComplete 
-                    ? 'Add Combo to Cart' 
+                    ?'Add Combo to Cart'
                     : `Pick ${remainingCount} More`}
                 </span>
               </button>

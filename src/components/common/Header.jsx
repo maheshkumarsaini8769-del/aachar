@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect } from'react';
 import { 
   Search, 
   ShoppingBag, 
@@ -11,13 +11,14 @@ import {
   MoreHorizontal,
   Settings,
   MapPin
-} from 'lucide-react';
-import { useCart } from '../../context/CartContext';
-import { useWishlist } from '../../context/WishlistContext';
-import { useAuth } from '../../context/AuthContext';
-import { useLocation } from '../../context/LocationContext';
-import { products } from '../../data/products';
+} from'lucide-react';
+import { useCart } from'../../context/CartContext';
+import { useWishlist } from'../../context/WishlistContext';
+import { useAuth } from'../../context/AuthContext';
+import { useLocation } from'../../context/LocationContext';
+import { products } from'../../data/products';
 import { BrandLogo } from './BrandLogo';
+import { useBackHandler } from '../../hooks/useBackHandler';
 
 export const Header = ({ currentView, onNavigate }) => {
   const { totalItemsCount, openCart } = useCart();
@@ -30,6 +31,8 @@ export const Header = ({ currentView, onNavigate }) => {
   const [searchResults, setSearchResults] = useState([]);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const searchRef = useRef(null);
+
+  useBackHandler(isMobileMenuOpen, () => setIsMobileMenuOpen(false), 'mobile-menu');
 
   // Category roundels smooth swipe, finger scroll, trackpad & mouse drag support
   const roundelsRef = useRef(null);
@@ -97,89 +100,34 @@ export const Header = ({ currentView, onNavigate }) => {
     }, 150);
   };
 
-  // Category roundels data
+  // Category roundels data (real online food/spice photography)
   const roundels = [
-    { 
-      id: 'all', 
-      name: 'All Pickles', 
-      mobileName: 'All', 
-      isAll: true,
-      slug: 'all' 
-    },
-    { 
-      id: 'mango', 
-      name: 'Mango Pickle', 
-      mobileName: 'Mango', 
-      image: '/images/categories/roundel-mango.jpg', 
-      slug: 'mango' 
-    },
-    { 
-      id: 'nimbu', 
-      name: 'Lemon Pickle', 
-      mobileName: 'Lemon', 
-      image: '/images/categories/roundel-nimbu.jpg', 
-      slug: 'nimbu' 
-    },
-    { 
-      id: 'mirchi', 
-      name: 'Red Chilli', 
-      mobileName: 'Chilli', 
-      image: '/images/categories/roundel-chilli.jpg', 
-      slug: 'red-mirch' 
-    },
-    { 
-      id: 'green-mirch', 
-      name: 'Green Chilli', 
-      mobileName: 'Green', 
-      image: '/images/categories/cat-greenmirch-hi.jpg', 
-      slug: 'green-mirch' 
-    },
-    { 
-      id: 'mixed', 
-      name: 'Mixed Pickle', 
-      mobileName: 'Mixed', 
-      image: '/images/categories/roundel-mixed.jpg', 
-      slug: 'mix' 
-    },
-    { 
-      id: 'garlic', 
-      name: 'Garlic Pickle', 
-      mobileName: 'Garlic', 
-      image: '/images/categories/roundel-garlic.jpg', 
-      slug: 'garlic' 
-    },
-    { 
-      id: 'methi', 
-      name: 'Methi Pickle', 
-      mobileName: 'Methi', 
-      image: '/images/categories/roundel-methi.jpg', 
-      slug: 'methi' 
-    },
-    { 
-      id: 'heritage', 
-      name: 'Heritage Achar', 
-      mobileName: 'Heritage', 
-      image: '/images/categories/roundel-heritage.jpg', 
-      slug: 'heritage' 
-    },
-    { 
-      id: 'more', 
-      name: 'All Categories', 
-      mobileName: 'More', 
-      isMore: true,
-      slug: 'all-categories' 
-    }
+    { id:'all', name:'All Pickles', mobileName:'All', isAll: true, image:'/images/categories/real/all.jpg', slug:'all' },
+    { id:'mango', name:'Mango Pickle', mobileName:'Mango', image:'/images/categories/real/mango.jpg', slug:'mango' },
+    { id:'nimbu', name:'Lemon Pickle', mobileName:'Lemon', image:'/images/categories/real/nimbu.jpg', slug:'nimbu' },
+    { id:'mirchi', name:'Red Chilli', mobileName:'Red Chilli', image:'/images/categories/real/red-mirch.jpg', slug:'red-mirch' },
+    { id:'green-mirch', name:'Green Chilli', mobileName:'Green Chilli', image:'/images/categories/real/green-mirch.jpg', slug:'green-mirch' },
+    { id:'mixed', name:'Mixed Pickle', mobileName:'Mixed', image:'/images/categories/real/mixed.jpg', slug:'mix' },
+    { id:'garlic', name:'Garlic Pickle', mobileName:'Garlic', image:'/images/categories/real/garlic.jpg', slug:'garlic' },
+    { id:'methi', name:'Methi Pickle', mobileName:'Methi', image:'/images/categories/real/methi.jpg', slug:'methi' },
+    { id:'heritage', name:'Heritage Achar', mobileName:'Heritage', image:'/images/categories/real/heritage.jpg', slug:'heritage' },
+    { id:'jain', name:'Jain Special', mobileName:'Jain', image:'/images/categories/real/jain.jpg', slug:'jain' },
+    { id:'festive', name:'Festive Hampers', mobileName:'Festive', image:'/images/categories/real/festive.jpg', slug:'festive' },
+    { id:'more', name:'All Categories', mobileName:'More', isMore: true, icon: MoreHorizontal, slug:'all-categories' }
   ];
 
-  // Filter products when search changes
+  // Filter products when search changes (searches name, hindiName, category, tagline, description, ingredients)
   useEffect(() => {
-    if (searchQuery.trim().length > 1) {
-      const q = searchQuery.toLowerCase();
+    const trimmed = searchQuery.trim();
+    if (trimmed.length >= 1) {
+      const q = trimmed.toLowerCase();
       const filtered = products.filter(p => 
         p.name.toLowerCase().includes(q) || 
-        (p.hindiName && p.hindiName.includes(q)) ||
+        (p.hindiName && p.hindiName.includes(trimmed)) ||
         (p.categoryName && p.categoryName.toLowerCase().includes(q)) ||
-        (p.shortDesc && p.shortDesc.toLowerCase().includes(q))
+        (p.tagline && p.tagline.toLowerCase().includes(q)) ||
+        (p.shortDesc && p.shortDesc.toLowerCase().includes(q)) ||
+        (Array.isArray(p.ingredients) && p.ingredients.some(ing => ing.toLowerCase().includes(q)))
       ).slice(0, 6);
       setSearchResults(filtered);
       setIsSearchOpen(true);
@@ -220,10 +168,10 @@ export const Header = ({ currentView, onNavigate }) => {
   const handleProfileClick = () => {
     if (!isLoggedIn) {
       openAuthModal(() => {
-        onNavigate('account', { tab: 'menu' });
+        onNavigate('account', { tab:'menu'});
       });
     } else {
-      onNavigate('account', { tab: 'menu' });
+      onNavigate('account', { tab:'menu'});
     }
   };
 
@@ -234,216 +182,185 @@ export const Header = ({ currentView, onNavigate }) => {
       <header className="sticky top-0 z-40 bg-white border-b border-[#E5D9C5] shadow-sm">
         
         {/* 1. Main Header Row (High Contrast & Crisp Text) */}
-        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-3">
-          <div className="flex items-center justify-between gap-4 sm:gap-6">
+        <div className="max-w-[1360px] mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3">
+          <div className="flex items-center justify-between gap-2 sm:gap-6">
             
-            {/* Mobile: Hamburger Button */}
-            <button 
-              onClick={() => setIsMobileMenuOpen(true)}
-              className="md:hidden p-1.5 text-[#1F110B] hover:bg-[#FAF5EC] rounded-xl transition-colors cursor-pointer"
-              aria-label="Open Menu"
-            >
-              <Menu className="w-6 h-6 stroke-[2.2]" />
-            </button>
+            {/* Brand Logo (Left) */}
+            <div className="shrink-0">
+              <BrandLogo 
+                variant="full" 
+                onClick={() => onNavigate('home')} 
+              />
+            </div>
 
-            {/* Handcrafted Brand Logo */}
-            <BrandLogo 
-              variant="full" 
-              onClick={() => onNavigate('home')} 
-            />
+            {/* Mobile Compact Search Input (In Navbar Row) */}
+            {currentView !== 'account' && (
+              <div className="md:hidden flex-1 min-w-0 max-w-[128px] sm:max-w-[175px]">
+                <div className="relative w-full">
+                  <input
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    onFocus={() => searchQuery.trim().length >= 1 && setIsSearchOpen(true)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' && searchResults.length > 0) {
+                        handleSelectProduct(searchResults[0].id);
+                      }
+                    }}
+                    placeholder="Search..."
+                    className="w-full bg-gray-50 border border-gray-200 focus:border-[#B45309] rounded-full pl-7 pr-6 py-1 text-[11px] text-[#1F110B] placeholder-gray-400 font-medium focus:outline-none focus:ring-1 focus:ring-[#B45309]/20"
+                  />
+                  <Search className="w-3 h-3 text-gray-500 absolute left-2.5 top-1/2 -translate-y-1/2" />
+                  {searchQuery && (
+                    <button
+                      onClick={() => setSearchQuery('')}
+                      className="absolute right-2 top-1/2 -translate-y-1/2 text-gray-500 bg-gray-200 rounded-full w-4 h-4 flex items-center justify-center"
+                      aria-label="Clear search"
+                    >
+                      <X className="w-2.5 h-2.5" />
+                    </button>
+                  )}
+                </div>
+              </div>
+            )}
 
-            {/* Desktop Search Bar (High Contrast Input & Placeholder) */}
+            {/* Desktop Search Bar (Hidden on Account/Orders/Settings pages) */}
+            {currentView !== 'account' && (
             <div ref={searchRef} className="hidden md:flex flex-1 max-w-xl mx-4 relative">
               <div className="relative w-full">
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  onFocus={() => searchQuery.length > 1 && setIsSearchOpen(true)}
+                  onFocus={() => searchQuery.trim().length >= 1 && setIsSearchOpen(true)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' && searchResults.length > 0) {
+                      handleSelectProduct(searchResults[0].id);
+                    }
+                  }}
                   placeholder="Search for mango, lemon, garlic, or chilli pickles..."
-                  className="w-full bg-[#F7F3EB] hover:bg-[#F0E9DC] focus:bg-white border border-[#D5C7B8] focus:border-[#D97706] focus:ring-2 focus:ring-[#D97706]/25 rounded-full pl-10 pr-8 py-2.5 text-xs sm:text-sm text-[#1F110B] placeholder-[#4A3B32] font-semibold transition-all outline-none"
+                  className="w-full bg-white hover:bg-gray-50/60 focus:bg-white border border-gray-200 focus:border-[#B45309] focus:ring-2 focus:ring-[#B45309]/15 rounded-full pl-10 pr-9 py-2.5 text-xs sm:text-sm text-[#1F110B] placeholder-gray-400 font-medium transition-all outline-none shadow-2xs"
                 />
-                <Search className="w-4 h-4 text-[#2D1810] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Search className="w-4 h-4 text-gray-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
                 {searchQuery && (
                   <button 
                     onClick={() => setSearchQuery('')}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#2D1810] hover:text-black text-xs bg-[#E5D9C5] rounded-full w-4 h-4 flex items-center justify-center font-bold"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-black bg-gray-100 hover:bg-gray-200 rounded-full w-5 h-5 flex items-center justify-center transition-colors cursor-pointer"
+                    aria-label="Clear search"
                   >
-                    ✕
+                    <X className="w-3 h-3" />
                   </button>
                 )}
               </div>
 
-              {/* Search Dropdown Results */}
-              {isSearchOpen && searchResults.length > 0 && (
-                <div className="absolute left-0 right-0 top-full mt-2 bg-white rounded-2xl shadow-xl border border-[#D5C7B8] overflow-hidden z-50">
-                  <div className="p-2.5 text-[11px] font-extrabold text-[#2D1810] uppercase tracking-wider bg-[#FAF6EE] border-b border-[#E8DDCD]">
-                    Matching Achar ({searchResults.length})
-                  </div>
-                  <div className="divide-y divide-[#F5EFE6] max-h-72 overflow-y-auto">
-                    {searchResults.map(p => (
-                      <button
-                        key={p.id}
-                        onClick={() => handleSelectProduct(p.id)}
-                        className="w-full text-left p-2.5 hover:bg-[#FAF6EE] flex items-center gap-3 transition-colors group cursor-pointer"
-                      >
-                        <img 
-                          src={p.image} 
-                          alt={p.name} 
-                          className="w-10 h-10 object-cover rounded-xl border border-[#E0D4C3] group-hover:scale-105 transition-transform" 
-                        />
-                        <div className="flex-1 min-w-0">
-                          <h4 className="text-xs font-extrabold text-[#1F110B] truncate group-hover:text-[#1E5631]">{p.name}</h4>
-                          <div className="flex items-center gap-2 text-[11px] text-[#4A3B32] font-bold">
-                            <span className="text-[#1E5631] font-black">₹{p.price}</span>
-                            <span className="line-through text-gray-500">₹{p.mrp}</span>
-                          </div>
-                        </div>
-                        <ArrowRight className="w-3.5 h-3.5 text-[#4A3B32] group-hover:text-[#1F110B] transition-all" />
-                      </button>
-                    ))}
-                  </div>
+              {/* Detailed Search Dropdown Results */}
+              {isSearchOpen && (
+                <div className="absolute left-0 right-0 top-full mt-2 bg-white rounded-2xl shadow-xl border border-gray-200 overflow-hidden z-50">
+                  {searchResults.length > 0 ? (
+                    <>
+                      <div className="px-3.5 py-2 text-[11px] font-bold text-gray-500 uppercase tracking-wider bg-gray-50 border-b border-gray-100 flex items-center justify-between">
+                        <span>Matching Pickles ({searchResults.length})</span>
+                        <button
+                          onClick={() => { setIsSearchOpen(false); onNavigate('all-products'); }}
+                          className="text-[#B45309] hover:underline normal-case font-semibold cursor-pointer"
+                        >
+                          View all
+                        </button>
+                      </div>
+                      <div className="divide-y divide-gray-100 max-h-80 overflow-y-auto">
+                        {searchResults.map(p => {
+                          const discountPct = p.mrp && p.mrp > p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
+                          return (
+                            <button
+                              key={p.id}
+                              onClick={() => handleSelectProduct(p.id)}
+                              className="w-full text-left p-3 hover:bg-gray-50 flex items-center gap-3 transition-colors group cursor-pointer"
+                            >
+                              <img 
+                                src={p.image} 
+                                alt={p.name} 
+                                className="w-11 h-11 object-cover rounded-xl border border-gray-200 shrink-0" 
+                              />
+                              <div className="flex-1 min-w-0">
+                                <div className="flex items-center gap-2">
+                                  <h4 className="text-xs sm:text-sm font-bold text-[#1F110B] truncate group-hover:text-[#B45309]">{p.name}</h4>
+                                  {p.categoryName && (
+                                    <span className="text-[10px] font-medium text-gray-500 bg-gray-100 px-2 py-0.5 rounded-md shrink-0">
+                                      {p.categoryName}
+                                    </span>
+                                  )}
+                                </div>
+                                <div className="flex items-center gap-2 text-xs mt-0.5">
+                                  <span className="text-[#15803D] font-bold">₹{p.price}</span>
+                                  {p.mrp > p.price && (
+                                    <span className="line-through text-gray-400 text-[11px]">₹{p.mrp}</span>
+                                  )}
+                                  {discountPct > 0 && (
+                                    <span className="text-[10px] font-semibold text-[#B45309]">{discountPct}% OFF</span>
+                                  )}
+                                </div>
+                              </div>
+                              <ArrowRight className="w-4 h-4 text-gray-400 group-hover:text-[#1F110B] transition-all shrink-0" />
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </>
+                  ) : (
+                    <div className="p-4 text-center text-xs text-gray-500">
+                      No pickles found for "<span className="font-semibold text-[#1F110B]">{searchQuery}</span>"
+                    </div>
+                  )}
                 </div>
               )}
             </div>
+            )}
 
-            {/* Desktop Right Actions (Profile/Account, Wishlist, Cart) */}
-            <div className="hidden md:flex items-center space-x-6 shrink-0">
-              {/* Single Clean Profile / Account Button */}
-              <button 
-                onClick={handleProfileClick}
-                className="flex flex-col items-center group text-[#2D1810] hover:text-[#B45309] transition-colors cursor-pointer"
-                title={isLoggedIn ? "Account Profile" : "Sign In / Register"}
-              >
-                <div className="relative">
-                  <User className="w-5 h-5 stroke-[1.9] group-hover:scale-105 transition-transform" />
-                  {isLoggedIn && (
-                    <span className="absolute -top-0.5 -right-1 w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-white" />
-                  )}
-                </div>
-                <span className="text-[11px] sm:text-xs font-medium text-[#4A3B32] group-hover:text-[#B45309] tracking-tight mt-0.5 transition-colors">
-                  Profile
-                </span>
-              </button>
-
-              {/* Wishlist */}
-              <button 
-                onClick={() => onNavigate('wishlist')}
-                className="flex flex-col items-center group text-[#2D1810] hover:text-[#B45309] transition-colors relative cursor-pointer"
-                title="Wishlist"
-              >
-                <div className="relative">
-                  <Heart className="w-5 h-5 stroke-[1.9] group-hover:scale-105 transition-transform" />
-                  {wishlistCount > 0 && (
-                    <span className="absolute -top-1 -right-2 bg-red-600 text-white text-[9px] font-bold w-3.5 h-3.5 rounded-full flex items-center justify-center">
-                      {wishlistCount}
-                    </span>
-                  )}
-                </div>
-                <span className="text-[11px] sm:text-xs font-medium text-[#4A3B32] group-hover:text-[#B45309] tracking-tight mt-0.5 transition-colors">
-                  Wishlist
-                </span>
-              </button>
-
-              {/* Cart with Red Notification Badge */}
-              <button 
-                onClick={openCart}
-                className="flex flex-col items-center group text-[#2D1810] hover:text-[#B45309] transition-colors relative cursor-pointer"
-                title="Cart"
-              >
-                <div className="relative">
-                  <ShoppingBag className="w-5 h-5 stroke-[1.9] group-hover:scale-105 transition-transform" />
-                  {cartBadgeCount > 0 && (
-                    <span className="absolute -top-1.5 -right-2 bg-[#E53935] text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center shadow-sm">
-                      {cartBadgeCount}
-                    </span>
-                  )}
-                </div>
-                <span className="text-[11px] sm:text-xs font-medium text-[#4A3B32] group-hover:text-[#B45309] tracking-tight mt-0.5 transition-colors">
-                  Cart
-                </span>
-              </button>
-            </div>
-
-            {/* Mobile Right Icons (Profile, Wishlist & Cart) */}
-            <div className="flex md:hidden items-center space-x-1.5">
-              <button 
-                onClick={handleProfileClick}
-                className="p-1.5 text-[#1F110B] hover:text-[#B45309] relative cursor-pointer"
-                aria-label="Profile"
-                title={isLoggedIn ? "Account Profile" : "Sign In / Register"}
-              >
-                <User className="w-5 h-5 stroke-[1.9]" />
-                {isLoggedIn && (
-                  <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-white" />
-                )}
-              </button>
-              <button 
-                onClick={() => onNavigate('wishlist')}
-                className="p-1.5 text-[#1F110B] relative"
-                aria-label="Wishlist"
-              >
-                <Heart className="w-5 h-5 stroke-[2.2]" />
-                {wishlistCount > 0 && (
-                  <span className="absolute top-0 right-0 bg-red-600 text-white text-[8px] font-bold w-3 h-3 rounded-full flex items-center justify-center">
-                    {wishlistCount}
-                  </span>
-                )}
-              </button>
-              <button 
-                onClick={openCart}
-                className="p-1.5 text-[#1F110B] relative"
-                aria-label="Cart"
-              >
-                <ShoppingBag className="w-5 h-5 stroke-[2.2]" />
-                {cartBadgeCount > 0 && (
-                  <span className="absolute top-0 right-0 bg-[#E53935] text-white text-[9px] font-bold w-3.5 h-3.5 rounded-full flex items-center justify-center shadow-sm">
-                    {cartBadgeCount}
-                  </span>
-                )}
-              </button>
-            </div>
+            {/* Mobile: Hamburger Button (Right) */}
+            <button 
+              onClick={() => setIsMobileMenuOpen(true)}
+              className="md:hidden p-1.5 text-[#1F110B] hover:bg-gray-100 rounded-xl transition-colors cursor-pointer"
+              aria-label="Open Menu"
+            >
+              <Menu className="w-6 h-6 stroke-[2]" />
+            </button>
 
           </div>
 
-          {/* Mobile Full-Width High-Contrast Search Input */}
-          <div className="md:hidden mt-2.5">
-            <div className="relative w-full">
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                onFocus={() => searchQuery.length > 1 && setIsSearchOpen(true)}
-                placeholder="Search for mango, lemon, garlic pickles..."
-                className="w-full bg-[#F7F3EB] border border-[#D5C7B8] rounded-full pl-9 pr-3 py-2 text-xs text-[#1F110B] placeholder-[#4A3B32] font-semibold focus:outline-none focus:ring-2 focus:ring-[#D97706]"
-              />
-              <Search className="w-3.5 h-3.5 text-[#2D1810] absolute left-3 top-1/2 -translate-y-1/2" />
-            </div>
-            {/* Mobile Dropdown Search */}
-            {isSearchOpen && searchResults.length > 0 && (
-              <div className="mt-1 bg-white rounded-2xl shadow-lg border border-[#D5C7B8] overflow-hidden">
-                {searchResults.slice(0, 4).map(p => (
+          {/* Mobile Search Dropdown (Results from Compact Navbar Search) */}
+          {currentView !== 'account' && isSearchOpen && (
+            <div className="md:hidden mt-2 bg-white rounded-2xl shadow-lg border border-gray-200 overflow-hidden">
+              {searchResults.length > 0 ? (
+                searchResults.slice(0, 5).map(p => (
                   <button
                     key={p.id}
                     onClick={() => handleSelectProduct(p.id)}
-                    className="w-full text-left p-2.5 hover:bg-[#FAF6EE] flex items-center gap-2.5 border-b border-gray-100 last:border-b-0"
+                    className="w-full text-left p-2.5 hover:bg-gray-50 flex items-center gap-2.5 border-b border-gray-100 last:border-b-0"
                   >
-                    <img src={p.image} alt={p.name} className="w-8 h-8 object-cover rounded-lg" />
+                    <img src={p.image} alt={p.name} className="w-9 h-9 object-cover rounded-lg border border-gray-200 shrink-0" />
                     <div className="flex-1 min-w-0">
-                      <p className="text-xs font-extrabold text-[#1F110B] truncate">{p.name}</p>
-                      <p className="text-[10px] text-[#1E5631] font-extrabold">₹{p.price}</p>
+                      <p className="text-xs font-bold text-[#1F110B] truncate">{p.name}</p>
+                      <div className="flex items-center gap-1.5 text-[11px]">
+                        <span className="text-[#15803D] font-bold">₹{p.price}</span>
+                        {p.mrp > p.price && <span className="line-through text-gray-400 text-[10px]">₹{p.mrp}</span>}
+                      </div>
                     </div>
+                    <ArrowRight className="w-3.5 h-3.5 text-gray-400 shrink-0" />
                   </button>
-                ))}
-              </div>
-            )}
-          </div>
+                ))
+              ) : (
+                <div className="p-3 text-center text-xs text-gray-500">
+                  No pickles found for "{searchQuery}"
+                </div>
+              )}
+            </div>
+          )}
         </div>
       </header>
 
-      {/* 2. Visual Category Roundels Strip - Rendered on Home View */}
-      {(currentView === 'home' || !currentView) && (
-        <nav aria-label="Pickle Categories" className="bg-[#FAF6EE] border-b border-[#E5D9C5] shadow-xs select-none">
+      {/* 2. Visual Category Icons Strip - Larger Crisp Colorful Icons */}
+      {(currentView ==='home'|| !currentView) && (
+        <nav aria-label="Pickle Categories" className="relative z-20 bg-white border-b border-gray-100 select-none">
           <div className="max-w-[1400px] mx-auto px-2 sm:px-6 lg:px-8 py-2.5 sm:py-3.5">
             <div 
               ref={roundelsRef}
@@ -455,72 +372,38 @@ export const Header = ({ currentView, onNavigate }) => {
               onTouchMove={handlePointerMove}
               onTouchEnd={handlePointerUp}
               onScroll={handleScroll}
-              className={`flex items-start justify-start xl:justify-between gap-2 sm:gap-3.5 lg:gap-4 overflow-x-auto no-scrollbar px-1 cursor-grab active:cursor-grabbing select-none ${
-                isDragging ? 'scroll-auto' : 'scroll-smooth'
+              className={`flex items-start justify-start xl:justify-between gap-2.5 sm:gap-4 lg:gap-5 overflow-x-auto no-scrollbar px-1 cursor-grab active:cursor-grabbing select-none ${
+                isDragging ?'scroll-auto':'scroll-smooth'
               }`}
               style={{
-                touchAction: 'pan-x pan-y',
-                WebkitOverflowScrolling: 'touch',
-                overscrollBehaviorX: 'contain'
+                touchAction:'pan-x pan-y',
+                WebkitOverflowScrolling:'touch',
+                overscrollBehaviorX:'contain'
               }}
             >
               {roundels.map((cat) => {
-                if (cat.isAll) {
-                  return (
-                    <button
-                      key={cat.id}
-                      onClick={() => handleRoundelClick(cat)}
-                      style={{ touchAction: 'pan-x pan-y' }}
-                      className="flex flex-col items-center group shrink-0 focus:outline-none cursor-pointer min-w-[64px] sm:min-w-[88px] md:min-w-[98px] px-1 text-center active:scale-95 transition-transform"
-                    >
-                      <div className="w-12 h-12 sm:w-16 sm:h-16 md:w-[76px] md:h-[76px] aspect-square shrink-0 rounded-full bg-[#FDEFD6] border-2 border-[#E6B87A] flex items-center justify-center shadow-xs group-hover:scale-105 group-hover:border-[#D97706] group-hover:shadow-md transition-all pointer-events-none">
-                        <LayoutGrid className="w-5 h-5 sm:w-7 sm:h-7 md:w-8 md:h-8 text-[#2D1810] stroke-[2.2]" />
-                      </div>
-                      <span className="text-[11px] sm:text-xs md:text-[13px] font-extrabold text-[#1F110B] group-hover:text-[#B45309] text-center leading-tight mt-1.5 transition-colors pointer-events-none">
-                        <span className="hidden sm:inline">{cat.name}</span>
-                        <span className="sm:hidden">{cat.mobileName}</span>
-                      </span>
-                    </button>
-                  );
-                }
-
-                if (cat.isMore) {
-                  return (
-                    <button
-                      key={cat.id}
-                      onClick={() => handleRoundelClick(cat)}
-                      style={{ touchAction: 'pan-x pan-y' }}
-                      className="flex flex-col items-center group shrink-0 focus:outline-none cursor-pointer min-w-[64px] sm:min-w-[88px] md:min-w-[98px] px-1 text-center active:scale-95 transition-transform"
-                    >
-                      <div className="w-12 h-12 sm:w-16 sm:h-16 md:w-[76px] md:h-[76px] aspect-square shrink-0 rounded-full bg-white border-2 border-[#D5C7B8] flex items-center justify-center shadow-xs group-hover:scale-105 group-hover:border-[#D97706] group-hover:shadow-md transition-all pointer-events-none">
-                        <MoreHorizontal className="w-5 h-5 sm:w-7 sm:h-7 md:w-8 md:h-8 text-[#2D1810] stroke-[2.2]" />
-                      </div>
-                      <span className="text-[11px] sm:text-xs md:text-[13px] font-extrabold text-[#1F110B] group-hover:text-[#B45309] text-center leading-tight mt-1.5 transition-colors pointer-events-none">
-                        <span className="hidden sm:inline">{cat.name}</span>
-                        <span className="sm:hidden">{cat.mobileName}</span>
-                      </span>
-                    </button>
-                  );
-                }
-
+                const IconComponent = cat.icon || LayoutGrid;
                 return (
                   <button
                     key={cat.id}
                     onClick={() => handleRoundelClick(cat)}
-                    style={{ touchAction: 'pan-x pan-y' }}
-                    className="flex flex-col items-center group shrink-0 focus:outline-none cursor-pointer min-w-[64px] sm:min-w-[88px] md:min-w-[98px] px-1 text-center active:scale-95 transition-transform"
+                    style={{ touchAction:'pan-x pan-y'}}
+                    className="flex flex-col items-center group shrink-0 focus:outline-none cursor-pointer min-w-[74px] sm:min-w-[96px] md:min-w-[108px] px-1 text-center transition-colors"
                   >
-                    <div className="w-12 h-12 sm:w-16 sm:h-16 md:w-[76px] md:h-[76px] aspect-square shrink-0 rounded-full overflow-hidden border-2 border-[#E6B87A] group-hover:border-[#D97706] shadow-xs group-hover:shadow-md transition-all relative bg-amber-50 pointer-events-none">
-                      <img
-                        src={cat.image}
-                        alt={cat.name}
-                        className="w-full h-full object-cover aspect-square rounded-full block transition-transform duration-300 group-hover:scale-105"
-                        loading="eager"
-                        draggable="false"
-                      />
+                    <div className="w-14 h-14 sm:w-[72px] sm:h-[72px] md:w-[82px] md:h-[82px] aspect-square shrink-0 rounded-full bg-white border border-gray-200 shadow-sm overflow-hidden flex items-center justify-center group-hover:border-[#B45309] group-hover:scale-105 transition-all pointer-events-none">
+                      {cat.image ? (
+                        <img
+                          src={cat.image}
+                          alt={cat.name}
+                          className="w-full h-full object-cover rounded-full"
+                          loading="lazy"
+                        />
+                      ) : (
+                        <IconComponent className="w-6 h-6 sm:w-8 sm:h-8 text-gray-700 stroke-[1.75]" />
+                      )}
                     </div>
 
-                    <span className="text-[11px] sm:text-xs md:text-[13px] font-extrabold text-[#1F110B] group-hover:text-[#B45309] text-center leading-tight mt-1.5 transition-colors pointer-events-none">
+                    <span className="text-xs sm:text-[13px] md:text-sm font-semibold text-[#1F110B] group-hover:text-[#B45309] text-center leading-tight mt-2 transition-colors pointer-events-none">
                       <span className="hidden sm:inline">{cat.name}</span>
                       <span className="sm:hidden">{cat.mobileName}</span>
                     </span>
@@ -532,100 +415,48 @@ export const Header = ({ currentView, onNavigate }) => {
         </nav>
       )}
 
-      {/* Mobile Drawer Menu */}
+      {/* Mobile Drawer Menu (Opens from Right) */}
       {isMobileMenuOpen && (
-        <div className="fixed inset-0 z-50 flex md:hidden">
-          <div className="fixed inset-0 bg-black/50 backdrop-blur-sm" onClick={() => setIsMobileMenuOpen(false)} />
-          <div className="relative w-4/5 max-w-sm bg-white h-full shadow-2xl p-6 flex flex-col justify-between overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex justify-end md:hidden">
+          <div className="fixed inset-0 bg-black/45 backdrop-blur-xs" onClick={() => setIsMobileMenuOpen(false)} />
+          <div className="relative w-72 max-w-[82vw] bg-[#FFFDF9] h-full shadow-2xl border-l border-[#E2D6C3] p-5 flex flex-col justify-between overflow-y-auto">
             <div>
-              <div className="flex items-center justify-between pb-4 border-b border-[#E8DDCD]">
-                <BrandLogo 
-                  variant="full" 
-                  onClick={() => { setIsMobileMenuOpen(false); onNavigate('home'); }} 
-                />
-                <button onClick={() => setIsMobileMenuOpen(false)} className="p-1 rounded-lg hover:bg-gray-100">
-                  <X className="w-5 h-5 text-[#2D1810]" />
+              <div className="flex items-center justify-between pb-4 border-b border-[#E2D6C3]">
+                <span className="font-serif text-base font-semibold text-[#1F110B]">Menu</span>
+                <button
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="p-1.5 rounded-lg hover:bg-[#FAF4E6] text-[#2D1810] cursor-pointer"
+                  aria-label="Close Menu"
+                >
+                  <X className="w-5 h-5" />
                 </button>
               </div>
 
-              <div className="py-4 space-y-3">
-                <button 
-                  onClick={() => { setIsMobileMenuOpen(false); onNavigate('home'); }}
-                  className="w-full text-left py-2 font-extrabold text-[#1F110B] hover:text-[#B45309]"
-                >
-                  Home
-                </button>
-                <button 
-                  onClick={() => { setIsMobileMenuOpen(false); onNavigate('all-categories'); }}
-                  className="w-full text-left py-2 font-extrabold text-[#1F110B] hover:text-[#B45309] flex items-center justify-between"
-                >
-                  <span>All Categories (10 Collections)</span>
-                  <span className="text-[10px] bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full font-extrabold">NEW</span>
-                </button>
-                <button 
-                  onClick={() => { setIsMobileMenuOpen(false); onNavigate('category', { categoryId: 'jain' }); }}
-                  className="w-full text-left py-2 font-extrabold text-emerald-900 hover:text-emerald-950 flex items-center justify-between"
-                >
-                  <span>🌿 Jain Family Special (No Garlic)</span>
-                  <span className="text-[10px] bg-emerald-100 text-emerald-900 px-2 py-0.5 rounded-full font-extrabold">SATVIK</span>
-                </button>
-                <button 
-                  onClick={() => { setIsMobileMenuOpen(false); onNavigate('all-products'); }}
-                  className="w-full text-left py-2 font-extrabold text-[#1F110B] hover:text-[#B45309]"
-                >
-                  All Achar (37 Varieties)
-                </button>
-                <button 
-                  onClick={() => { setIsMobileMenuOpen(false); onNavigate('combo-builder'); }}
-                  className="w-full text-left py-2 font-extrabold text-[#B45309]"
-                >
-                  Build Your Own Combo ✨
-                </button>
-                <button 
-                  onClick={() => { setIsMobileMenuOpen(false); onNavigate('festive'); }}
-                  className="w-full text-left py-2 font-extrabold text-rose-800"
-                >
-                  Festive Special Hampers 🎁
-                </button>
-                <button 
-                  onClick={() => { 
-                    setIsMobileMenuOpen(false); 
-                    onNavigate('account', { tab: 'orders' }); 
-                  }}
-                  className="w-full text-left py-2 font-extrabold text-[#B45309] flex items-center justify-between"
-                >
-                  <span>My Orders & Live Tracking</span>
-                  <span className="text-xs">🚚</span>
-                </button>
-                <button 
-                  onClick={() => { 
-                    setIsMobileMenuOpen(false); 
-                    onNavigate('account', { tab: 'settings' }); 
-                  }}
-                  className="w-full text-left py-2 font-extrabold text-[#1E5631] flex items-center justify-between"
-                >
-                  <span>Settings, Taste & Support Center</span>
-                  <span className="text-xs">⚙️</span>
-                </button>
-                <button 
-                  onClick={() => { setIsMobileMenuOpen(false); onNavigate('our-story'); }}
-                  className="w-full text-left py-2 font-extrabold text-[#1F110B]"
-                >
-                  Our Village Heritage & Story
-                </button>
-                <button 
-                  onClick={() => { setIsMobileMenuOpen(false); onNavigate('store-location'); }}
-                  className="w-full text-left py-2 font-extrabold text-[#1F110B]"
-                >
-                  Store Location & Outlets
-                </button>
-              </div>
-            </div>
-
-            <div className="pt-4 border-t border-[#E8DDCD]">
-              <div className="text-xs text-[#2D1810] font-bold text-center">
-                100% Traditional Homemade Rajasthani Achar
-              </div>
+              <nav className="py-3 divide-y divide-[#F0E6D6]">
+                {[
+                  { label: 'Home', target: 'home' },
+                  { label: 'All Pickles', target: 'all-products' },
+                  { label: 'Categories', target: 'all-categories' },
+                  { label: 'Combo Packs', target: 'combo-builder' },
+                  { label: 'My Orders', target: 'account', params: { tab: 'orders' } },
+                  { label: 'Wishlist', target: 'account', params: { tab: 'wishlist' } },
+                  { label: 'Support', target: 'account', params: { tab: 'support' } },
+                  { label: 'Account & Settings', target: 'account', params: { tab: 'menu' } },
+                  { label: 'Our Story', target: 'our-story' },
+                  { label: 'Store Location', target: 'store-location' }
+                ].map((item) => (
+                  <button
+                    key={item.label}
+                    onClick={() => {
+                      setIsMobileMenuOpen(false);
+                      onNavigate(item.target, item.params);
+                    }}
+                    className="w-full text-left py-3 px-2 text-sm font-medium text-[#1F110B] hover:text-[#9A4707] hover:bg-[#FAF4E6] rounded-lg transition-colors cursor-pointer"
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </nav>
             </div>
           </div>
         </div>

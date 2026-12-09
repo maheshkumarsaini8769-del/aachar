@@ -1,9 +1,9 @@
-import React, { useState, useMemo } from 'react';
-import { Filter, SlidersHorizontal, ChevronRight, X, Tag } from 'lucide-react';
-import { products } from '../data/products';
-import { categories } from '../data/categories';
-import { ProductCard } from '../components/product/ProductCard';
-import { ProductFilters } from '../components/category/ProductFilters';
+import React, { useState, useMemo } from'react';
+import { Filter, SlidersHorizontal, ChevronRight, X, Tag } from'lucide-react';
+import { products } from'../data/products';
+import { categories } from'../data/categories';
+import { ProductCard } from'../components/product/ProductCard';
+import { ProductFilters } from'../components/category/ProductFilters';
 
 export const AllProductsPage = ({ onNavigate, onQuickView }) => {
   const [selectedCategories, setSelectedCategories] = useState([]);
@@ -43,10 +43,10 @@ export const AllProductsPage = ({ onNavigate, onQuickView }) => {
       }
       return true;
     }).sort((a, b) => {
-      if (sortBy === 'price-low') return a.price - b.price;
-      if (sortBy === 'price-high') return b.price - a.price;
-      if (sortBy === 'rating') return b.rating - a.rating;
-      if (sortBy === 'newest') return (b.badge === 'New' ? 1 : 0) - (a.badge === 'New' ? 1 : 0);
+      if (sortBy ==='price-low') return a.price - b.price;
+      if (sortBy ==='price-high') return b.price - a.price;
+      if (sortBy ==='rating') return b.rating - a.rating;
+      if (sortBy ==='newest') return (b.badge ==='New'? 1 : 0) - (a.badge ==='New'? 1 : 0);
       return b.reviewCount - a.reviewCount; // popularity default
     });
   }, [selectedCategories, minPrice, maxPrice, selectedSizes, selectedSpices, selectedAvailability, sortBy]);
@@ -80,16 +80,14 @@ export const AllProductsPage = ({ onNavigate, onQuickView }) => {
         {/* Page Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-6 border-b border-brand-border gap-4">
           <div>
-            <span className="text-xs font-bold text-brand-green uppercase tracking-wider block mb-1">
-              Traditional Rajasthani Catalogue
-            </span>
             <h1 className="font-serif text-2xl sm:text-4xl font-extrabold text-brand-brown">
               All Achar Products
             </h1>
-            <p className="text-xs sm:text-sm text-brand-brownMuted mt-1">
-              Showing {filteredProducts.length} authentic sun-cooked pickle varieties
-              {isPriceFiltered && ` in ₹${minPrice} – ₹${maxPrice}`}
-            </p>
+            {isPriceFiltered && (
+              <p className="text-xs sm:text-sm text-brand-brownMuted mt-1">
+                Filtered: ₹{minPrice} – ₹{maxPrice}
+              </p>
+            )}
           </div>
 
           {/* Sort & Mobile Filter Toggle */}
@@ -204,7 +202,7 @@ export const AllProductsPage = ({ onNavigate, onQuickView }) => {
           <div className="lg:col-span-3 space-y-8">
             {filteredProducts.length === 0 ? (
               <div className="bg-white rounded-3xl p-12 text-center border border-brand-border space-y-4 shadow-xs">
-                <div className="text-4xl">🏺</div>
+                <div className="text-4xl"></div>
                 <h3 className="font-serif text-xl font-bold text-brand-brown">
                   No pickles match ₹{minPrice} – ₹{maxPrice}
                 </h3>
@@ -238,7 +236,7 @@ export const AllProductsPage = ({ onNavigate, onQuickView }) => {
                     ✓ You've viewed all {filteredProducts.length} handcrafted achar varieties
                   </p>
                   <button
-                    onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                    onClick={() => window.scrollTo({ top: 0, behavior:'smooth'})}
                     className="mt-2 text-xs font-bold text-[#B45309] hover:text-[#92400E] underline cursor-pointer"
                   >
                     Back to Top ↑

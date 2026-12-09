@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
-import { MapPin, Phone, Clock, Mail, ExternalLink, ChevronRight, Check } from 'lucide-react';
-import { stores } from '../data/stores';
+import React, { useState } from'react';
+import { MapPin, Phone, Clock, Mail, ExternalLink, ChevronRight, Check } from'lucide-react';
+import { stores } from'../data/stores';
 
 export const StoreLocationPage = ({ onNavigate }) => {
   const [selectedStore, setSelectedStore] = useState(stores[0]);
@@ -48,8 +48,8 @@ export const StoreLocationPage = ({ onNavigate }) => {
                     onClick={() => setSelectedStore(store)}
                     className={`p-5 rounded-2xl border-2 transition-all cursor-pointer ${
                       isSelected
-                        ? 'border-brand-green bg-white shadow-warm ring-1 ring-brand-green'
-                        : 'border-brand-border bg-white hover:border-brand-yellow/80 hover:bg-brand-ivory'
+                        ?'border-brand-green bg-white shadow-warm ring-1 ring-brand-green'
+                        :'border-brand-border bg-white hover:border-brand-yellow/80 hover:bg-brand-ivory'
                     }`}
                   >
                     <div className="flex items-start justify-between">
@@ -101,7 +101,7 @@ export const StoreLocationPage = ({ onNavigate }) => {
               {/* Map Illustration / Visual Card */}
               <div className="relative rounded-2xl overflow-hidden border-2 border-brand-border aspect-16/9 bg-brand-cream shadow-xs">
                 <img
-                  src={selectedStore.image || '/images/banners/store-map-preview.jpg'}
+                  src={selectedStore.image ||'/images/banners/store-map-preview.jpg'}
                   alt={`Map location of ${selectedStore.name}`}
                   className="w-full h-full object-cover"
                 />
@@ -117,7 +117,7 @@ export const StoreLocationPage = ({ onNavigate }) => {
                 </div>
 
                 <div className="absolute bottom-3 left-3 bg-white/90 backdrop-blur-xs px-3 py-1.5 rounded-lg border border-brand-border text-xs font-bold text-brand-brown">
-                  📍 {selectedStore.address}
+                   {selectedStore.address}
                 </div>
               </div>
 

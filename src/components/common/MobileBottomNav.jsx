@@ -1,40 +1,55 @@
-import React from 'react';
-import { Grid, Package, ShoppingBag, User } from 'lucide-react';
-import { useCart } from '../../context/CartContext';
-import { useAuth } from '../../context/AuthContext';
+import React from'react';
+import { Home, Grid, Package, ShoppingBag, User } from'lucide-react';
+import { useCart } from'../../context/CartContext';
+import { useAuth } from'../../context/AuthContext';
+import { useI18n } from'../../context/I18nContext';
 
 export const MobileBottomNav = ({ currentView, onNavigate }) => {
   const { totalItemsCount, openCart } = useCart();
   const { isLoggedIn, openAuthModal } = useAuth();
+  const { t } = useI18n();
 
   return (
-    <div className="lg:hidden fixed bottom-3 left-3 right-3 z-40 bg-[#FFFDF9]/95 backdrop-blur-md border border-[#E5D9C5] rounded-[28px] py-2 px-3 shadow-[0_10px_30px_rgba(45,24,16,0.14)]">
-      <div className="grid grid-cols-4 text-center items-center">
+    <div className="lg:hidden fixed bottom-3 left-3 right-3 z-40 bg-[#FFFDF9]/95 backdrop-blur-md border border-[#E5D9C5] rounded-[28px] py-2 px-2 shadow-[0_10px_30px_rgba(45,24,16,0.14)]">
+      <div className="grid grid-cols-5 text-center items-center">
         
+        {/* Home */}
+        <button
+          onClick={() => onNavigate('home')}
+          className={`flex flex-col items-center justify-center py-1 rounded-2xl transition-all cursor-pointer ${
+            currentView ==='home'
+              ?'text-[#B45309] font-bold'
+              :'text-[#6E5246] hover:text-[#1F110B]'
+          }`}
+        >
+          <Home className="w-5 h-5" />
+          <span className="text-[11px] sm:text-xs mt-0.5 font-medium">{t('nav.home', 'Home')}</span>
+        </button>
+
         {/* Achar / Shop All */}
         <button
           onClick={() => onNavigate('all-products')}
           className={`flex flex-col items-center justify-center py-1 rounded-2xl transition-all cursor-pointer ${
-            currentView === 'all-products'
-              ? 'text-[#B45309] font-bold'
-              : 'text-[#6E5246] hover:text-[#1F110B]'
+            currentView ==='all-products'
+              ?'text-[#B45309] font-bold'
+              :'text-[#6E5246] hover:text-[#1F110B]'
           }`}
         >
           <Grid className="w-5 h-5" />
-          <span className="text-xs mt-0.5 font-medium">Achar</span>
+          <span className="text-[11px] sm:text-xs mt-0.5 font-medium">{t('nav.achar', 'Achar')}</span>
         </button>
 
         {/* Simple Combo Button */}
         <button
           onClick={() => onNavigate('combo-builder')}
           className={`flex flex-col items-center justify-center py-1 rounded-2xl transition-all cursor-pointer ${
-            currentView === 'combo-builder'
-              ? 'text-[#B45309] font-bold'
-              : 'text-[#6E5246] hover:text-[#1F110B]'
+            currentView ==='combo-builder'
+              ?'text-[#B45309] font-bold'
+              :'text-[#6E5246] hover:text-[#1F110B]'
           }`}
         >
           <Package className="w-5 h-5" />
-          <span className="text-xs mt-0.5 font-medium">Combo</span>
+          <span className="text-[11px] sm:text-xs mt-0.5 font-medium">{t('nav.combo', 'Combo')}</span>
         </button>
 
         {/* Cart */}
@@ -50,7 +65,7 @@ export const MobileBottomNav = ({ currentView, onNavigate }) => {
               </span>
             )}
           </div>
-          <span className="text-xs mt-0.5 font-medium">Cart</span>
+          <span className="text-[11px] sm:text-xs mt-0.5 font-medium">{t('nav.cart', 'Cart')}</span>
         </button>
 
         {/* Account / Profile */}
@@ -63,13 +78,15 @@ export const MobileBottomNav = ({ currentView, onNavigate }) => {
             }
           }}
           className={`flex flex-col items-center justify-center py-1 rounded-2xl transition-all cursor-pointer ${
-            currentView === 'account'
-              ? 'text-[#B45309] font-bold'
-              : 'text-[#6E5246] hover:text-[#1F110B]'
+            currentView ==='account'
+              ?'text-[#B45309] font-bold'
+              :'text-[#6E5246] hover:text-[#1F110B]'
           }`}
         >
           <User className="w-5 h-5" />
-          <span className="text-xs mt-0.5 font-medium">{isLoggedIn ? 'Account' : 'Profile'}</span>
+          <span className="text-[11px] sm:text-xs mt-0.5 font-medium">
+            {isLoggedIn ? t('nav.account', 'Account') : t('nav.profile', 'Profile')}
+          </span>
         </button>
 
       </div>

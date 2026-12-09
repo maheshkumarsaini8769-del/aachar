@@ -1,23 +1,25 @@
 import React, { useState, useEffect, useMemo, useRef, lazy, Suspense } from 'react';
 import { Routes, Route, useNavigate, useLocation, Navigate } from 'react-router-dom';
-import { CartProvider } from './context/CartContext';
+import { CartProvider, useCart } from './context/CartContext';
 import { WishlistProvider } from './context/WishlistContext';
-import { LocationProvider } from './context/LocationContext';
-import { AuthProvider } from './context/AuthContext';
+import { LocationProvider, useLocation as useDeliveryLocation } from './context/LocationContext';
+import { AuthProvider, useAuth } from './context/AuthContext';
+import { I18nProvider } from './context/I18nContext';
+import { useBackHandler } from './hooks/useBackHandler';
 
 // Common Components
-import { AnnouncementBar } from './components/common/AnnouncementBar';
-import { Header } from './components/common/Header';
-import { Footer } from './components/common/Footer';
-import { MobileBottomNav } from './components/common/MobileBottomNav';
-import { CartDrawer } from './components/common/CartDrawer';
-import { LocationModal } from './components/common/LocationModal';
-import { QuickViewModal } from './components/common/QuickViewModal';
-import { AuthModal } from './components/common/AuthModal';
-import { PageSkeletonLoader } from './components/common/SkeletonLoader';
+import { AnnouncementBar } from'./components/common/AnnouncementBar';
+import { Header } from'./components/common/Header';
+import { Footer } from'./components/common/Footer';
+import { MobileBottomNav } from'./components/common/MobileBottomNav';
+import { CartDrawer } from'./components/common/CartDrawer';
+import { LocationModal } from'./components/common/LocationModal';
+import { QuickViewModal } from'./components/common/QuickViewModal';
+import { AuthModal } from'./components/common/AuthModal';
+import { PageSkeletonLoader } from'./components/common/SkeletonLoader';
 
 // Core Landing Page
-import { HomePage } from './pages/HomePage';
+import { HomePage } from'./pages/HomePage';
 
 // Lazy-Loaded Sub-pages (Code-split for instant initial load and smooth transitions)
 const AllProductsPage = lazy(() => import('./pages/AllProductsPage').then(m => ({ default: m.AllProductsPage })));
@@ -45,9 +47,22 @@ function ScrollToTop() {
   useEffect(() => {
     if (prevPathRef.current !== pathname) {
       prevPathRef.current = pathname;
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      window.scrollTo({ top: 0, behavior:'instant'});
     }
   }, [pathname]);
+
+  return null;
+}
+
+function ModalBackHandlers({ quickViewProduct, onCloseQuickView }) {
+  const { isCartOpen, closeCart } = useCart();
+  const { isAuthModalOpen, closeAuthModal } = useAuth();
+  const { isLocationModalOpen, closeLocationModal } = useDeliveryLocation();
+
+  useBackHandler(isCartOpen, closeCart, 'cart-drawer');
+  useBackHandler(isAuthModalOpen, closeAuthModal, 'auth-modal');
+  useBackHandler(isLocationModalOpen, closeLocationModal, 'location-modal');
+  useBackHandler(Boolean(quickViewProduct), onCloseQuickView, 'quick-view-modal');
 
   return null;
 }
@@ -69,98 +84,98 @@ export function App() {
   // Calculate currentView for backward compatibility with Header, MobileBottomNav, etc.
   const currentView = useMemo(() => {
     const path = location.pathname;
-    if (path === '/') return 'home';
-    if (path.startsWith('/products')) return 'all-products';
-    if (path === '/categories') return 'all-categories';
-    if (path.startsWith('/category')) return 'category';
-    if (path.startsWith('/product/')) return 'product-detail';
-    if (path.startsWith('/combo-builder')) return 'combo-builder';
-    if (path.startsWith('/festive')) return 'festive';
-    if (path.startsWith('/cart')) return 'cart';
-    if (path.startsWith('/checkout')) return 'checkout';
-    if (path.startsWith('/order-success')) return 'order-success';
-    if (path.startsWith('/reviews')) return 'reviews';
-    if (path.startsWith('/stores')) return 'stores';
-    if (path.startsWith('/offers')) return 'offers';
-    if (path.startsWith('/our-story')) return 'our-story';
-    if (path.startsWith('/wishlist')) return 'wishlist';
-    if (path.startsWith('/account')) return 'account';
-    if (path.startsWith('/policy')) return 'policy';
-    if (path.startsWith('/faq')) return 'faq';
-    return 'home';
+    if (path ==='/') return'home';
+    if (path.startsWith('/products')) return'all-products';
+    if (path ==='/categories') return'all-categories';
+    if (path.startsWith('/category')) return'category';
+    if (path.startsWith('/product/')) return'product-detail';
+    if (path.startsWith('/combo-builder')) return'combo-builder';
+    if (path.startsWith('/festive')) return'festive';
+    if (path.startsWith('/cart')) return'cart';
+    if (path.startsWith('/checkout')) return'checkout';
+    if (path.startsWith('/order-success')) return'order-success';
+    if (path.startsWith('/reviews')) return'reviews';
+    if (path.startsWith('/stores')) return'stores';
+    if (path.startsWith('/offers')) return'offers';
+    if (path.startsWith('/our-story')) return'our-story';
+    if (path.startsWith('/wishlist')) return'wishlist';
+    if (path.startsWith('/account')) return'account';
+    if (path.startsWith('/policy')) return'policy';
+    if (path.startsWith('/faq')) return'faq';
+    return'home';
   }, [location.pathname]);
 
   // Backward compatible navigateTo function that updates the real URL in browser
   const navigateTo = (view, params = {}) => {
     switch (view) {
-      case 'home':
+      case'home':
         navigate('/');
         break;
-      case 'all-products':
-      case 'products':
+      case'all-products':
+      case'products':
         navigate('/products');
         break;
-      case 'all-categories':
-      case 'categories':
+      case'all-categories':
+      case'categories':
         navigate('/categories');
         break;
-      case 'category':
-        navigate(`/category/${params.categoryId || 'mango'}`);
+      case'category':
+        navigate(`/category/${params.categoryId ||'mango'}`);
         break;
-      case 'product-detail':
-        navigate(`/product/${params.productId || 'aam-classic'}`);
+      case'product-detail':
+        navigate(`/product/${params.productId ||'aam-classic'}`);
         break;
-      case 'combo-builder':
+      case'combo-builder':
         navigate('/combo-builder', { state: params });
         break;
-      case 'festive':
+      case'festive':
         navigate('/festive');
         break;
-      case 'cart':
+      case'cart':
         navigate('/cart');
         break;
-      case 'checkout':
+      case'checkout':
         navigate('/checkout');
         break;
-      case 'order-success':
+      case'order-success':
         navigate('/order-success', { state: params });
         break;
-      case 'track-order':
+      case'track-order':
         navigate('/account/orders', { state: params });
         break;
-      case 'reviews':
+      case'reviews':
         navigate('/reviews', { state: params });
         break;
-      case 'stores':
+      case'stores':
         navigate('/stores');
         break;
-      case 'offers':
+      case'offers':
         navigate('/offers');
         break;
-      case 'our-story':
+      case'our-story':
         navigate('/our-story');
         break;
-      case 'wishlist':
+      case'wishlist':
         navigate('/wishlist');
         break;
-      case 'account':
-        if (params.tab && params.tab !== 'menu') {
+      case'account':
+        if (params.tab && params.tab !=='menu') {
           navigate(`/account/${params.tab}`, { state: params });
         } else {
           navigate('/account', { state: params });
         }
         break;
-      case 'policy':
-        navigate(`/policy/${params.policyType || 'shipping'}`);
+      case'policy':
+        navigate(`/policy/${params.policyType ||'shipping'}`);
         break;
-      case 'faq':
+      case'faq':
         navigate('/faq');
         break;
       default:
         navigate('/');
         break;
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'instant' });
   };
 
   const handleOrderPlaced = (orderData) => {
@@ -176,7 +191,8 @@ export function App() {
   };
 
   return (
-    <LocationProvider>
+    <I18nProvider>
+      <LocationProvider>
       <AuthProvider>
         <WishlistProvider>
           <CartProvider>
@@ -251,7 +267,7 @@ export function App() {
                     path="/order-success" 
                     element={
                       <OrderSuccessPage 
-                        orderId={location.state?.orderId || 'ORD' + Math.floor(100000 + Math.random() * 900000)} 
+                        orderId={location.state?.orderId ||'ORD'+ Math.floor(100000 + Math.random() * 900000)} 
                         orderSummary={location.state?.orderSummary} 
                         onNavigate={navigateTo} 
                       />
@@ -355,11 +371,17 @@ export function App() {
                   onNavigate={navigateTo}
                 />
               )}
+
+              <ModalBackHandlers
+                quickViewProduct={quickViewProduct}
+                onCloseQuickView={() => setQuickViewProduct(null)}
+              />
             </div>
           </CartProvider>
         </WishlistProvider>
       </AuthProvider>
-    </LocationProvider>
+      </LocationProvider>
+    </I18nProvider>
   );
 }
 

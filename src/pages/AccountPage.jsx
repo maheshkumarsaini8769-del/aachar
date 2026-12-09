@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { useParams } from 'react-router-dom';
+import React, { useState, useEffect } from'react';
+import { useParams } from'react-router-dom';
 import { 
   Package, 
   MapPin, 
@@ -33,16 +33,21 @@ import {
   Globe,
   Headphones,
   Send,
-  Rotate3d
-} from 'lucide-react';
-import { useAuth } from '../context/AuthContext';
-import { useCart } from '../context/CartContext';
-import { products } from '../data/products';
-import { MangoAchar3DAdminPanel } from '../components/admin/MangoAchar3DAdminPanel';
+  Rotate3d,
+  Heart
+} from'lucide-react';
+import { useAuth } from'../context/AuthContext';
+import { useCart } from'../context/CartContext';
+import { useWishlist } from'../context/WishlistContext';
+import { useI18n } from'../context/I18nContext';
+import { products } from'../data/products';
+import { ProductCard } from'../components/product/ProductCard';
+import { MangoAchar3DAdminPanel } from'../components/admin/MangoAchar3DAdminPanel';
 
-export const AccountPage = ({ initialTab = 'menu', initialOrderId = null, onNavigate }) => {
+export const AccountPage = ({ initialTab ='menu', initialOrderId = null, onNavigate }) => {
   const { tab: paramTab } = useParams();
   const effectiveTab = paramTab || initialTab;
+  const { locale, setLocale, t } = useI18n();
 
   const {
     user: rawUser,
@@ -54,32 +59,38 @@ export const AccountPage = ({ initialTab = 'menu', initialOrderId = null, onNavi
     addresses: rawAddresses,
     loyaltyCoins = 240,
     logout = () => {},
+    deleteAccount = () => {},
     updateProfile = () => {},
     addAddress = () => {},
     deleteAddress = () => {},
     setDefaultAddress = () => {}
   } = useAuth() || {};
 
+  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
+
   const user = rawUser || currentUser;
   const orders = Array.isArray(rawOrders) ? rawOrders : Array.isArray(userOrders) ? userOrders : [];
   const addresses = Array.isArray(rawAddresses) ? rawAddresses : [];
   const { addToCart, openCart } = useCart();
+  const { wishlist, removeFromWishlist } = useWishlist();
+  const savedWishlistProducts = products.filter(p => wishlist.includes(p.id));
 
-  // 'menu' shows ONLY the clean list of pages first; clicking a card opens that specific page's details
+  //'menu'shows ONLY the clean list of pages first; clicking a card opens that specific page's details
   const [activePage, setActivePage] = useState(() => {
-    if (initialOrderId) return 'orders';
-    if (effectiveTab && effectiveTab !== 'settings' && effectiveTab !== 'menu') return effectiveTab;
-    return 'menu';
+    if (initialOrderId) return'orders';
+    if (effectiveTab && effectiveTab !=='settings'&& effectiveTab !=='menu') return effectiveTab;
+    return'menu';
   });
 
   useEffect(() => {
-    if (paramTab && paramTab !== activePage) {
-      setActivePage(paramTab);
+    const nextTab = paramTab || 'menu';
+    if (nextTab !== activePage) {
+      setActivePage(nextTab);
     }
   }, [paramTab]);
 
   const handleSelectSubpage = (pageId) => {
-    if (pageId === 'orders') setSelectedOrder(null);
+    if (pageId ==='orders') setSelectedOrder(null);
     setActivePage(pageId);
     if (onNavigate) {
       onNavigate('account', { tab: pageId });
@@ -90,7 +101,7 @@ export const AccountPage = ({ initialTab = 'menu', initialOrderId = null, onNavi
     setActivePage('menu');
     setSelectedOrder(null);
     if (onNavigate) {
-      onNavigate('account', { tab: 'menu' });
+      onNavigate('account', { tab:'menu'});
     }
   };
 
@@ -100,67 +111,83 @@ export const AccountPage = ({ initialTab = 'menu', initialOrderId = null, onNavi
   // Profile Edit State
   const [isEditingProfile, setIsEditingProfile] = useState(false);
   const [profileForm, setProfileForm] = useState({
-    name: user?.name || 'Mahesh Saini',
-    email: user?.email || 'mahesh.saini@example.com',
-    phone: user?.phone || '9876543210',
-    altPhone: user?.altPhone || '9414012345',
-    city: user?.city || 'Sikar, Rajasthan',
-    dob: user?.dob || '1998-08-15'
+    name: user?.name ||'Mahesh Saini',
+    email: user?.email ||'mahesh.saini@example.com',
+    phone: user?.phone ||'9876543210',
+    altPhone: user?.altPhone ||'9414012345',
+    city: user?.city ||'Sikar, Rajasthan',
+    dob: user?.dob ||'1998-08-15'
   });
   const [profileSavedMsg, setProfileSavedMsg] = useState(false);
 
   // Address Modal State
   const [showAddressForm, setShowAddressForm] = useState(false);
   const [addressForm, setAddressForm] = useState({
-    type: 'Home',
-    name: user?.name || 'Mahesh Saini',
-    phone: user?.phone || '9876543210',
-    street: '',
-    landmark: '',
-    city: '',
-    state: 'Rajasthan',
-    pincode: '',
+    type:'Home',
+    name: user?.name ||'Mahesh Saini',
+    phone: user?.phone ||'9876543210',
+    street:'',
+    landmark:'',
+    city:'',
+    state:'Rajasthan',
+    pincode:'',
     isDefault: false
   });
 
-  // Clean Delivery, Payment & App Settings State
-  const [settingsState, setSettingsState] = useState({
-    deliverySlot: 'Morning (9 AM – 12 PM)',
-    preferredCourier: 'BlueDart Air Express',
-    deliveryInstruction: 'Call on mobile before reaching gate',
-    defaultPaymentMethod: 'UPI Instant Pay',
-    refundUpiId: 'maheshsaini@ybl',
-    autoApplyCoins: true,
-    language: 'Hinglish (Hindi + English)',
-    whatsappOrderUpdates: true,
-    orderSmsAlerts: true,
-    promoOffersAlerts: true,
-    twoFactorOtp: true,
-    otherDevicesLoggedOut: false
+  // Clean Delivery, Payment & App Settings State (persisted in localStorage)
+  const [settingsState, setSettingsState] = useState(() => {
+    const defaults = {
+      deliverySlot:'Morning (9 AM – 12 PM)',
+      preferredCourier:'BlueDart Air Express',
+      deliveryInstruction:'Call on mobile before reaching gate',
+      defaultPaymentMethod:'UPI Instant Pay',
+      refundUpiId:'maheshsaini@ybl',
+      language:'English',
+      whatsappOrderUpdates: true,
+      orderSmsAlerts: true,
+      promoOffersAlerts: true,
+      twoFactorOtp: true,
+      otherDevicesLoggedOut: false
+    };
+    try {
+      const saved = localStorage.getItem('marusthali_account_settings');
+      return saved ? { ...defaults, ...JSON.parse(saved) } : defaults;
+    } catch {
+      return defaults;
+    }
   });
   const [settingsSavedMsg, setSettingsSavedMsg] = useState(false);
+  const [activeSettingSection, setActiveSettingSection] = useState('all');
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('marusthali_account_settings', JSON.stringify(settingsState));
+    } catch (e) {
+      console.error('Failed to save settings', e);
+    }
+  }, [settingsState]);
 
   // Support System State
   const [supportTickets, setSupportTickets] = useState([
     {
-      id: 'TCK-8492',
-      subject: 'Delivery Timing Request for Order #ORD-98234',
-      category: 'Order & Delivery Tracking',
-      orderId: 'ORD-98234',
-      status: 'Resolved',
-      date: '10 Oct 2026',
-      message: 'Please ask the courier partner to deliver between 10 AM and 2 PM.',
-      reply: 'Namaste Mahesh ji! Humne BlueDart delivery partner ko update kar diya hai. Aapka parcel subah 10–2 baje ke beech hi deliver hoga. 🙏'
+      id:'TCK-8492',
+      subject:'Delivery Timing Request for Order #ORD-98234',
+      category:'Order & Delivery Tracking',
+      orderId:'ORD-98234',
+      status:'Resolved',
+      date:'10 Oct 2026',
+      message:'Please ask the courier partner to deliver between 10 AM and 2 PM.',
+      reply:'Namaste Mahesh ji! Humne BlueDart delivery partner ko update kar diya hai. Aapka parcel subah 10–2 baje ke beech hi deliver hoga.'
     }
   ]);
   const [ticketForm, setTicketForm] = useState({
-    category: 'Order & Delivery Tracking',
-    orderId: orders?.[0]?.id || 'ORD-98234',
-    subject: '',
-    message: ''
+    category:'Order & Delivery Tracking',
+    orderId: orders?.[0]?.id ||'ORD-98234',
+    subject:'',
+    message:''
   });
   const [ticketSubmittedMsg, setTicketSubmittedMsg] = useState(false);
-  const [callbackPhone, setCallbackPhone] = useState(user?.phone || '9876543210');
+  const [callbackPhone, setCallbackPhone] = useState(user?.phone ||'9876543210');
   const [callbackRequested, setCallbackRequested] = useState(false);
 
   useEffect(() => {
@@ -168,14 +195,15 @@ export const AccountPage = ({ initialTab = 'menu', initialOrderId = null, onNavi
       setActivePage('orders');
       const found = orders.find(o => o.id === initialOrderId || o.orderId === initialOrderId);
       setSelectedOrder(found || orders[0] || null);
-    } else if (initialTab === 'menu' || initialTab === 'settings') {
-      setActivePage('menu');
-      setSelectedOrder(null);
-    } else if (initialTab) {
-      setActivePage(initialTab);
+    } else if (!paramTab) {
+      if (initialTab ==='menu'|| initialTab ==='settings') {
+        setActivePage('menu');
+      } else if (initialTab) {
+        setActivePage(initialTab);
+      }
       setSelectedOrder(null);
     }
-  }, [initialTab, initialOrderId]);
+  }, [initialTab, initialOrderId, paramTab]);
 
   const handleCopy = (text, id) => {
     navigator.clipboard?.writeText(text);
@@ -197,14 +225,14 @@ export const AccountPage = ({ initialTab = 'menu', initialOrderId = null, onNavi
     addAddress(addressForm);
     setShowAddressForm(false);
     setAddressForm({
-      type: 'Home',
-      name: user?.name || 'Mahesh Saini',
-      phone: user?.phone || '9876543210',
-      street: '',
-      landmark: '',
-      city: '',
-      state: 'Rajasthan',
-      pincode: '',
+      type:'Home',
+      name: user?.name ||'Mahesh Saini',
+      phone: user?.phone ||'9876543210',
+      street:'',
+      landmark:'',
+      city:'',
+      state:'Rajasthan',
+      pincode:'',
       isDefault: false
     });
   };
@@ -213,16 +241,36 @@ export const AccountPage = ({ initialTab = 'menu', initialOrderId = null, onNavi
     (order.items || []).forEach(item => {
       const product = products.find(p => p.id === item.productId) || products[0];
       if (product) {
-        addToCart(product, item.weight || '500g', item.qty || 1);
+        addToCart(product, item.weight ||'500g', item.qty || 1);
       }
     });
     openCart();
   };
 
   const handleSaveSettings = () => {
+    try {
+      localStorage.setItem('marusthali_account_settings', JSON.stringify(settingsState));
+    } catch {}
     setSettingsSavedMsg(true);
     setTimeout(() => setSettingsSavedMsg(false), 3000);
   };
+
+  const openPreferenceSection = (sectionKey = 'all') => {
+    setActiveSettingSection(sectionKey);
+    handleSelectSubpage(sectionKey === 'all' ? 'preferences' : sectionKey);
+  };
+
+  useEffect(() => {
+    if (activePage === 'preferences' && activeSettingSection && activeSettingSection !== 'all') {
+      const timer = setTimeout(() => {
+        const el = document.getElementById(`pref-${activeSettingSection}`);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }, 120);
+      return () => clearTimeout(timer);
+    }
+  }, [activePage, activeSettingSection]);
 
   const handleCreateSupportTicket = (e) => {
     e.preventDefault();
@@ -232,13 +280,13 @@ export const AccountPage = ({ initialTab = 'menu', initialOrderId = null, onNavi
       subject: ticketForm.subject,
       category: ticketForm.category,
       orderId: ticketForm.orderId,
-      status: 'In Progress',
-      date: 'Just Now',
+      status:'In Progress',
+      date:'Just Now',
       message: ticketForm.message,
-      reply: 'Namaste! Aapka support ticket register ho gaya hai. Hamari Sikar Support Team 15 minute me WhatsApp/Call par sampark karegi.'
+      reply:'Namaste! Aapka support ticket register ho gaya hai. Hamari Sikar Support Team 15 minute me WhatsApp/Call par sampark karegi.'
     };
     setSupportTickets([newTicket, ...supportTickets]);
-    setTicketForm({ ...ticketForm, subject: '', message: '' });
+    setTicketForm({ ...ticketForm, subject:'', message:''});
     setTicketSubmittedMsg(true);
     setTimeout(() => setTicketSubmittedMsg(false), 3500);
   };
@@ -251,71 +299,79 @@ export const AccountPage = ({ initialTab = 'menu', initialOrderId = null, onNavi
   };
 
   const activeUser = user || {
-    name: 'Mahesh Saini',
-    phone: '9876543210',
-    email: 'mahesh.saini@example.com',
-    memberSince: 'Oct 2024',
-    tier: 'Royal Patron',
-    city: 'Sikar, Rajasthan'
+    name:'Mahesh Saini',
+    phone:'9876543210',
+    email:'mahesh.saini@example.com',
+    memberSince:'Oct 2024',
+    tier:'Royal Patron',
+    city:'Sikar, Rajasthan'
   };
 
   // The 6 Clean Pages shown in the main Settings Hub
   const settingsPages = [
     {
-      id: 'orders',
-      title: 'My Orders & Live Tracking',
-      desc: 'Track your active Achar parcels, AWB number & reorder past boxes',
+      id:'orders',
+      title:'My Orders & Live Tracking',
+      desc:'Track your active Achar parcels, AWB number & reorder past boxes',
       badge: `${orders.length} Orders`,
       icon: Package,
-      iconBg: 'bg-amber-100 text-[#B45309]'
+      iconBg:'bg-amber-100 text-[#B45309]'
     },
     {
-      id: 'profile',
-      title: 'Personal Profile Details',
-      desc: 'Edit your name, phone number, email address & birthday',
-      badge: 'Verified',
+      id:'wishlist',
+      title:'My Wishlist & Saved Pickles',
+      desc:'View your saved pickle jars, move them to cart, or remove items',
+      badge: `${wishlist.length} Saved`,
+      icon: Heart,
+      iconBg:'bg-rose-100 text-rose-700'
+    },
+    {
+      id:'profile',
+      title:'Personal Profile Details',
+      desc:'Edit your name, phone number, email address & birthday',
+      badge:'Verified',
       icon: User,
-      iconBg: 'bg-emerald-100 text-[#1E5631]'
+      iconBg:'bg-emerald-100 text-[#1E5631]'
     },
     {
-      id: 'addresses',
-      title: 'Saved Delivery Addresses',
-      desc: 'Manage your Home & Office addresses for 1-click checkout',
+      id:'addresses',
+      title:'Saved Delivery Addresses',
+      desc:'Manage your Home & Office addresses for 1-click checkout',
       badge: `${addresses.length} Saved`,
       icon: MapPin,
-      iconBg: 'bg-blue-100 text-blue-800'
+      iconBg:'bg-blue-100 text-blue-800'
     },
     {
-      id: 'preferences',
-      title: 'Delivery, Payment & App Settings',
-      desc: 'Delivery time slot, UPI refund ID, language & notification alerts',
-      badge: 'Preferences',
+      id:'preferences',
+      title:'Delivery, Payment & App Settings',
+      desc:'Delivery time slot, UPI refund ID, language & notification alerts',
+      badge:'Preferences',
       icon: Settings,
-      iconBg: 'bg-purple-100 text-purple-800'
+      iconBg:'bg-purple-100 text-purple-800'
     },
     {
-      id: 'support',
-      title: '24×7 Support & Help System',
-      desc: 'Raise a support ticket, request a 5-min callback or chat on WhatsApp',
-      badge: '24×7 Live',
+      id:'support',
+      title:'24×7 Support & Help System',
+      desc:'Raise a support ticket, request a 5-min callback or chat on WhatsApp',
+      badge:'24×7 Live',
       icon: Headphones,
-      iconBg: 'bg-emerald-100 text-[#1E5631]'
+      iconBg:'bg-emerald-100 text-[#1E5631]'
     },
     {
-      id: 'loyalty',
-      title: 'Pickle Coins & Rewards',
-      desc: 'View your Pickle Coins balance & unlock member discount coupons',
+      id:'loyalty',
+      title:'Pickle Coins & Rewards',
+      desc:'View your Pickle Coins balance & unlock member discount coupons',
       badge: `${loyaltyCoins} Coins`,
       icon: Award,
-      iconBg: 'bg-amber-100 text-[#B45309]'
+      iconBg:'bg-amber-100 text-[#B45309]'
     },
     {
-      id: '3d-admin',
-      title: 'Mango Achar 3D Experience Manager',
-      desc: 'Configure 3D viewer, upload GLB/GLTF models, angles, markers and preview live',
-      badge: 'Admin 3D',
+      id:'3d-admin',
+      title:'Mango Achar 3D Experience Manager',
+      desc:'Configure 3D viewer, upload GLB/GLTF models, angles, markers and preview live',
+      badge:'Admin 3D',
       icon: Rotate3d,
-      iconBg: 'bg-orange-100 text-orange-800'
+      iconBg:'bg-orange-100 text-orange-800'
     }
   ];
 
@@ -337,7 +393,7 @@ export const AccountPage = ({ initialTab = 'menu', initialOrderId = null, onNavi
               Sign In to Your Account
             </h2>
             <p className="text-xs sm:text-sm text-[#6D5344] font-medium leading-relaxed max-w-sm mx-auto">
-              Please log in or register with your mobile number to view your placed orders, live courier tracking, saved addresses, and Pickle Coins.
+              Please log in or register with your mobile number to view your placed orders, live courier tracking, and saved addresses.
             </p>
           </div>
 
@@ -366,207 +422,245 @@ export const AccountPage = ({ initialTab = 'menu', initialOrderId = null, onNavi
   return (
     <div className="min-h-screen bg-transparent pb-20">
       
-      {/* Clean Top Header Bar with Prominent Back to Home Button */}
-      <div className="bg-gradient-to-r from-[#2D1810] via-[#4A2511] to-[#2D1810] text-white py-5 sm:py-7 px-4 sm:px-6 lg:px-8 border-b-4 border-[#F5A623]">
-        <div className="max-w-5xl mx-auto">
-          
-          {/* Top Navigation Row: Back to Home + Back to Settings Menu */}
-          <div className="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-white/15">
-            <div className="flex flex-wrap items-center gap-2.5">
-              {/* Home Back Button (Super prominent) */}
-              <button
-                onClick={() => onNavigate('home')}
-                className="inline-flex items-center gap-2 bg-[#F5A623] hover:bg-[#e09210] text-[#1F110B] font-black text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-md transition-all cursor-pointer active:scale-95 border-2 border-amber-300"
-                aria-label="Back to Home Page"
-              >
-                <Home className="w-4 h-4 stroke-[2.5]" />
-                <span>Home</span>
-              </button>
-
-              {/* Back to All Settings (when inside a subpage) */}
-              {activePage !== 'menu' && (
+      {/* Compact App-Style Profile Header */}
+      <div className="bg-gradient-to-r from-[#2D1810] via-[#4A2511] to-[#2D1810] text-white py-5 sm:py-6 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-3xl mx-auto">
+          {activePage !== 'menu' ? (
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3 min-w-0">
                 <button
                   onClick={handleBackToSettingsMenu}
-                  className="inline-flex items-center gap-2 bg-white/20 hover:bg-white/30 text-white font-black text-xs sm:text-sm px-4 py-2.5 rounded-xl border border-white/30 transition-all cursor-pointer active:scale-95"
+                  className="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                  aria-label="Back to Account"
                 >
-                  <ArrowLeft className="w-4 h-4 stroke-[2.5]" />
-                  <span>Settings Hub</span>
+                  <ArrowLeft className="w-4 h-4" />
                 </button>
-              )}
-            </div>
-
-            <button
-              onClick={() => onNavigate('all-products')}
-              className="inline-flex items-center gap-1.5 text-xs font-black text-amber-300 hover:text-white transition-colors cursor-pointer bg-white/10 hover:bg-white/20 px-3.5 py-2 rounded-xl border border-white/20"
-            >
-              <ShoppingBag className="w-4 h-4 text-[#F5A623]" />
-              <span>Shop All Pickles →</span>
-            </button>
-          </div>
-
-          {/* Compact User Summary Row */}
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <div className="flex items-center gap-4">
-              <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-[#F5A623] to-[#D97706] flex items-center justify-center text-[#2D1810] font-serif font-extrabold text-2xl shadow-md border-2 border-amber-200 shrink-0">
-                {activeUser.name.charAt(0)}
-              </div>
-              <div>
-                <div className="flex items-center gap-2">
-                  <span className="inline-flex items-center gap-1 bg-[#F5A623] text-[#1F110B] text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full">
-                    <Sparkles className="w-3 h-3" /> {activeUser.tier || 'Royal Patron'}
-                  </span>
-                  <span className="text-xs text-amber-200 font-bold">
-                    • {loyaltyCoins} Pickle Coins
-                  </span>
+                <div className="min-w-0">
+                  <h1 className="font-serif text-lg sm:text-xl font-bold text-white truncate">
+                    {({
+                      language: t('account.item.changeLanguage', 'Change language'),
+                      delivery: t('account.item.deliveryPreferences', 'Delivery preferences'),
+                      payments: t('settings.savedPaymentUpi', 'Saved Payment & UPI'),
+                      notifications: t('account.item.notificationSettings', 'Notification settings'),
+                      privacy: t('account.item.privacyCenter', 'Privacy center'),
+                      devices: t('account.item.manageDevices', 'Manage devices')
+                    }[activePage] || currentPageObj?.title)}
+                  </h1>
+                  <p className="text-xs text-amber-100/75 truncate">
+                    {activeUser.name}
+                  </p>
                 </div>
-                <h1 className="font-serif text-xl sm:text-2xl font-bold text-white mt-1">
-                  {activePage === 'menu' ? `Profile & Account (${activeUser.name})` : currentPageObj?.title}
-                </h1>
-                <p className="text-xs text-amber-100/90 font-medium mt-0.5">
-                  +91 {activeUser.phone} • {activeUser.city || 'Sikar, Rajasthan'}
-                </p>
               </div>
             </div>
-          </div>
-
+          ) : (
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3.5 min-w-0">
+                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#F5A623] flex items-center justify-center text-[#2D1810] font-serif font-bold text-xl shrink-0">
+                  {activeUser.name.charAt(0)}
+                </div>
+                <div className="min-w-0">
+                  <h1 className="font-serif text-lg sm:text-xl font-bold text-white truncate">
+                    {activeUser.name}
+                  </h1>
+                  <p className="text-xs text-amber-100/80 mt-0.5 truncate">
+                    +91 {activeUser.phone} • {activeUser.city || 'Sikar'}
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       </div>
 
-      {/* Main Container (Single Clean Column — No Duplicate Menus!) */}
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
-        
-        {/* ================================================================= */}
-        {/* STEP 1: CLEAN SETTINGS HUB MENU (ONLY PAGES SHOWN FIRST)          */}
-        {/* ================================================================= */}
+      {/* Main Container */}
+      <div className="max-w-3xl mx-auto sm:px-6 mt-3 sm:mt-5">
         {activePage === 'menu' && (
-          <div className="space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-3 bg-white p-4 sm:p-5 rounded-2xl border border-[#E8DDCD] shadow-2xs">
-              <div>
-                <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#1F110B]">
-                  Select a Page to Open Details
+          <div className="space-y-2.5">
+            {[
+              {
+                heading: t('account.section.profileSettings', 'Profile Settings'),
+                items: [
+                  { id: 'profile', label: t('account.item.editProfile', 'Edit profile'), icon: User, onClick: () => handleSelectSubpage('profile') },
+                  { id: 'addresses', label: t('account.item.savedAddresses', 'Saved addresses'), icon: MapPin, onClick: () => handleSelectSubpage('addresses') },
+                  { id: 'language', label: t('account.item.changeLanguage', 'Change language'), icon: Globe, onClick: () => openPreferenceSection('language') },
+                  { id: 'notifications', label: t('account.item.notificationSettings', 'Notification settings'), icon: Bell, onClick: () => openPreferenceSection('notifications') },
+                  { id: 'delivery-slot', label: t('account.item.deliveryPreferences', 'Delivery preferences'), icon: Truck, onClick: () => openPreferenceSection('delivery') }
+                ]
+              },
+              {
+                heading: t('account.section.ordersSaved', 'Orders & Saved'),
+                items: [
+                  { id: 'orders', label: t('account.item.myOrders', 'My Orders'), icon: Package, onClick: () => handleSelectSubpage('orders') },
+                  { id: 'wishlist', label: t('account.item.wishlist', 'Wishlist'), icon: Heart, onClick: () => handleSelectSubpage('wishlist') }
+                ]
+              },
+              {
+                heading: t('account.section.paymentsWallets', 'Payments & Wallets'),
+                items: [
+                  { id: 'payments', label: t('account.item.savedPayments', 'Saved payment methods'), icon: CreditCard, onClick: () => openPreferenceSection('payments') },
+                  { id: 'offers', label: t('account.item.couponsOffers', 'Coupons & Offers'), icon: Gift, onClick: () => onNavigate('offers') }
+                ]
+              },
+              {
+                heading: t('account.section.privacySecurity', 'Privacy & Security'),
+                items: [
+                  { id: 'privacy', label: t('account.item.privacyCenter', 'Privacy center'), icon: Lock, onClick: () => openPreferenceSection('privacy') },
+                  { id: 'devices', label: t('account.item.manageDevices', 'Manage devices'), icon: Smartphone, onClick: () => openPreferenceSection('devices') }
+                ]
+              },
+              {
+                heading: t('account.section.faqTerms', 'FAQ & Terms'),
+                items: [
+                  { id: 'support', label: t('account.item.helpSupport', 'Help & Support'), icon: Headphones, onClick: () => handleSelectSubpage('support') },
+                  { id: 'our-story', label: t('account.item.faqs', 'FAQs'), icon: Sparkles, onClick: () => onNavigate('our-story') },
+                  { id: 'store-location', label: t('account.item.storeLocation', 'Store Location'), icon: MapPin, onClick: () => onNavigate('store-location') },
+                  { id: 'shipping-policy', label: t('account.item.termsPolicies', 'Terms, Policies & Licences'), icon: ShieldCheck, onClick: () => onNavigate('shipping-policy') }
+                ]
+              },
+              {
+                heading: t('account.section.myActivity', 'My Activity'),
+                items: [
+                  { id: 'reviews', label: t('account.item.reviewsFeedback', 'Reviews & Feedback'), icon: MessageCircle, onClick: () => onNavigate('reviews') }
+                ]
+              }
+            ].map((section) => (
+              <div key={section.heading} className="bg-white sm:rounded-2xl border-y sm:border border-[#ECE7DF] overflow-hidden">
+                <h2 className="text-[15px] font-bold text-[#1F110B] px-4 pt-4 pb-1.5">
+                  {section.heading}
                 </h2>
-                <p className="text-xs sm:text-sm text-[#4A3B32] font-medium mt-0.5">
-                  Tap on any section below to view or update your details
-                </p>
-              </div>
-              <button
-                onClick={() => onNavigate('home')}
-                className="inline-flex items-center gap-2 bg-[#1E5631] hover:bg-[#164225] text-white text-xs sm:text-sm font-black px-4 py-2.5 rounded-xl shadow-xs transition-all cursor-pointer"
-              >
-                <Home className="w-4 h-4" />
-                <span>← Back to Home Page</span>
-              </button>
-            </div>
-
-            {/* 6 Clean Page Cards Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {settingsPages.map((page) => {
-                const Icon = page.icon;
-                return (
-                  <button
-                    key={page.id}
-                    onClick={() => handleSelectSubpage(page.id)}
-                    className="group bg-white hover:bg-[#FFFDF9] rounded-2xl p-5 border-2 border-[#E8DDCD] hover:border-[#D97706] shadow-xs hover:shadow-md transition-all text-left flex items-center justify-between gap-4 cursor-pointer"
-                  >
-                    <div className="flex items-start gap-4 min-w-0">
-                      <div className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 ${page.iconBg}`}>
-                        <Icon className="w-6 h-6" />
-                      </div>
-                      <div className="min-w-0">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <h3 className="font-serif text-base sm:text-lg font-bold text-[#1F110B] group-hover:text-[#B45309] transition-colors">
-                            {page.title}
-                          </h3>
-                          {page.badge && (
-                            <span className="text-[10px] font-black uppercase bg-[#FAF6EE] border border-[#D5C7B8] text-[#2D1810] px-2 py-0.5 rounded-full">
-                              {page.badge}
-                            </span>
-                          )}
+                <div className="divide-y divide-[#F3EFE8]">
+                  {section.items.map((item) => {
+                    const Icon = item.icon;
+                    return (
+                      <button
+                        key={item.id}
+                        onClick={item.onClick}
+                        className="w-full px-4 py-3.5 flex items-center justify-between gap-3 hover:bg-[#FAF8F5] transition-colors text-left cursor-pointer"
+                      >
+                        <div className="flex items-center gap-3 min-w-0">
+                          <div className="w-8 h-8 rounded-full bg-[#FAF3E6] text-[#B45309] flex items-center justify-center shrink-0">
+                            <Icon className="w-4 h-4" />
+                          </div>
+                          <span className="text-sm font-medium text-[#1F110B] truncate">{item.label}</span>
                         </div>
-                        <p className="text-xs text-[#4A3B32] font-medium mt-1 leading-relaxed">
-                          {page.desc}
-                        </p>
-                      </div>
-                    </div>
+                        <ChevronRight className="w-4 h-4 text-[#9E8E80] shrink-0" />
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
 
-                    <div className="w-9 h-9 rounded-full bg-[#FAF6EE] group-hover:bg-[#F5A623] text-[#2D1810] flex items-center justify-center shrink-0 transition-colors">
-                      <ChevronRight className="w-5 h-5" />
-                    </div>
-                  </button>
-                );
-              })}
+            {/* Section: Follow Us On */}
+            <div className="bg-white sm:rounded-2xl border-y sm:border border-[#ECE7DF] px-4 py-4">
+              <h2 className="text-[15px] font-bold text-[#1F110B] mb-3">
+                {t('account.section.followUs', 'Follow Us On')}
+              </h2>
+              <div className="grid grid-cols-3 gap-2.5">
+                <a
+                  href="https://www.instagram.com/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="bg-[#F6F5F2] hover:bg-[#ECE9E2] rounded-xl py-2.5 px-3 text-center text-xs font-semibold text-[#1F110B] transition-colors"
+                >
+                  Instagram
+                </a>
+                <a
+                  href="https://www.youtube.com/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="bg-[#F6F5F2] hover:bg-[#ECE9E2] rounded-xl py-2.5 px-3 text-center text-xs font-semibold text-[#1F110B] transition-colors"
+                >
+                  YouTube
+                </a>
+                <a
+                  href="https://www.facebook.com/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="bg-[#F6F5F2] hover:bg-[#ECE9E2] rounded-xl py-2.5 px-3 text-center text-xs font-semibold text-[#1F110B] transition-colors"
+                >
+                  Facebook
+                </a>
+              </div>
             </div>
 
-            {/* Clean Bottom Bar: Quick Home + Sign Out */}
-            <div className="bg-white rounded-2xl p-4 sm:p-5 border border-[#E8DDCD] flex flex-col sm:flex-row items-center justify-between gap-4">
-              <button
-                onClick={() => onNavigate('home')}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#FAF6EE] hover:bg-[#F5EFE6] text-[#1F110B] border border-[#D5C7B8] text-xs font-extrabold px-5 py-3 rounded-xl transition-colors cursor-pointer"
-              >
-                <Home className="w-4 h-4 text-[#B45309]" />
-                <span>← Return to Home Page</span>
-              </button>
-
+            {/* Log Out & Delete Account */}
+            <div className="px-4 sm:px-0 pt-2 pb-4 space-y-2.5">
               <button
                 onClick={() => {
                   logout();
                   onNavigate('home');
                 }}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-extrabold px-5 py-3 rounded-xl transition-colors cursor-pointer"
+                className="w-full bg-white hover:bg-[#FAF8F5] text-[#B45309] border border-[#D5C7B8] rounded-xl py-3 px-4 flex items-center justify-center gap-2 text-sm font-semibold transition-colors cursor-pointer"
               >
                 <LogOut className="w-4 h-4" />
-                <span>Sign Out of Account</span>
+                <span>{t('account.logout', 'Log out')}</span>
+              </button>
+
+              <button
+                onClick={() => setShowDeleteConfirm(true)}
+                className="w-full text-red-600 hover:text-red-700 py-2 px-4 flex items-center justify-center gap-1.5 text-xs font-medium transition-colors cursor-pointer"
+              >
+                <Trash2 className="w-3.5 h-3.5" />
+                <span>{t('account.deleteAccount', 'Delete account')}</span>
               </button>
             </div>
           </div>
         )}
 
-        {/* ================================================================= */}
-        {/* PAGE 1: MY ORDERS & LIVE TRACKING (STEP A: ALL ORDERS LIST,       */}
-        {/*         STEP B: CLICKED ORDER OPENS WITH LIVE TRACKING)           */}
-        {/* ================================================================= */}
-        {activePage === 'orders' && (
-          <div className="space-y-6">
-            {/* Back Strip */}
-            <div className="flex flex-wrap items-center justify-between gap-2 bg-white p-4 rounded-2xl border border-[#E8DDCD]">
-              <div className="flex flex-wrap items-center gap-2">
-                {selectedOrder ? (
-                  <button
-                    onClick={() => setSelectedOrder(null)}
-                    className="inline-flex items-center gap-1.5 bg-[#2D1810] hover:bg-[#3D2218] text-white px-4 py-2 rounded-xl text-xs font-extrabold cursor-pointer shadow-xs"
-                  >
-                    <ArrowLeft className="w-4 h-4 text-[#F5A623]" />
-                    <span>← Back to All Orders ({orders.length})</span>
-                  </button>
-                ) : null}
+        {/* Delete Account Confirmation Modal */}
+        {showDeleteConfirm && (
+          <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+            <div className="bg-white rounded-2xl max-w-sm w-full p-5 sm:p-6 border border-[#E8DDCD] shadow-xl space-y-4">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-red-50 text-red-600 flex items-center justify-center shrink-0">
+                  <Trash2 className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="font-serif text-lg font-bold text-[#1F110B]">Delete Account?</h3>
+                  <p className="text-xs text-[#6E5246]">This will remove your saved data and log you out.</p>
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-2.5 pt-1">
+                <button
+                  onClick={() => setShowDeleteConfirm(false)}
+                  className="py-2.5 px-4 rounded-xl border border-[#E8DDCD] text-sm font-semibold text-[#1F110B] hover:bg-[#FAF6EE] transition-colors cursor-pointer"
+                >
+                  Cancel
+                </button>
                 <button
                   onClick={() => {
-                    setSelectedOrder(null);
-                    setActivePage('menu');
+                    deleteAccount();
+                    setShowDeleteConfirm(false);
+                    onNavigate('home');
                   }}
-                  className="inline-flex items-center gap-1.5 bg-[#FAF6EE] hover:bg-[#F5EFE6] border border-[#D5C7B8] px-3.5 py-2 rounded-xl text-xs font-extrabold text-[#1F110B] cursor-pointer"
+                  className="py-2.5 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-semibold transition-colors cursor-pointer"
                 >
-                  <ArrowLeft className="w-4 h-4" />
-                  <span>Back to Settings</span>
-                </button>
-                <button
-                  onClick={() => onNavigate('home')}
-                  className="inline-flex items-center gap-1.5 bg-[#F5A623]/20 hover:bg-[#F5A623]/35 border border-[#D97706] px-3.5 py-2 rounded-xl text-xs font-extrabold text-[#1F110B] cursor-pointer"
-                >
-                  <Home className="w-3.5 h-3.5 text-[#B45309]" />
-                  <span>Home Page</span>
+                  Delete & Log Out
                 </button>
               </div>
-              <button
-                onClick={() => onNavigate('all-products')}
-                className="inline-flex items-center gap-1.5 bg-[#1E5631] text-white text-xs font-extrabold px-3.5 py-2 rounded-xl cursor-pointer"
-              >
-                <ShoppingBag className="w-3.5 h-3.5" /> Order Fresh Achar
-              </button>
             </div>
+          </div>
+        )}
+
+        {/* ================================================================= */}
+        {/* PAGE 1: MY ORDERS & LIVE TRACKING (STEP A: ALL ORDERS LIST, */}
+        {/* STEP B: CLICKED ORDER OPENS WITH LIVE TRACKING) */}
+        {/* ================================================================= */}
+        {activePage ==='orders'&& (
+          <div className="space-y-4 px-4 sm:px-0">
+            {selectedOrder && (
+              <button
+                onClick={() => setSelectedOrder(null)}
+                className="inline-flex items-center gap-1.5 bg-white hover:bg-[#FAF6EE] text-[#1F110B] border border-[#E8DDCD] px-4 py-2 rounded-xl text-xs font-bold cursor-pointer"
+              >
+                <ArrowLeft className="w-4 h-4" />
+                <span>All Orders ({orders.length})</span>
+              </button>
+            )}
 
             {/* ============================================================= */}
-            {/* STEP A: ALL ORDERS LIST (SHOWN FIRST WHEN NO ORDER IS OPEN)   */}
+            {/* STEP A: ALL ORDERS LIST (SHOWN FIRST WHEN NO ORDER IS OPEN) */}
             {/* ============================================================= */}
             {!selectedOrder && (
               <div className="space-y-4">
@@ -583,8 +677,8 @@ export const AccountPage = ({ initialTab = 'menu', initialOrderId = null, onNavi
 
                 <div className="space-y-4">
                   {orders.map((ord) => {
-                    const isDelivered = ord.status === 'Delivered';
-                    const isOutForDelivery = ord.status === 'Out for Delivery';
+                    const isDelivered = ord.status ==='Delivered';
+                    const isOutForDelivery = ord.status ==='Out for Delivery';
                     return (
                       <div
                         key={ord.id}
@@ -598,16 +692,16 @@ export const AccountPage = ({ initialTab = 'menu', initialOrderId = null, onNavi
                             </span>
                             <span className={`inline-flex items-center gap-1.5 text-xs font-extrabold px-3 py-1 rounded-full ${
                               isDelivered
-                                ? 'bg-emerald-100 text-emerald-900 border border-emerald-300'
+                                ?'bg-emerald-100 text-emerald-900 border border-emerald-300'
                                 : isOutForDelivery
-                                ? 'bg-amber-200 text-[#2D1810] border border-[#D97706]'
-                                : 'bg-amber-100 text-amber-900 border border-amber-300'
+                                ?'bg-amber-200 text-[#2D1810] border border-[#D97706]'
+                                :'bg-amber-100 text-amber-900 border border-amber-300'
                             }`}>
                               {isDelivered ? <CheckCircle2 className="w-3.5 h-3.5" /> : <Truck className="w-3.5 h-3.5" />}
                               <span>{ord.status}</span>
                             </span>
                             <span className="text-xs text-[#4A3B32] font-bold">
-                              • Placed on {ord.date} {ord.time ? `at ${ord.time}` : ''}
+                              • Placed on {ord.date} {ord.time ? `at ${ord.time}` :''}
                             </span>
                           </div>
 
@@ -652,7 +746,7 @@ export const AccountPage = ({ initialTab = 'menu', initialOrderId = null, onNavi
             )}
 
             {/* ============================================================= */}
-            {/* STEP B: SELECTED ORDER DETAILS + LIVE TRACKING TIMELINE       */}
+            {/* STEP B: SELECTED ORDER DETAILS + LIVE TRACKING TIMELINE */}
             {/* ============================================================= */}
             {selectedOrder && (
               <div className="bg-white rounded-2xl shadow-md border-2 border-[#D97706] overflow-hidden">
@@ -682,11 +776,11 @@ export const AccountPage = ({ initialTab = 'menu', initialOrderId = null, onNavi
                       <div className="flex items-center gap-1.5 mt-0.5">
                         <span className="font-mono font-extrabold text-white">AWB: {selectedOrder.awb || selectedOrder.trackingId}</span>
                         <button 
-                          onClick={() => handleCopy(selectedOrder.awb || selectedOrder.trackingId, 'awb')}
+                          onClick={() => handleCopy(selectedOrder.awb || selectedOrder.trackingId,'awb')}
                           className="text-[#F5A623] cursor-pointer"
                           title="Copy Tracking Number"
                         >
-                          {copiedId === 'awb' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                          {copiedId ==='awb'? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                         </button>
                       </div>
                     </div>
@@ -701,13 +795,13 @@ export const AccountPage = ({ initialTab = 'menu', initialOrderId = null, onNavi
                     </div>
                     <div>
                       <span className="text-[10px] font-black uppercase tracking-wider text-[#B45309] block">
-                        📍 Aapka Order Abhi Kahan Tak Aa Gaya Hai (Current Live Status)
+                         Aapka Order Abhi Kahan Tak Aa Gaya Hai (Current Live Status)
                       </span>
                       <p className="text-sm sm:text-base font-black text-[#1F110B] mt-0.5">
-                        {selectedOrder.currentLocation || 'Jaipur Regional Sorting Hub — Dispatched towards your city'}
+                        {selectedOrder.currentLocation ||'Jaipur Regional Sorting Hub — Dispatched towards your city'}
                       </p>
                       <p className="text-xs font-bold text-[#1E5631] mt-0.5">
-                        ⏱️ {selectedOrder.estimatedDelivery}
+                        ⏱ {selectedOrder.estimatedDelivery}
                       </p>
                     </div>
                   </div>
@@ -726,13 +820,13 @@ export const AccountPage = ({ initialTab = 'menu', initialOrderId = null, onNavi
 
                   <div className="relative space-y-5 before:absolute before:left-[13px] before:top-2 before:bottom-2 before:w-0.5 before:bg-[#E8DDCD]">
                     {(selectedOrder.trackingSteps || []).map((step, index) => (
-                      <div key={index} className={`relative flex items-start gap-3.5 pl-0.5 ${step.current ? 'bg-amber-50/80 -mx-2 p-2.5 rounded-xl border border-amber-200' : ''}`}>
+                      <div key={index} className={`relative flex items-start gap-3.5 pl-0.5 ${step.current ?'bg-amber-50/80 -mx-2 p-2.5 rounded-xl border border-amber-200':''}`}>
                         <div className={`relative z-10 w-6 h-6 rounded-full flex items-center justify-center shrink-0 border-2 ${
                           step.current 
-                            ? 'bg-[#F5A623] border-[#2D1810] text-[#1F110B] ring-4 ring-amber-200' 
+                            ?'bg-[#F5A623] border-[#2D1810] text-[#1F110B] ring-4 ring-amber-200'
                             : step.done 
-                              ? 'bg-[#1E5631] border-[#1E5631] text-white' 
-                              : 'bg-white border-gray-300 text-gray-400'
+                              ?'bg-[#1E5631] border-[#1E5631] text-white'
+                              :'bg-white border-gray-300 text-gray-400'
                         }`}>
                           {step.done ? <Check className="w-3.5 h-3.5 stroke-[3]" /> : <span className="w-2 h-2 rounded-full bg-gray-300" />}
                         </div>
@@ -742,7 +836,7 @@ export const AccountPage = ({ initialTab = 'menu', initialOrderId = null, onNavi
                               <p className="text-xs sm:text-sm font-extrabold text-[#1F110B]">{step.title}</p>
                               {step.current && (
                                 <span className="text-[10px] font-black uppercase bg-[#2D1810] text-[#F5A623] px-2 py-0.5 rounded-full">
-                                  📍 Parcel Yahan Hai
+                                   Parcel Yahan Hai
                                 </span>
                               )}
                             </div>
@@ -750,7 +844,7 @@ export const AccountPage = ({ initialTab = 'menu', initialOrderId = null, onNavi
                           </div>
                           {step.location && (
                             <p className="text-[11px] font-extrabold text-[#B45309] mt-0.5">
-                              📍 Location: {step.location}
+                               Location: {step.location}
                             </p>
                           )}
                           <p className="text-xs text-[#4A3B32] mt-0.5">{step.desc}</p>
@@ -788,7 +882,7 @@ export const AccountPage = ({ initialTab = 'menu', initialOrderId = null, onNavi
                         Total Paid: <span className="text-[#1E5631]">₹{selectedOrder.total}</span>
                       </p>
                       <p className="text-[11px] font-bold text-[#4A3B32]">
-                        Payment Mode: {selectedOrder.paymentMethod || 'UPI'}
+                        Payment Mode: {selectedOrder.paymentMethod ||'UPI'}
                       </p>
                     </div>
                     <div className="flex flex-wrap items-center gap-2.5">
@@ -819,36 +913,20 @@ export const AccountPage = ({ initialTab = 'menu', initialOrderId = null, onNavi
         )}
 
         {/* ================================================================= */}
-        {/* PAGE 2: PERSONAL PROFILE DETAILS                                  */}
+        {/* PAGE 2: PERSONAL PROFILE DETAILS */}
         {/* ================================================================= */}
-        {activePage === 'profile' && (
-          <div className="space-y-6">
-            <div className="flex items-center justify-between bg-white p-4 rounded-2xl border border-[#E8DDCD]">
-              <div className="flex flex-wrap items-center gap-2">
-                <button
-                  onClick={() => setActivePage('menu')}
-                  className="inline-flex items-center gap-1.5 bg-[#FAF6EE] hover:bg-[#F5EFE6] border border-[#D5C7B8] px-3.5 py-2 rounded-xl text-xs font-extrabold text-[#1F110B] cursor-pointer"
-                >
-                  <ArrowLeft className="w-4 h-4" />
-                  <span>Back to Settings</span>
-                </button>
-                <button
-                  onClick={() => onNavigate('home')}
-                  className="inline-flex items-center gap-1.5 bg-[#F5A623]/20 hover:bg-[#F5A623]/35 border border-[#D97706] px-3.5 py-2 rounded-xl text-xs font-extrabold text-[#1F110B] cursor-pointer"
-                >
-                  <Home className="w-3.5 h-3.5 text-[#B45309]" />
-                  <span>Home Page</span>
-                </button>
-              </div>
-              {!isEditingProfile && (
+        {activePage ==='profile'&& (
+          <div className="space-y-4 px-4 sm:px-0">
+            {!isEditingProfile && (
+              <div className="flex justify-end">
                 <button
                   onClick={() => setIsEditingProfile(true)}
-                  className="inline-flex items-center gap-1.5 bg-[#2D1810] text-white text-xs font-extrabold px-4 py-2 rounded-xl cursor-pointer"
+                  className="inline-flex items-center gap-1.5 bg-[#2D1810] text-white text-xs font-bold px-4 py-2 rounded-xl cursor-pointer"
                 >
                   <Edit2 className="w-3.5 h-3.5" /> Edit Profile
                 </button>
-              )}
-            </div>
+              </div>
+            )}
 
             <div className="bg-white rounded-2xl p-6 shadow-sm border border-[#E8DDCD]">
               <h2 className="font-serif text-xl font-bold text-[#1F110B] mb-1">Personal Profile Details</h2>
@@ -930,30 +1008,14 @@ export const AccountPage = ({ initialTab = 'menu', initialOrderId = null, onNavi
         )}
 
         {/* ================================================================= */}
-        {/* PAGE 3: SAVED DELIVERY ADDRESSES                                  */}
+        {/* PAGE 3: SAVED DELIVERY ADDRESSES */}
         {/* ================================================================= */}
-        {activePage === 'addresses' && (
-          <div className="space-y-6">
-            <div className="flex items-center justify-between bg-white p-4 rounded-2xl border border-[#E8DDCD]">
-              <div className="flex flex-wrap items-center gap-2">
-                <button
-                  onClick={() => setActivePage('menu')}
-                  className="inline-flex items-center gap-1.5 bg-[#FAF6EE] hover:bg-[#F5EFE6] border border-[#D5C7B8] px-3.5 py-2 rounded-xl text-xs font-extrabold text-[#1F110B] cursor-pointer"
-                >
-                  <ArrowLeft className="w-4 h-4" />
-                  <span>Back to Settings</span>
-                </button>
-                <button
-                  onClick={() => onNavigate('home')}
-                  className="inline-flex items-center gap-1.5 bg-[#F5A623]/20 hover:bg-[#F5A623]/35 border border-[#D97706] px-3.5 py-2 rounded-xl text-xs font-extrabold text-[#1F110B] cursor-pointer"
-                >
-                  <Home className="w-3.5 h-3.5 text-[#B45309]" />
-                  <span>Home Page</span>
-                </button>
-              </div>
+        {activePage ==='addresses'&& (
+          <div className="space-y-4 px-4 sm:px-0">
+            <div className="flex justify-end">
               <button
                 onClick={() => setShowAddressForm(!showAddressForm)}
-                className="inline-flex items-center gap-1.5 bg-[#2D1810] text-white text-xs font-extrabold px-4 py-2 rounded-xl cursor-pointer"
+                className="inline-flex items-center gap-1.5 bg-[#2D1810] text-white text-xs font-bold px-4 py-2 rounded-xl cursor-pointer"
               >
                 <Plus className="w-4 h-4" /> Add New Address
               </button>
@@ -1046,7 +1108,7 @@ export const AccountPage = ({ initialTab = 'menu', initialOrderId = null, onNavi
                   <div>
                     <div className="flex items-center justify-between mb-2">
                       <span className="inline-flex items-center gap-1.5 text-xs font-extrabold bg-[#F5EFE6] text-[#1F110B] px-3 py-1 rounded-lg">
-                        {addr.type === 'Home' ? <Home className="w-3.5 h-3.5 text-[#B45309]" /> : <Briefcase className="w-3.5 h-3.5 text-[#B45309]" />}
+                        {addr.type ==='Home'? <Home className="w-3.5 h-3.5 text-[#B45309]" /> : <Briefcase className="w-3.5 h-3.5 text-[#B45309]" />}
                         {addr.type}
                       </span>
                       {addr.isDefault && (
@@ -1081,130 +1143,330 @@ export const AccountPage = ({ initialTab = 'menu', initialOrderId = null, onNavi
         )}
 
         {/* ================================================================= */}
-        {/* PAGE 4: CLEAN DELIVERY, PAYMENT & APP SETTINGS                    */}
+        {/* PAGE 4: CLEAN DELIVERY, PAYMENT & APP SETTINGS */}
         {/* ================================================================= */}
-        {activePage === 'preferences' && (
-          <div className="space-y-6">
-            <div className="flex items-center justify-between bg-white p-4 rounded-2xl border border-[#E8DDCD]">
-              <div className="flex flex-wrap items-center gap-2">
-                <button
-                  onClick={() => setActivePage('menu')}
-                  className="inline-flex items-center gap-1.5 bg-[#FAF6EE] hover:bg-[#F5EFE6] border border-[#D5C7B8] px-3.5 py-2 rounded-xl text-xs font-extrabold text-[#1F110B] cursor-pointer"
-                >
-                  <ArrowLeft className="w-4 h-4" />
-                  <span>Back to Settings</span>
-                </button>
-                <button
-                  onClick={() => onNavigate('home')}
-                  className="inline-flex items-center gap-1.5 bg-[#F5A623]/20 hover:bg-[#F5A623]/35 border border-[#D97706] px-3.5 py-2 rounded-xl text-xs font-extrabold text-[#1F110B] cursor-pointer"
-                >
-                  <Home className="w-3.5 h-3.5 text-[#B45309]" />
-                  <span>Home Page</span>
-                </button>
-              </div>
-              <button
-                onClick={handleSaveSettings}
-                className="bg-[#1E5631] hover:bg-[#164225] text-white text-xs font-extrabold px-5 py-2 rounded-xl cursor-pointer"
-              >
-                Save Settings ✓
-              </button>
-            </div>
-
+        {['preferences', 'language', 'delivery', 'payments', 'notifications', 'privacy', 'devices'].includes(activePage) && (
+          <div className="space-y-4 px-4 sm:px-0">
             {settingsSavedMsg && (
-              <div className="bg-emerald-50 border border-emerald-300 text-emerald-900 px-4 py-3 rounded-xl text-xs font-extrabold flex items-center gap-2">
+              <div className="bg-emerald-50 border border-emerald-300 text-emerald-900 px-4 py-3 rounded-xl text-xs font-bold flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-700" />
-                Your preferences have been saved!
+                {t('settings.saved', 'Saved!')}
               </div>
             )}
 
-            {/* Simple Section 1: Delivery & Payment */}
-            <div className="bg-white rounded-2xl p-6 shadow-sm border border-[#E8DDCD] space-y-4">
-              <div className="flex items-center gap-2.5 pb-3 border-b border-[#E8DDCD]">
-                <Truck className="w-5 h-5 text-[#B45309]" />
-                <h3 className="font-serif text-lg font-bold text-[#1F110B]">Delivery & Payment Preferences</h3>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-extrabold text-[#2D1810] mb-1.5">Preferred Delivery Time</label>
-                  <select
-                    value={settingsState.deliverySlot}
-                    onChange={(e) => setSettingsState({ ...settingsState, deliverySlot: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#D5C7B8] text-xs font-bold text-[#1F110B] bg-[#FAF6EE]"
-                  >
-                    <option value="Morning (9 AM – 12 PM)">Morning (9 AM – 12 PM)</option>
-                    <option value="Afternoon (12 PM – 4 PM)">Afternoon (12 PM – 4 PM)</option>
-                    <option value="Evening (4 PM – 8 PM)">Evening (4 PM – 8 PM)</option>
-                  </select>
+            {/* 1. App Language */}
+            {(activePage === 'language' || (activePage === 'preferences' && activeSettingSection === 'all')) && (
+              <div id="pref-language" className="bg-white rounded-2xl p-5 border border-[#E8DDCD] space-y-3">
+                <div className="flex items-center gap-2.5 pb-2.5 border-b border-[#F0E6D8]">
+                  <Globe className="w-4 h-4 text-[#B45309]" />
+                  <h3 className="text-sm sm:text-base font-bold text-[#1F110B]">{t('settings.appLanguage', 'App Language')}</h3>
                 </div>
-
-                <div>
-                  <label className="block text-xs font-extrabold text-[#2D1810] mb-1.5">Default Payment Mode</label>
-                  <select
-                    value={settingsState.defaultPaymentMethod}
-                    onChange={(e) => setSettingsState({ ...settingsState, defaultPaymentMethod: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#D5C7B8] text-xs font-bold text-[#1F110B] bg-[#FAF6EE]"
-                  >
-                    <option value="UPI Instant Pay">UPI Instant Pay (GPay / PhonePe)</option>
-                    <option value="Cash on Delivery">Cash on Delivery (COD)</option>
-                    <option value="Card / NetBanking">Debit / Credit Card</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-extrabold text-[#2D1810] mb-1.5">Instant Refund UPI ID</label>
-                  <input
-                    type="text"
-                    value={settingsState.refundUpiId}
-                    onChange={(e) => setSettingsState({ ...settingsState, refundUpiId: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#D5C7B8] text-xs font-bold text-[#1F110B] bg-[#FAF6EE]"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-extrabold text-[#2D1810] mb-1.5">App Language</label>
-                  <select
-                    value={settingsState.language}
-                    onChange={(e) => setSettingsState({ ...settingsState, language: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#D5C7B8] text-xs font-bold text-[#1F110B] bg-[#FAF6EE]"
-                  >
-                    <option value="Hinglish (Hindi + English)">Hinglish (Hindi + English)</option>
-                    <option value="English">English</option>
-                    <option value="Hindi (हिंदी)">Hindi (हिंदी)</option>
-                  </select>
+                <div className="grid grid-cols-2 gap-2.5">
+                  {[
+                    { code: 'en', label: 'English', sub: 'Default' },
+                    { code: 'hi', label: 'हिन्दी', sub: 'Hindi' }
+                  ].map((lang) => (
+                    <button
+                      key={lang.code}
+                      type="button"
+                      onClick={() => {
+                        setLocale(lang.code);
+                        setSettingsState(prev => ({ ...prev, language: lang.label }));
+                        handleSaveSettings();
+                      }}
+                      className={`py-3 px-4 rounded-xl text-left border transition-colors cursor-pointer ${
+                        locale === lang.code
+                          ? 'bg-[#2D1810] text-white border-[#2D1810]'
+                          : 'bg-[#FAF6EE] text-[#1F110B] border-[#E5D9C5] hover:bg-[#F3E8D2]'
+                      }`}
+                    >
+                      <div className="text-sm font-bold">{lang.label}</div>
+                      <div className={`text-[11px] ${locale === lang.code ? 'text-amber-200' : 'text-[#6E5246]'}`}>
+                        {lang.sub}
+                      </div>
+                    </button>
+                  ))}
                 </div>
               </div>
-            </div>
+            )}
 
-            {/* Simple Section 2: Notifications & Security */}
-            <div className="bg-white rounded-2xl p-6 shadow-sm border border-[#E8DDCD] space-y-3">
-              <div className="flex items-center gap-2.5 pb-3 border-b border-[#E8DDCD]">
-                <Bell className="w-5 h-5 text-[#B45309]" />
-                <h3 className="font-serif text-lg font-bold text-[#1F110B]">Notifications & Security</h3>
-              </div>
-
-              {[
-                { key: 'whatsappOrderUpdates', title: 'WhatsApp Live Order Tracking', desc: 'Get dispatch photo & live tracking link on WhatsApp' },
-                { key: 'orderSmsAlerts', title: 'SMS Delivery Alerts', desc: 'Receive OTP and out-for-delivery SMS alerts' },
-                { key: 'autoApplyCoins', title: 'Auto-Apply Pickle Coins at Checkout', desc: 'Automatically use available Pickle Coins for extra discount' },
-                { key: 'twoFactorOtp', title: '2-Step OTP Login Protection', desc: 'Require mobile OTP verification when signing in' }
-              ].map((item) => (
-                <div key={item.key} className="flex items-center justify-between p-3.5 rounded-xl bg-[#FAF6EE] border border-[#E8DDCD]">
+            {/* 2. Delivery Preferences */}
+            {(activePage === 'delivery' || (activePage === 'preferences' && activeSettingSection === 'all')) && (
+              <div id="pref-delivery" className="bg-white rounded-2xl p-5 border border-[#E8DDCD] space-y-3.5">
+                <div className="flex items-center gap-2.5 pb-2.5 border-b border-[#F0E6D8]">
+                  <Truck className="w-4 h-4 text-[#B45309]" />
+                  <h3 className="text-sm sm:text-base font-bold text-[#1F110B]">Delivery Preferences</h3>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div>
-                    <p className="text-xs sm:text-sm font-extrabold text-[#1F110B]">{item.title}</p>
-                    <p className="text-[11px] text-[#4A3B32]">{item.desc}</p>
+                    <label className="block text-xs font-semibold text-[#4A3B32] mb-1">Preferred Delivery Slot</label>
+                    <select
+                      value={settingsState.deliverySlot}
+                      onChange={(e) => setSettingsState(prev => ({ ...prev, deliverySlot: e.target.value }))}
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-[#D5C7B8] text-xs font-semibold text-[#1F110B] bg-[#FAF6EE]"
+                    >
+                      <option value="Morning (9 AM – 12 PM)">Morning (9 AM – 12 PM)</option>
+                      <option value="Afternoon (12 PM – 4 PM)">Afternoon (12 PM – 4 PM)</option>
+                      <option value="Evening (4 PM – 8 PM)">Evening (4 PM – 8 PM)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-[#4A3B32] mb-1">Preferred Courier</label>
+                    <select
+                      value={settingsState.preferredCourier}
+                      onChange={(e) => setSettingsState(prev => ({ ...prev, preferredCourier: e.target.value }))}
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-[#D5C7B8] text-xs font-semibold text-[#1F110B] bg-[#FAF6EE]"
+                    >
+                      <option value="BlueDart Air Express">BlueDart Air Express</option>
+                      <option value="Delhivery Surface/Air">Delhivery Express</option>
+                      <option value="DTDC Priority">DTDC Priority</option>
+                    </select>
+                  </div>
+                  <div className="sm:col-span-2">
+                    <label className="block text-xs font-semibold text-[#4A3B32] mb-1">Delivery Instruction</label>
+                    <input
+                      type="text"
+                      value={settingsState.deliveryInstruction}
+                      onChange={(e) => setSettingsState(prev => ({ ...prev, deliveryInstruction: e.target.value }))}
+                      placeholder="e.g. Call on mobile before reaching gate"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-[#D5C7B8] text-xs font-semibold text-[#1F110B] bg-[#FAF6EE]"
+                    />
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleSaveSettings}
+                  className="w-full bg-[#1E5631] hover:bg-[#164225] text-white text-xs font-bold py-2.5 rounded-xl cursor-pointer"
+                >
+                  Save Delivery Preferences
+                </button>
+              </div>
+            )}
+
+            {/* 3. Saved Payment & UPI */}
+            {(activePage === 'payments' || (activePage === 'preferences' && activeSettingSection === 'all')) && (
+              <div id="pref-payments" className="bg-white rounded-2xl p-5 border border-[#E8DDCD] space-y-3.5">
+                <div className="flex items-center gap-2.5 pb-2.5 border-b border-[#F0E6D8]">
+                  <CreditCard className="w-4 h-4 text-[#B45309]" />
+                  <h3 className="text-sm sm:text-base font-bold text-[#1F110B]">Saved Payment & UPI</h3>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <div>
+                    <label className="block text-xs font-semibold text-[#4A3B32] mb-1">Default Payment Mode</label>
+                    <select
+                      value={settingsState.defaultPaymentMethod}
+                      onChange={(e) => setSettingsState(prev => ({ ...prev, defaultPaymentMethod: e.target.value }))}
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-[#D5C7B8] text-xs font-semibold text-[#1F110B] bg-[#FAF6EE]"
+                    >
+                      <option value="UPI Instant Pay">UPI Instant Pay (GPay / PhonePe)</option>
+                      <option value="Cash on Delivery">Cash on Delivery (COD)</option>
+                      <option value="Card / NetBanking">Debit / Credit Card</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-[#4A3B32] mb-1">Saved / Refund UPI ID</label>
+                    <input
+                      type="text"
+                      value={settingsState.refundUpiId}
+                      onChange={(e) => setSettingsState(prev => ({ ...prev, refundUpiId: e.target.value }))}
+                      placeholder="yourname@upi"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-[#D5C7B8] text-xs font-semibold text-[#1F110B] bg-[#FAF6EE]"
+                    />
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleSaveSettings}
+                  className="w-full bg-[#1E5631] hover:bg-[#164225] text-white text-xs font-bold py-2.5 rounded-xl cursor-pointer"
+                >
+                  Save Payment Details
+                </button>
+              </div>
+            )}
+
+            {/* 4. Notification Settings */}
+            {(activePage === 'notifications' || (activePage === 'preferences' && activeSettingSection === 'all')) && (
+              <div id="pref-notifications" className="bg-white rounded-2xl p-5 border border-[#E8DDCD] space-y-3">
+                <div className="flex items-center gap-2.5 pb-2.5 border-b border-[#F0E6D8]">
+                  <Bell className="w-4 h-4 text-[#B45309]" />
+                  <h3 className="text-sm sm:text-base font-bold text-[#1F110B]">Notification Settings</h3>
+                </div>
+                {[
+                  { key:'whatsappOrderUpdates', title:'WhatsApp Live Order Tracking', desc:'Get dispatch updates & tracking link on WhatsApp' },
+                  { key:'orderSmsAlerts', title:'SMS Delivery Alerts', desc:'Receive OTP and out-for-delivery SMS alerts' },
+                  { key:'promoOffersAlerts', title:'Offers & Seasonal Discounts', desc:'Get notified about festive pickle offers & coupons' }
+                ].map((item) => (
+                  <div key={item.key} className="flex items-center justify-between p-3 rounded-xl bg-[#FAF6EE] border border-[#E8DDCD]">
+                    <div className="pr-3">
+                      <p className="text-xs sm:text-sm font-bold text-[#1F110B]">{item.title}</p>
+                      <p className="text-[11px] text-[#5A493F]">{item.desc}</p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setSettingsState(prev => ({ ...prev, [item.key]: !prev[item.key] }))}
+                      className={`w-11 h-6 rounded-full transition-colors p-0.5 cursor-pointer shrink-0 ${
+                        settingsState[item.key] ? 'bg-[#1E5631]' : 'bg-gray-300'
+                      }`}
+                    >
+                      <div className={`w-5 h-5 rounded-full bg-white shadow-xs transition-transform ${
+                        settingsState[item.key] ? 'translate-x-5' : 'translate-x-0'
+                      }`} />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* 5. Privacy & Security */}
+            {(activePage === 'privacy' || (activePage === 'preferences' && activeSettingSection === 'all')) && (
+              <div id="pref-privacy" className="bg-white rounded-2xl p-5 border border-[#E8DDCD] space-y-3">
+                <div className="flex items-center gap-2.5 pb-2.5 border-b border-[#F0E6D8]">
+                  <Lock className="w-4 h-4 text-[#B45309]" />
+                  <h3 className="text-sm sm:text-base font-bold text-[#1F110B]">Privacy & Security</h3>
+                </div>
+                <div className="flex items-center justify-between p-3 rounded-xl bg-[#FAF6EE] border border-[#E8DDCD]">
+                  <div className="pr-3">
+                    <p className="text-xs sm:text-sm font-bold text-[#1F110B]">2-Step OTP Login Protection</p>
+                    <p className="text-[11px] text-[#5A493F]">Require mobile OTP verification when signing in</p>
                   </div>
                   <button
                     type="button"
-                    onClick={() => setSettingsState(prev => ({ ...prev, [item.key]: !prev[item.key] }))}
+                    onClick={() => setSettingsState(prev => ({ ...prev, twoFactorOtp: !prev.twoFactorOtp }))}
                     className={`w-11 h-6 rounded-full transition-colors p-0.5 cursor-pointer shrink-0 ${
-                      settingsState[item.key] ? 'bg-[#1E5631]' : 'bg-gray-300'
+                      settingsState.twoFactorOtp ? 'bg-[#1E5631]' : 'bg-gray-300'
                     }`}
                   >
                     <div className={`w-5 h-5 rounded-full bg-white shadow-xs transition-transform ${
-                      settingsState[item.key] ? 'translate-x-5' : 'translate-x-0'
+                      settingsState.twoFactorOtp ? 'translate-x-5' : 'translate-x-0'
                     }`} />
                   </button>
+                </div>
+              </div>
+            )}
+
+            {/* 6. Manage Devices */}
+            {(activePage === 'devices' || (activePage === 'preferences' && activeSettingSection === 'all')) && (
+              <div id="pref-devices" className="bg-white rounded-2xl p-5 border border-[#E8DDCD] space-y-3">
+                <div className="flex items-center gap-2.5 pb-2.5 border-b border-[#F0E6D8]">
+                  <Smartphone className="w-4 h-4 text-[#B45309]" />
+                  <h3 className="text-sm sm:text-base font-bold text-[#1F110B]">Manage Devices</h3>
+                </div>
+                <div className="flex items-center justify-between p-3 rounded-xl bg-[#FAF6EE] border border-[#E8DDCD]">
+                  <div>
+                    <p className="text-xs sm:text-sm font-bold text-[#1F110B]">This Device (Current Session)</p>
+                    <p className="text-[11px] text-[#1E5631] font-semibold">
+                      {settingsState.otherDevicesLoggedOut ? 'Only this device is signed in' : 'Active now'}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setSettingsState(prev => ({ ...prev, otherDevicesLoggedOut: true }))}
+                    disabled={settingsState.otherDevicesLoggedOut}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
+                      settingsState.otherDevicesLoggedOut
+                        ? 'bg-emerald-50 text-[#1E5631] border-emerald-200 cursor-default'
+                        : 'bg-white text-[#1F110B] border-[#D5C7B8] hover:bg-[#F3E8D2] cursor-pointer'
+                    }`}
+                  >
+                    {settingsState.otherDevicesLoggedOut ? 'Secured' : 'Sign out other sessions'}
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* ================================================================= */}
+        {/* PAGE 5: 24×7 SUPPORT & TICKET SYSTEM */}
+        {/* ================================================================= */}
+        {activePage ==='support'&& (
+          <div className="space-y-4 px-4 sm:px-0">
+            <form onSubmit={handleCreateSupportTicket} className="bg-white p-5 rounded-2xl border border-[#E8DDCD] space-y-4">
+              <h3 className="text-base font-bold text-[#1F110B]">Raise a Support Ticket</h3>
+
+              {ticketSubmittedMsg && (
+                <div className="bg-emerald-50 border border-emerald-300 text-emerald-900 p-3 rounded-xl text-xs font-bold flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" />
+                  <span>Support ticket submitted! We'll update you shortly.</span>
+                </div>
+              )}
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-semibold text-[#4A3B32] mb-1">Issue Type</label>
+                  <select
+                    value={ticketForm.category}
+                    onChange={(e) => setTicketForm({ ...ticketForm, category: e.target.value })}
+                    className="w-full px-3 py-2.5 rounded-xl border border-[#D5C7B8] text-xs font-semibold text-[#1F110B] bg-[#FAF6EE]"
+                  >
+                    <option>Order & Delivery Tracking</option>
+                    <option>Damaged Jar Replacement</option>
+                    <option>Payment / Refund Help</option>
+                    <option>Bulk / Gift Order Inquiry</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-[#4A3B32] mb-1">Related Order</label>
+                  <select
+                    value={ticketForm.orderId}
+                    onChange={(e) => setTicketForm({ ...ticketForm, orderId: e.target.value })}
+                    className="w-full px-3 py-2.5 rounded-xl border border-[#D5C7B8] text-xs font-semibold text-[#1F110B] bg-[#FAF6EE]"
+                  >
+                    {orders.map(o => (
+                      <option key={o.id} value={o.id}>Order #{o.id} (₹{o.total})</option>
+                    ))}
+                    <option value="General">General Inquiry</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-[#4A3B32] mb-1">Subject</label>
+                <input
+                  type="text"
+                  required
+                  value={ticketForm.subject}
+                  onChange={(e) => setTicketForm({ ...ticketForm, subject: e.target.value })}
+                  placeholder="Short summary of your issue..."
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#D5C7B8] text-xs font-semibold text-[#1F110B] bg-[#FAF6EE]"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-[#4A3B32] mb-1">Message</label>
+                <textarea
+                  rows={3}
+                  required
+                  value={ticketForm.message}
+                  onChange={(e) => setTicketForm({ ...ticketForm, message: e.target.value })}
+                  placeholder="Describe how we can help you..."
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#D5C7B8] text-xs font-semibold text-[#1F110B] bg-[#FAF6EE]"
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="w-full bg-[#1E5631] hover:bg-[#164225] text-white text-xs font-bold py-3 rounded-xl flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <Send className="w-4 h-4" /> Submit Support Ticket
+              </button>
+            </form>
+
+            {/* Recent Tickets */}
+            <div className="bg-white p-5 rounded-2xl border border-[#E8DDCD] space-y-3">
+              <h5 className="text-xs font-bold uppercase text-[#5A493F]">
+                Your Support Tickets ({supportTickets.length})
+              </h5>
+              {supportTickets.map(t => (
+                <div key={t.id} className="bg-[#FAF6EE] p-3.5 rounded-xl border border-[#E8DDCD] text-xs">
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono font-bold text-[#B45309]">#{t.id}</span>
+                    <span className="text-[10px] font-bold bg-emerald-100 text-emerald-900 px-2 py-0.5 rounded-full">
+                      {t.status}
+                    </span>
+                  </div>
+                  <p className="font-bold text-[#1F110B] mt-1">{t.subject}</p>
+                  <p className="text-[11px] text-[#1E5631] font-medium mt-1">{t.reply}</p>
                 </div>
               ))}
             </div>
@@ -1212,191 +1474,9 @@ export const AccountPage = ({ initialTab = 'menu', initialOrderId = null, onNavi
         )}
 
         {/* ================================================================= */}
-        {/* PAGE 5: 24×7 SUPPORT & TICKET SYSTEM                              */}
+        {/* PAGE 6: PICKLE COINS & REWARDS */}
         {/* ================================================================= */}
-        {activePage === 'support' && (
-          <div className="space-y-6">
-            <div className="flex items-center justify-between bg-white p-4 rounded-2xl border border-[#E8DDCD]">
-              <div className="flex flex-wrap items-center gap-2">
-                <button
-                  onClick={() => setActivePage('menu')}
-                  className="inline-flex items-center gap-1.5 bg-[#FAF6EE] hover:bg-[#F5EFE6] border border-[#D5C7B8] px-3.5 py-2 rounded-xl text-xs font-extrabold text-[#1F110B] cursor-pointer"
-                >
-                  <ArrowLeft className="w-4 h-4" />
-                  <span>Back to Settings</span>
-                </button>
-                <button
-                  onClick={() => onNavigate('home')}
-                  className="inline-flex items-center gap-1.5 bg-[#F5A623]/20 hover:bg-[#F5A623]/35 border border-[#D97706] px-3.5 py-2 rounded-xl text-xs font-extrabold text-[#1F110B] cursor-pointer"
-                >
-                  <Home className="w-3.5 h-3.5 text-[#B45309]" />
-                  <span>Home Page</span>
-                </button>
-              </div>
-              <span className="text-xs font-extrabold bg-emerald-100 text-emerald-900 px-3 py-1 rounded-full">
-                ● Sikar Support Online
-              </span>
-            </div>
-
-            {/* Direct WhatsApp & Call Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <a
-                href="https://wa.me/919876543210?text=Khamma%20Ghani!%20I%20need%20help%20with%20my%20Marusthali%20Achar%20order."
-                target="_blank"
-                rel="noreferrer"
-                className="bg-white p-5 rounded-2xl border-2 border-emerald-200 hover:border-[#1E5631] flex items-center gap-4 transition-all"
-              >
-                <div className="w-12 h-12 rounded-2xl bg-[#1E5631] text-white flex items-center justify-center shrink-0">
-                  <MessageCircle className="w-6 h-6" />
-                </div>
-                <div>
-                  <h3 className="text-sm sm:text-base font-extrabold text-[#1F110B]">Chat on WhatsApp (2-Min Reply)</h3>
-                  <p className="text-xs text-[#4A3B32] mt-0.5">Instant help with order tracking or damaged jar replacement</p>
-                </div>
-              </a>
-
-              <a
-                href="tel:+919876543210"
-                className="bg-white p-5 rounded-2xl border-2 border-amber-200 hover:border-[#D97706] flex items-center gap-4 transition-all"
-              >
-                <div className="w-12 h-12 rounded-2xl bg-[#D97706] text-white flex items-center justify-center shrink-0">
-                  <Phone className="w-6 h-6" />
-                </div>
-                <div>
-                  <h3 className="text-sm sm:text-base font-extrabold text-[#1F110B]">Call Support: +91 98765 43210</h3>
-                  <p className="text-xs text-[#4A3B32] mt-0.5">Speak directly with our Sikar dispatch team (9 AM – 9 PM)</p>
-                </div>
-              </a>
-            </div>
-
-            {/* Raise Support Ticket + 5-Min Callback */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-              <form onSubmit={handleCreateSupportTicket} className="lg:col-span-7 bg-white p-6 rounded-2xl border border-[#E8DDCD] space-y-4">
-                <h3 className="font-serif text-lg font-bold text-[#1F110B]">Raise a Support Ticket</h3>
-
-                {ticketSubmittedMsg && (
-                  <div className="bg-emerald-50 border border-emerald-300 text-emerald-900 p-3 rounded-xl text-xs font-extrabold">
-                    ✓ Support ticket submitted! Our team will update you within 15 minutes.
-                  </div>
-                )}
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div>
-                    <label className="block text-xs font-extrabold text-[#2D1810] mb-1">Issue Type</label>
-                    <select
-                      value={ticketForm.category}
-                      onChange={(e) => setTicketForm({ ...ticketForm, category: e.target.value })}
-                      className="w-full px-3 py-2 rounded-xl border border-[#D5C7B8] text-xs font-bold text-[#1F110B]"
-                    >
-                      <option>Order & Delivery Tracking</option>
-                      <option>Damaged Jar Replacement</option>
-                      <option>Payment / Refund Help</option>
-                      <option>Bulk / Gift Order Inquiry</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label className="block text-xs font-extrabold text-[#2D1810] mb-1">Related Order</label>
-                    <select
-                      value={ticketForm.orderId}
-                      onChange={(e) => setTicketForm({ ...ticketForm, orderId: e.target.value })}
-                      className="w-full px-3 py-2 rounded-xl border border-[#D5C7B8] text-xs font-bold text-[#1F110B]"
-                    >
-                      {orders.map(o => (
-                        <option key={o.id} value={o.id}>Order #{o.id} (₹{o.total})</option>
-                      ))}
-                      <option value="General">General Inquiry</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-extrabold text-[#2D1810] mb-1">Subject</label>
-                  <input
-                    type="text"
-                    required
-                    value={ticketForm.subject}
-                    onChange={(e) => setTicketForm({ ...ticketForm, subject: e.target.value })}
-                    placeholder="Short summary of your issue..."
-                    className="w-full px-3.5 py-2 rounded-xl border border-[#D5C7B8] text-xs font-bold text-[#1F110B]"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-extrabold text-[#2D1810] mb-1">Message</label>
-                  <textarea
-                    rows={3}
-                    required
-                    value={ticketForm.message}
-                    onChange={(e) => setTicketForm({ ...ticketForm, message: e.target.value })}
-                    placeholder="Describe how we can help you..."
-                    className="w-full px-3.5 py-2 rounded-xl border border-[#D5C7B8] text-xs font-bold text-[#1F110B]"
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  className="w-full bg-[#1E5631] hover:bg-[#164225] text-white text-xs font-black py-3 rounded-xl flex items-center justify-center gap-2 cursor-pointer"
-                >
-                  <Send className="w-4 h-4" /> Submit Support Ticket
-                </button>
-              </form>
-
-              <div className="lg:col-span-5 space-y-4">
-                <form onSubmit={handleRequestCallback} className="bg-[#2D1810] text-white p-5 rounded-2xl space-y-3">
-                  <span className="text-[10px] font-black uppercase bg-[#F5A623] text-[#1F110B] px-2.5 py-0.5 rounded-full">
-                    Instant Phone Support
-                  </span>
-                  <h4 className="font-serif text-lg font-bold">Request a 5-Minute Callback</h4>
-                  <p className="text-xs text-amber-100">
-                    Enter your mobile number and our Sikar support team will call you within 5 minutes.
-                  </p>
-                  <input
-                    type="tel"
-                    value={callbackPhone}
-                    onChange={(e) => setCallbackPhone(e.target.value)}
-                    placeholder="10-digit mobile number"
-                    className="w-full px-3.5 py-2 rounded-xl bg-white text-[#1F110B] text-xs font-extrabold"
-                  />
-                  <button
-                    type="submit"
-                    className="w-full bg-[#F5A623] text-[#1F110B] font-black text-xs py-2.5 rounded-xl cursor-pointer"
-                  >
-                    Call Me in 5 Minutes 📞
-                  </button>
-                  {callbackRequested && (
-                    <p className="text-xs font-extrabold text-emerald-300">
-                      ✓ Callback scheduled for +91 {callbackPhone}!
-                    </p>
-                  )}
-                </form>
-
-                {/* Recent Tickets */}
-                <div className="bg-white p-4 rounded-2xl border border-[#E8DDCD] space-y-2.5">
-                  <h5 className="text-xs font-extrabold uppercase text-[#1F110B]">
-                    Your Support Tickets ({supportTickets.length})
-                  </h5>
-                  {supportTickets.slice(0, 2).map(t => (
-                    <div key={t.id} className="bg-[#FAF6EE] p-3 rounded-xl border border-[#E8DDCD] text-xs">
-                      <div className="flex items-center justify-between">
-                        <span className="font-mono font-black text-[#B45309]">#{t.id}</span>
-                        <span className="text-[10px] font-extrabold bg-emerald-100 text-emerald-900 px-2 py-0.5 rounded-full">
-                          {t.status}
-                        </span>
-                      </div>
-                      <p className="font-extrabold text-[#1F110B] mt-1">{t.subject}</p>
-                      <p className="text-[11px] text-[#1E5631] font-bold mt-1">💬 {t.reply}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* ================================================================= */}
-        {/* PAGE 6: PICKLE COINS & REWARDS                                    */}
-        {/* ================================================================= */}
-        {activePage === 'loyalty' && (
+        {activePage ==='loyalty'&& (
           <div className="space-y-6">
             <div className="flex items-center justify-between bg-white p-4 rounded-2xl border border-[#E8DDCD]">
               <div className="flex flex-wrap items-center gap-2">
@@ -1443,8 +1523,8 @@ export const AccountPage = ({ initialTab = 'menu', initialOrderId = null, onNavi
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {[
-                  { code: 'RAJWADI15', title: 'Flat 15% OFF on Heritage Combos', desc: 'Valid on orders above ₹799' },
-                  { code: 'DESIGHAR100', title: 'Flat ₹100 OFF on 1Kg Glass Barnis', desc: 'Applicable on all 1Kg Pickle Jars' }
+                  { code:'RAJWADI15', title:'Flat 15% OFF on Heritage Combos', desc:'Valid on orders above ₹799'},
+                  { code:'DESIGHAR100', title:'Flat ₹100 OFF on 1Kg Glass Barnis', desc:'Applicable on all 1Kg Pickle Jars'}
                 ].map((cpn) => (
                   <div key={cpn.code} className="border-2 border-dashed border-[#D97706] bg-[#FAF6EE] rounded-xl p-4 flex items-center justify-between gap-4">
                     <div>
@@ -1458,7 +1538,7 @@ export const AccountPage = ({ initialTab = 'menu', initialOrderId = null, onNavi
                       onClick={() => handleCopy(cpn.code, cpn.code)}
                       className="shrink-0 bg-white text-[#1F110B] border border-[#D5C7B8] px-3 py-2 rounded-lg text-xs font-extrabold cursor-pointer"
                     >
-                      {copiedId === cpn.code ? 'Copied ✓' : 'Copy'}
+                      {copiedId === cpn.code ?'Copied ✓':'Copy'}
                     </button>
                   </div>
                 ))}
@@ -1468,9 +1548,9 @@ export const AccountPage = ({ initialTab = 'menu', initialOrderId = null, onNavi
         )}
 
         {/* ================================================================= */}
-        {/* PAGE 7: MANGO ACHAR 3D EXPERIENCE MANAGER (ADMIN PANEL)           */}
+        {/* PAGE 7: MANGO ACHAR 3D EXPERIENCE MANAGER (ADMIN PANEL) */}
         {/* ================================================================= */}
-        {activePage === '3d-admin' && (
+        {activePage ==='3d-admin'&& (
           <div className="space-y-6">
             <div className="flex items-center justify-between bg-white p-4 rounded-2xl border border-[#E8DDCD]">
               <div className="flex flex-wrap items-center gap-2">
@@ -1482,7 +1562,7 @@ export const AccountPage = ({ initialTab = 'menu', initialOrderId = null, onNavi
                   <span>Back to Settings</span>
                 </button>
                 <button
-                  onClick={() => onNavigate('product-detail', { productId: 'aam-classic' })}
+                  onClick={() => onNavigate('product-detail', { productId:'aam-classic'})}
                   className="inline-flex items-center gap-1.5 bg-[#F5A623]/20 hover:bg-[#F5A623]/35 border border-[#D97706] px-3.5 py-2 rounded-xl text-xs font-extrabold text-[#1F110B] cursor-pointer"
                 >
                   <Rotate3d className="w-3.5 h-3.5 text-[#B45309]" />
@@ -1492,6 +1572,75 @@ export const AccountPage = ({ initialTab = 'menu', initialOrderId = null, onNavi
             </div>
 
             <MangoAchar3DAdminPanel />
+          </div>
+        )}
+
+        {/* ================================================================= */}
+        {/* PAGE 8: MY WISHLIST & SAVED PICKLES */}
+        {/* ================================================================= */}
+        {activePage ==='wishlist'&& (
+          <div className="space-y-4 px-4 sm:px-0">
+            <div className="flex flex-wrap items-center justify-between gap-3 bg-[#FFFDF9] p-3.5 sm:p-4 rounded-2xl border border-[#E2D6C3]">
+              <span className="text-xs font-semibold text-[#5A493F] tabular-nums">
+                {savedWishlistProducts.length} saved {savedWishlistProducts.length === 1 ?'item':'items'}
+              </span>
+
+              {savedWishlistProducts.length > 0 && (
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={() => {
+                      savedWishlistProducts.forEach(p => {
+                        const defaultPack = p.packSizes?.[1]?.size || p.packSizes?.[0]?.size ||'500 g';
+                        addToCart(p, defaultPack, 1,'Spice: Medium');
+                      });
+                      if (openCart) openCart();
+                    }}
+                    className="inline-flex items-center gap-1.5 bg-[#1E5631] hover:bg-[#174326] text-white text-xs font-semibold px-3.5 py-2 rounded-xl transition-colors cursor-pointer"
+                  >
+                    <ShoppingBag className="w-3.5 h-3.5 text-[#F5A623]" />
+                    <span>Add All to Cart</span>
+                  </button>
+                  <button
+                    onClick={() => savedWishlistProducts.forEach(p => removeFromWishlist(p.id))}
+                    className="inline-flex items-center gap-1.5 bg-white hover:bg-rose-50 text-[#5A493F] hover:text-rose-700 border border-[#E2D6C3] text-xs font-medium px-3 py-2 rounded-xl transition-colors cursor-pointer"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                    <span>Clear</span>
+                  </button>
+                </div>
+              )}
+            </div>
+
+            {savedWishlistProducts.length === 0 ? (
+              <div className="bg-[#FFFDF9] rounded-2xl p-10 text-center border border-[#E2D6C3] space-y-4 max-w-md mx-auto">
+                <div className="w-12 h-12 bg-rose-50 text-rose-600 border border-rose-200 rounded-xl mx-auto flex items-center justify-center">
+                  <Heart className="w-6 h-6" />
+                </div>
+                <h3 className="font-serif text-lg font-semibold text-[#1F110B]">
+                  Your wishlist is empty
+                </h3>
+                <p className="text-xs sm:text-sm text-[#5A493F]">
+                  Tap the heart icon on any pickle card to save it here for later.
+                </p>
+                <button
+                  onClick={() => onNavigate('all-products')}
+                  className="inline-flex items-center gap-2 bg-[#1E5631] hover:bg-[#174326] text-white px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+                >
+                  <ShoppingBag className="w-4 h-4 text-[#F5A623]" />
+                  <span>Browse All Pickles</span>
+                </button>
+              </div>
+            ) : (
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5">
+                {savedWishlistProducts.map((product) => (
+                  <ProductCard
+                    key={product.id}
+                    product={product}
+                    onNavigate={onNavigate}
+                  />
+                ))}
+              </div>
+            )}
           </div>
         )}
 

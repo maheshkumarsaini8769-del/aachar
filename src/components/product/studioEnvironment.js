@@ -5,9 +5,9 @@
  * overhead strip lights, and golden rim lights for photorealistic glass and oil reflections.
  */
 
-import * as THREE from 'three';
+import * as THREE from'three';
 
-export function createStudioEnvironment(renderer, theme = 'warm-studio') {
+export function createStudioEnvironment(renderer, theme ='warm-studio') {
   const width = 1024;
   const height = 512;
   const canvas = document.createElement('canvas');
@@ -16,21 +16,21 @@ export function createStudioEnvironment(renderer, theme = 'warm-studio') {
   const ctx = canvas.getContext('2d');
 
   // Base background studio gradient
-  let topColor = '#EFE9DE';
-  let midColor = '#E5DCCD';
-  let botColor = '#D4C6B2';
-  let rimColor = '#FFDE99';
+  let topColor ='#EFE9DE';
+  let midColor ='#E5DCCD';
+  let botColor ='#D4C6B2';
+  let rimColor ='#FFDE99';
 
-  if (theme === 'marble') {
-    topColor = '#F3F4F6';
-    midColor = '#E5E7EB';
-    botColor = '#CBD5E1';
-    rimColor = '#FFFFFF';
-  } else if (theme === 'rustic') {
-    topColor = '#3D281C';
-    midColor = '#2A1A11';
-    botColor = '#170E08';
-    rimColor = '#D97706';
+  if (theme ==='marble') {
+    topColor ='#F3F4F6';
+    midColor ='#E5E7EB';
+    botColor ='#CBD5E1';
+    rimColor ='#FFFFFF';
+  } else if (theme ==='rustic') {
+    topColor ='#3D281C';
+    midColor ='#2A1A11';
+    botColor ='#170E08';
+    rimColor ='#D97706';
   }
 
   const bgGrad = ctx.createLinearGradient(0, 0, 0, height);
@@ -41,16 +41,16 @@ export function createStudioEnvironment(renderer, theme = 'warm-studio') {
   ctx.fillRect(0, 0, width, height);
 
   // Softbox 1: Front Key Light (Left-Center)
-  drawSoftbox(ctx, width * 0.28, height * 0.35, 180, 140, 'rgba(255, 255, 255, 0.95)', 'rgba(255, 250, 240, 0.0)');
+  drawSoftbox(ctx, width * 0.28, height * 0.35, 180, 140,'rgba(255, 255, 255, 0.95)','rgba(255, 250, 240, 0.0)');
 
   // Softbox 2: Fill Light (Right-Center)
-  drawSoftbox(ctx, width * 0.72, height * 0.40, 140, 120, 'rgba(240, 245, 255, 0.75)', 'rgba(240, 245, 255, 0.0)');
+  drawSoftbox(ctx, width * 0.72, height * 0.40, 140, 120,'rgba(240, 245, 255, 0.75)','rgba(240, 245, 255, 0.0)');
 
   // Softbox 3: Overhead Ceiling Strip (Long thin light for top brass lid reflection)
-  drawSoftbox(ctx, width * 0.50, height * 0.12, 340, 45, 'rgba(255, 255, 255, 0.90)', 'rgba(255, 255, 255, 0.0)');
+  drawSoftbox(ctx, width * 0.50, height * 0.12, 340, 45,'rgba(255, 255, 255, 0.90)','rgba(255, 255, 255, 0.0)');
 
   // Softbox 4: Golden Rim Backlight (Behind subject for golden glass edge glints)
-  drawSoftbox(ctx, width * 0.50, height * 0.75, 280, 100, rimColor, 'rgba(217, 119, 6, 0.0)');
+  drawSoftbox(ctx, width * 0.50, height * 0.75, 280, 100, rimColor,'rgba(217, 119, 6, 0.0)');
 
   // Convert canvas to Three.js environment map
   const texture = new THREE.CanvasTexture(canvas);

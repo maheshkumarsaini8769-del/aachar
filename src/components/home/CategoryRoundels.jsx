@@ -1,9 +1,9 @@
-import React from 'react';
-import { ArrowRight, Sparkles } from 'lucide-react';
-import { categories } from '../../data/categories';
+import React from'react';
+import { ArrowRight, Sparkles } from'lucide-react';
+import { categories } from'../../data/categories';
 
 export const CategoryRoundels = ({ onNavigate }) => {
-  const displayCats = categories.filter(c => c.id !== 'all');
+  const displayCats = categories.filter(c => c.id !=='all');
 
   return (
     <section className="py-10 bg-brand-bg border-b border-brand-border">

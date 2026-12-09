@@ -1,9 +1,9 @@
-import React from 'react';
-import { ArrowRight, Heart, Users, Sparkles, CheckCircle2 } from 'lucide-react';
+import React from'react';
+import { ArrowRight, Heart, Users, Sparkles, CheckCircle2 } from'lucide-react';
 
 export const RuralStoryBanner = ({ onNavigate }) => {
   return (
-    <section className="py-14 sm:py-20 bg-gradient-to-b from-[#FAF5EB] to-[#F5EEDB] border-b border-brand-yellow/30 relative overflow-hidden">
+    <section className="py-14 sm:py-20 bg-white border-b border-gray-100 relative overflow-hidden">
       
       {/* Ambient glow */}
       <div className="absolute top-1/2 left-10 w-80 h-80 bg-rose-200/20 rounded-full blur-3xl pointer-events-none -translate-y-1/2" />
@@ -70,7 +70,7 @@ export const RuralStoryBanner = ({ onNavigate }) => {
                 onClick={() => onNavigate('our-story')}
                 className="inline-flex items-center gap-2 bg-[#2D1810] hover:bg-[#43251A] text-white px-8 py-3.5 rounded-full text-sm sm:text-base font-extrabold shadow-md transition-all transform hover:scale-105"
               >
-                <span>Read Full Artisan Story & Heritage 📖</span>
+                <span>Read Full Artisan Story & Heritage </span>
                 <ArrowRight className="w-5 h-5" />
               </button>
             </div>

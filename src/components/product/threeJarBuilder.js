@@ -11,16 +11,16 @@
  * - Contact Shadow & 3-Point Commercial Studio Lights
  */
 
-import * as THREE from 'three';
-import { createJarLabelCanvas } from './jarLabelCanvas';
+import * as THREE from'three';
+import { createJarLabelCanvas } from'./jarLabelCanvas';
 
 export function buildMangoAcharScene() {
   const rootGroup = new THREE.Group();
-  rootGroup.name = 'MangoAcharProductRoot';
+  rootGroup.name ='MangoAcharProductRoot';
 
   // 1. Studio Lighting System
   const lightsGroup = new THREE.Group();
-  lightsGroup.name = 'StudioLights';
+  lightsGroup.name ='StudioLights';
 
   // Key Light (Large soft diffused light from upper-right)
   const keyLight = new THREE.DirectionalLight(0xfff8ed, 3.2);
@@ -55,10 +55,10 @@ export function buildMangoAcharScene() {
   shadowCanvas.height = 512;
   const sCtx = shadowCanvas.getContext('2d');
   const sGrad = sCtx.createRadialGradient(256, 256, 30, 256, 256, 240);
-  sGrad.addColorStop(0, 'rgba(30, 18, 10, 0.65)');
-  sGrad.addColorStop(0.35, 'rgba(40, 25, 15, 0.38)');
-  sGrad.addColorStop(0.70, 'rgba(40, 25, 15, 0.12)');
-  sGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+  sGrad.addColorStop(0,'rgba(30, 18, 10, 0.65)');
+  sGrad.addColorStop(0.35,'rgba(40, 25, 15, 0.38)');
+  sGrad.addColorStop(0.70,'rgba(40, 25, 15, 0.12)');
+  sGrad.addColorStop(1,'rgba(0, 0, 0, 0)');
   sCtx.fillStyle = sGrad;
   sCtx.fillRect(0, 0, 512, 512);
 
@@ -77,7 +77,7 @@ export function buildMangoAcharScene() {
 
   // 3. Jar Assembly Group
   const jarGroup = new THREE.Group();
-  jarGroup.name = 'JarAssembly';
+  jarGroup.name ='JarAssembly';
   rootGroup.add(jarGroup);
 
   // Jar Dimensions
@@ -87,24 +87,24 @@ export function buildMangoAcharScene() {
   // 4. PRECISION CONTOURED GLASS JAR (LatheGeometry)
   // Generates cross-section of a traditional Indian glass pickle jar with thick base & neck
   const glassPoints = [
-    new THREE.Vector2(0.0, -2.10),      // Base center punt
-    new THREE.Vector2(1.25, -2.10),     // Flat base
-    new THREE.Vector2(1.58, -1.98),     // Rounded base corner
-    new THREE.Vector2(1.62, -1.75),     // Body bottom
-    new THREE.Vector2(1.62, 1.05),      // Body top
-    new THREE.Vector2(1.58, 1.30),      // Shoulder start
-    new THREE.Vector2(1.48, 1.55),      // Shoulder curve
-    new THREE.Vector2(1.36, 1.70),      // Neck base
-    new THREE.Vector2(1.36, 2.15),      // Neck top
-    new THREE.Vector2(1.42, 2.22),      // Outer rim bead
-    new THREE.Vector2(1.35, 2.26),      // Top lip
-    new THREE.Vector2(1.26, 2.22),      // Inner lip
-    new THREE.Vector2(1.25, 1.70),      // Inner neck
-    new THREE.Vector2(1.48, 1.40),      // Inner shoulder
-    new THREE.Vector2(1.51, 1.00),      // Inner body top
-    new THREE.Vector2(1.51, -1.75),     // Inner body bottom
-    new THREE.Vector2(1.40, -1.88),     // Inner base corner
-    new THREE.Vector2(0.0, -1.90)       // Inner base center (gives 0.2 units of solid heavy glass bottom!)
+    new THREE.Vector2(0.0, -2.10), // Base center punt
+    new THREE.Vector2(1.25, -2.10), // Flat base
+    new THREE.Vector2(1.58, -1.98), // Rounded base corner
+    new THREE.Vector2(1.62, -1.75), // Body bottom
+    new THREE.Vector2(1.62, 1.05), // Body top
+    new THREE.Vector2(1.58, 1.30), // Shoulder start
+    new THREE.Vector2(1.48, 1.55), // Shoulder curve
+    new THREE.Vector2(1.36, 1.70), // Neck base
+    new THREE.Vector2(1.36, 2.15), // Neck top
+    new THREE.Vector2(1.42, 2.22), // Outer rim bead
+    new THREE.Vector2(1.35, 2.26), // Top lip
+    new THREE.Vector2(1.26, 2.22), // Inner lip
+    new THREE.Vector2(1.25, 1.70), // Inner neck
+    new THREE.Vector2(1.48, 1.40), // Inner shoulder
+    new THREE.Vector2(1.51, 1.00), // Inner body top
+    new THREE.Vector2(1.51, -1.75), // Inner body bottom
+    new THREE.Vector2(1.40, -1.88), // Inner base corner
+    new THREE.Vector2(0.0, -1.90) // Inner base center (gives 0.2 units of solid heavy glass bottom!)
   ];
 
   const glassGeo = new THREE.LatheGeometry(glassPoints, 72);
@@ -128,7 +128,7 @@ export function buildMangoAcharScene() {
   });
 
   const glassJarMesh = new THREE.Mesh(glassGeo, glassMat);
-  glassJarMesh.name = 'GlassJarBody';
+  glassJarMesh.name ='GlassJarBody';
   glassJarMesh.castShadow = true;
   jarGroup.add(glassJarMesh);
 
@@ -143,7 +143,7 @@ export function buildMangoAcharScene() {
 
   // 5. METALLIC BRASS SCREW LID (with unscrewing & open animation capability)
   const lidGroup = new THREE.Group();
-  lidGroup.name = 'JarLidGroup';
+  lidGroup.name ='JarLidGroup';
   const lidBaseY = 2.24; // Default sealed position resting on jar rim
   lidGroup.position.y = lidBaseY;
 
@@ -201,7 +201,7 @@ export function buildMangoAcharScene() {
   });
   const oilMesh = new THREE.Mesh(oilGeo, oilMat);
   oilMesh.position.y = -1.85 + oilHeight / 2;
-  oilMesh.name = 'MustardOilMesh';
+  oilMesh.name ='MustardOilMesh';
   jarGroup.add(oilMesh);
 
   // Meniscus Top Surface (Slightly curved fluid surface)
@@ -220,7 +220,7 @@ export function buildMangoAcharScene() {
 
   // 7. HAND-CUT RAW MANGO CHUNKS (Organic knife-cut pieces with masala glaze)
   const mangoChunksGroup = new THREE.Group();
-  mangoChunksGroup.name = 'MangoChunksGroup';
+  mangoChunksGroup.name ='MangoChunksGroup';
   jarGroup.add(mangoChunksGroup);
 
   // Spicy masala-coated mango pulp (golden amber with red chilli glaze)
@@ -293,7 +293,7 @@ export function buildMangoAcharScene() {
 
   // 8. AUTHENTIC SPICES (Rai, Methi Dana, Saunf & Mathania Red Chilli)
   const spicesGroup = new THREE.Group();
-  spicesGroup.name = 'SpicesGroup';
+  spicesGroup.name ='SpicesGroup';
   jarGroup.add(spicesGroup);
 
   // A. Black Rai (Glossy dark brown-black mustard seeds) - ~180 seeds
@@ -410,7 +410,7 @@ export function buildMangoAcharScene() {
   const labelMesh = new THREE.Mesh(labelGeo, labelMat);
   labelMesh.position.y = -0.32;
   labelMesh.rotation.y = -Math.PI / 2; // Aligns front label to camera at 0 deg
-  labelMesh.name = 'JarLabelMesh';
+  labelMesh.name ='JarLabelMesh';
   jarGroup.add(labelMesh);
 
   // 10. Glowing Bounding Box / Hotspot Mesh for "Explore Ingredients"

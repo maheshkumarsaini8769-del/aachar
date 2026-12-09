@@ -5,7 +5,6 @@ import { ComboBuilderBanner } from '../components/home/ComboBuilderBanner';
 import { TrustMarquee } from '../components/common/TrustMarquee';
 import { NewProductsShowcase } from '../components/home/NewProductsShowcase';
 import { MakingProcessPost } from '../components/home/MakingProcessPost';
-import { WhyChooseUs } from '../components/home/WhyChooseUs';
 import { ReviewsPreview } from '../components/home/ReviewsPreview';
 import { FAQSection } from '../components/home/FAQSection';
 import { DeferredSection } from '../components/common/SkeletonLoader';
@@ -31,11 +30,6 @@ export const HomePage = ({ onNavigate, onQuickView }) => {
       {/* 5. 5-Step Solar Fermentation Making Process (Deferred for Peak FPS) */}
       <DeferredSection fallbackHeight="480px" label="Handcrafted Making Process">
         <MakingProcessPost onNavigate={onNavigate} />
-      </DeferredSection>
-
-      {/* 6. Why Families Trust Marusthali Achar (Deferred) */}
-      <DeferredSection fallbackHeight="380px" label="Why Families Trust Us">
-        <WhyChooseUs />
       </DeferredSection>
 
       {/* 7. Customer Photo Reviews (Deferred) */}

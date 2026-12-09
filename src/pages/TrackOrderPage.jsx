@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from'react';
 import { 
   CheckCircle2, 
   Circle, 
@@ -15,8 +15,8 @@ import {
   Calendar,
   ShieldCheck,
   Check
-} from 'lucide-react';
-import { useAuth } from '../context/AuthContext';
+} from'lucide-react';
+import { useAuth } from'../context/AuthContext';
 
 export const TrackOrderPage = ({ initialOrderId, onNavigate }) => {
   const { currentUser, isLoggedIn, userOrders, openAuthModal } = useAuth();
@@ -59,32 +59,32 @@ export const TrackOrderPage = ({ initialOrderId, onNavigate }) => {
       // Create a virtual order view for the queried ID
       setSelectedOrder({
         orderId: cleanId,
-        date: 'Recent',
-        time: 'Today',
+        date:'Recent',
+        time:'Today',
         total: 498,
-        status: 'In Transit',
+        status:'In Transit',
         currentStep: 3,
-        statusText: 'In Transit via BlueDart Express Air',
-        trackingNumber: `BD${cleanId.replace(/\D/g, '')}IN`,
-        courier: 'BlueDart Express Air',
-        estimatedDelivery: 'Expected in 1-2 Days',
+        statusText:'In Transit via BlueDart Express Air',
+        trackingNumber: `BD${cleanId.replace(/\D/g,'')}IN`,
+        courier:'BlueDart Express Air',
+        estimatedDelivery:'Expected in 1-2 Days',
         items: [
           {
-            id: 'aam-classic',
-            name: 'Aam Ka Achar (Classic)',
-            size: '500 g',
+            id:'aam-classic',
+            name:'Aam Ka Achar (Classic)',
+            size:'500 g',
             price: 249,
             quantity: 2,
-            image: '/images/products/marusthali-mango-jar.jpg'
+            image:'/images/products/marusthali-mango-jar.jpg'
           }
         ],
         address: {
-          fullName: currentUser?.name || 'Customer',
-          phone: currentUser?.phone || '+91 9876543210',
-          city: 'Sikar',
-          state: 'Rajasthan',
-          pincode: '332001',
-          addressLine: 'Delivery Address'
+          fullName: currentUser?.name ||'Customer',
+          phone: currentUser?.phone ||'+91 9876543210',
+          city:'Sikar',
+          state:'Rajasthan',
+          pincode:'332001',
+          addressLine:'Delivery Address'
         }
       });
     }
@@ -101,34 +101,34 @@ export const TrackOrderPage = ({ initialOrderId, onNavigate }) => {
 
     return [
       {
-        title: 'Order Placed & Verified',
-        timestamp: `${order?.date || '12 Oct'}, ${order?.time || '10:30 AM'}`,
-        detail: 'Order received and verified by Sikar artisanal pickle workshop',
-        status: isPlacedDone ? (stepNum === 1 ? 'active' : 'completed') : 'upcoming'
+        title:'Order Placed & Verified',
+        timestamp: `${order?.date ||'12 Oct'}, ${order?.time ||'10:30 AM'}`,
+        detail:'Order received and verified by Sikar artisanal pickle workshop',
+        status: isPlacedDone ? (stepNum === 1 ?'active':'completed') :'upcoming'
       },
       {
-        title: 'Processing & Safe Shock-Packing',
-        timestamp: isPackedDone ? `${order?.date || '12 Oct'}, 02:00 PM` : 'Pending',
-        detail: 'Ceramic/glass jars cushioned with 5-ply honeycomb shock insulation',
-        status: isPackedDone ? (stepNum === 2 ? 'active' : 'completed') : 'upcoming'
+        title:'Processing & Safe Shock-Packing',
+        timestamp: isPackedDone ? `${order?.date ||'12 Oct'}, 02:00 PM` :'Pending',
+        detail:'Ceramic/glass jars cushioned with 5-ply honeycomb shock insulation',
+        status: isPackedDone ? (stepNum === 2 ?'active':'completed') :'upcoming'
       },
       {
-        title: 'Shipped (In Transit)',
-        timestamp: isShippedDone ? `${order?.date || '13 Oct'}, 11:30 AM` : 'Pending',
-        detail: `Dispatched via ${order?.courier || 'BlueDart Express Air'} (AWB #${order?.trackingNumber || 'BD98274191IN'})`,
-        status: isShippedDone ? (stepNum === 3 ? 'active' : 'completed') : 'upcoming'
+        title:'Shipped (In Transit)',
+        timestamp: isShippedDone ? `${order?.date ||'13 Oct'}, 11:30 AM` :'Pending',
+        detail: `Dispatched via ${order?.courier ||'BlueDart Express Air'} (AWB #${order?.trackingNumber ||'BD98274191IN'})`,
+        status: isShippedDone ? (stepNum === 3 ?'active':'completed') :'upcoming'
       },
       {
-        title: 'Out for Delivery',
-        timestamp: isOutDone ? 'Today, 08:30 AM' : 'Expected Next Business Day',
-        detail: 'Delivery executive assigned for doorstep temperature-safe handover',
-        status: isOutDone ? (stepNum === 4 ? 'active' : 'completed') : 'upcoming'
+        title:'Out for Delivery',
+        timestamp: isOutDone ?'Today, 08:30 AM':'Expected Next Business Day',
+        detail:'Delivery executive assigned for doorstep temperature-safe handover',
+        status: isOutDone ? (stepNum === 4 ?'active':'completed') :'upcoming'
       },
       {
-        title: 'Delivered',
-        timestamp: isDeliveredDone ? 'Delivered' : `Expected ${order?.estimatedDelivery || 'in 2-3 Days'}`,
-        detail: 'Package safely handed over with tamper-evident seal intact',
-        status: isDeliveredDone ? 'completed' : 'upcoming'
+        title:'Delivered',
+        timestamp: isDeliveredDone ?'Delivered': `Expected ${order?.estimatedDelivery ||'in 2-3 Days'}`,
+        detail:'Package safely handed over with tamper-evident seal intact',
+        status: isDeliveredDone ?'completed':'upcoming'
       }
     ];
   };
@@ -179,7 +179,7 @@ export const TrackOrderPage = ({ initialOrderId, onNavigate }) => {
         {!isLoggedIn && (
           <div className="bg-amber-50 border border-amber-300 rounded-2xl p-4 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
             <div className="flex items-center gap-3">
-              <span className="text-2xl">💡</span>
+              <span className="text-2xl"></span>
               <div>
                 <span className="font-bold text-amber-900 block">
                   Want to view your order without entering a Tracking ID?
@@ -210,7 +210,7 @@ export const TrackOrderPage = ({ initialOrderId, onNavigate }) => {
                   Welcome, {currentUser.name}! Your live order has loaded automatically.
                 </span>
                 <span className="text-emerald-800 text-xs">
-                  ✨ <strong>No tracking ID required.</strong> Your live shipment status is shown directly below.
+                   <strong>No tracking ID required.</strong> Your live shipment status is shown directly below.
                 </span>
               </div>
             </div>
@@ -237,16 +237,16 @@ export const TrackOrderPage = ({ initialOrderId, onNavigate }) => {
                     onClick={() => { setSelectedOrder(ord); setShowManualLookup(false); }}
                     className={`px-4 py-2.5 rounded-2xl text-xs font-bold transition-all shrink-0 flex items-center gap-2 border-2 ${
                       isSelected
-                        ? 'border-brand-green bg-white text-brand-brown shadow-sm ring-1 ring-brand-green'
-                        : 'border-brand-border bg-white/70 text-brand-brownMuted hover:border-brand-yellow hover:bg-white'
+                        ?'border-brand-green bg-white text-brand-brown shadow-sm ring-1 ring-brand-green'
+                        :'border-brand-border bg-white/70 text-brand-brownMuted hover:border-brand-yellow hover:bg-white'
                     }`}
                   >
-                    <Package className={`w-4 h-4 ${isSelected ? 'text-brand-green' : 'text-gray-400'}`} />
+                    <Package className={`w-4 h-4 ${isSelected ?'text-brand-green':'text-gray-400'}`} />
                     <span>Order #{ord.orderId}</span>
                     <span className={`text-[10px] px-2 py-0.2 rounded-full font-semibold ${
-                      ord.status === 'Delivered' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900'
+                      ord.status ==='Delivered'?'bg-emerald-100 text-emerald-800':'bg-amber-100 text-amber-900'
                     }`}>
-                      {ord.status || 'In Transit'}
+                      {ord.status ||'In Transit'}
                     </span>
                   </button>
                 );
@@ -257,7 +257,7 @@ export const TrackOrderPage = ({ initialOrderId, onNavigate }) => {
                 onClick={() => setShowManualLookup(!showManualLookup)}
                 className="px-3.5 py-2.5 rounded-2xl text-xs font-semibold text-brand-brownMuted hover:text-brand-brown border border-dashed border-brand-border hover:bg-white shrink-0 transition-colors"
               >
-                🔍 Track Another Order ID
+                 Track Another Order ID
               </button>
             </div>
           </div>
@@ -313,7 +313,7 @@ export const TrackOrderPage = ({ initialOrderId, onNavigate }) => {
               <div className="flex items-center gap-2">
                 <span className="inline-block w-2.5 h-2.5 rounded-full bg-amber-500 animate-ping" />
                 <span className="text-xs font-extrabold text-amber-900 bg-amber-100 border border-amber-300 px-3.5 py-1.5 rounded-full">
-                  {selectedOrder.statusText || selectedOrder.status || 'In Transit'}
+                  {selectedOrder.statusText || selectedOrder.status ||'In Transit'}
                 </span>
               </div>
             </div>
@@ -321,18 +321,18 @@ export const TrackOrderPage = ({ initialOrderId, onNavigate }) => {
             {/* Stepper Timeline */}
             <div className="relative pl-6 sm:pl-8 space-y-8 before:absolute before:left-2.5 sm:before:left-3.5 before:top-2 before:bottom-2 before:w-0.5 before:bg-brand-border">
               {currentTimelineSteps.map((step, idx) => {
-                const isCompleted = step.status === 'completed';
-                const isActive = step.status === 'active';
+                const isCompleted = step.status ==='completed';
+                const isActive = step.status ==='active';
                 return (
                   <div key={idx} className="relative group">
                     
                     {/* Status Indicator Icon */}
                     <div className={`absolute -left-6 sm:-left-8 top-0 w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center transition-all ${
                       isCompleted
-                        ? 'bg-brand-green text-white shadow-xs'
+                        ?'bg-brand-green text-white shadow-xs'
                         : isActive
-                        ? 'bg-brand-yellow text-brand-brown ring-4 ring-brand-yellow/30 font-bold'
-                        : 'bg-white border-2 border-brand-border text-gray-300'
+                        ?'bg-brand-yellow text-brand-brown ring-4 ring-brand-yellow/30 font-bold'
+                        :'bg-white border-2 border-brand-border text-gray-300'
                     }`}>
                       {isCompleted ? (
                         <CheckCircle2 className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
@@ -347,7 +347,7 @@ export const TrackOrderPage = ({ initialOrderId, onNavigate }) => {
                     <div className="space-y-1">
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
                         <h4 className={`text-sm font-bold ${
-                          isActive ? 'text-brand-green font-extrabold' : 'text-brand-brown'
+                          isActive ?'text-brand-green font-extrabold':'text-brand-brown'
                         }`}>
                           {step.title}
                         </h4>
@@ -375,7 +375,7 @@ export const TrackOrderPage = ({ initialOrderId, onNavigate }) => {
                   {selectedOrder.items.map((item, i) => (
                     <div key={i} className="flex items-center gap-3 p-3 rounded-2xl bg-brand-bg border border-brand-border">
                       <img
-                        src={item.image || '/images/products/marusthali-mango-jar.jpg'}
+                        src={item.image ||'/images/products/marusthali-mango-jar.jpg'}
                         alt={item.name}
                         className="w-12 h-12 rounded-xl object-cover border border-brand-border bg-white"
                       />
@@ -396,10 +396,10 @@ export const TrackOrderPage = ({ initialOrderId, onNavigate }) => {
             <div className="p-4 rounded-2xl bg-brand-cream border border-brand-border text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="space-y-0.5">
                 <span className="font-bold text-brand-brown block">
-                  Logistics Partner: {selectedOrder.courier || 'BlueDart Express Air'}
+                  Logistics Partner: {selectedOrder.courier ||'BlueDart Express Air'}
                 </span>
                 <span className="text-[11px] text-brand-brownMuted">
-                  AWB Tracking: <strong>{selectedOrder.trackingNumber || 'BD98274191IN'}</strong> • Destination: {selectedOrder.address?.city || 'Sikar'} ({selectedOrder.address?.pincode || '332001'})
+                  AWB Tracking: <strong>{selectedOrder.trackingNumber ||'BD98274191IN'}</strong> • Destination: {selectedOrder.address?.city ||'Sikar'} ({selectedOrder.address?.pincode ||'332001'})
                 </span>
               </div>
 
@@ -415,7 +415,7 @@ export const TrackOrderPage = ({ initialOrderId, onNavigate }) => {
           </div>
         ) : (
           <div className="bg-white rounded-3xl p-12 text-center border border-brand-border space-y-4">
-            <div className="text-4xl">📦</div>
+            <div className="text-4xl"></div>
             <h3 className="font-serif text-xl font-bold text-brand-brown">
               No Active Orders Found
             </h3>

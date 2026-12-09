@@ -10,25 +10,12 @@
     overflow-anchor: none;
   }
   body {
-    background-color: #FDFBF7;
-    background-image: 
-      linear-gradient(rgba(253, 251, 247, 0.12), rgba(253, 251, 247, 0.20)),
-      url('/images/wallpapers/wallpaper-5-shekhawati.webp');
-    background-repeat: repeat-y;
-    background-size: 768px auto;
-    background-position: center top;
-    background-attachment: scroll;
+    background-color: #FFFFFF;
     color: #2D1810;
     font-size: 16px;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-  }
-
-  @media (min-width: 768px) {
-    body {
-      background-size: 100% auto;
-    }
   }
 }
 
@@ -89,10 +76,7 @@
   animation: pulse-subtle 3s infinite ease-in-out;
 }
 
-/* Smooth Scrolling & Fast Tap Response */
-html {
-  scroll-behavior: smooth;
-}
+/* Fast Tap Response */
 
 button, a, select, input, [role="button"] {
   touch-action: manipulation;
