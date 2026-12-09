@@ -12,6 +12,18 @@ export const HeroSection = ({ onNavigate }) => {
   const [activeSlide, setActiveSlide] = useState(0);
   const [dragOffset, setDragOffset] = useState(0);
   const [isSwiping, setIsSwiping] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 768 : true
+  );
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(min-width: 768px)');
+    setIsDesktop(mq.matches);
+    const onChange = (e) => setIsDesktop(e.matches);
+    mq.addEventListener?.('change', onChange);
+    return () => mq.removeEventListener?.('change', onChange);
+  }, []);
 
   const videoRef = useRef(null);
   const heroDesktopVidRef = useRef(null);
@@ -336,7 +348,7 @@ export const HeroSection = ({ onNavigate }) => {
             >
               {slides.map((s, idx) => (
                 <div key={s.id} className="w-full h-full shrink-0 relative overflow-hidden">
-                  {idx === 0 ? (
+                  {idx === 0 && isDesktop ? (
                     <video
                       ref={heroDesktopVidRef}
                       src="/videos/hero-video2.mp4"
@@ -344,7 +356,7 @@ export const HeroSection = ({ onNavigate }) => {
                       loop
                       muted={isMuted}
                       playsInline
-                      preload="metadata"
+                      preload="auto"
                       className="w-full h-full object-cover object-center select-none group-hover:scale-[1.01] transition-transform duration-500"
                     />
                   ) : (
@@ -542,7 +554,7 @@ export const HeroSection = ({ onNavigate }) => {
             >
               {slides.map((s, idx) => (
                 <div key={s.id} className="w-full h-full shrink-0 relative overflow-hidden">
-                  {idx === 0 ? (
+                  {idx === 0 && !isDesktop ? (
                     <video
                       ref={heroMobileVidRef}
                       src="/videos/hero-video2.mp4"
@@ -550,7 +562,7 @@ export const HeroSection = ({ onNavigate }) => {
                       loop
                       muted={isMuted}
                       playsInline
-                      preload="metadata"
+                      preload="auto"
                       className="w-full h-full object-cover object-center select-none"
                     />
                   ) : (
