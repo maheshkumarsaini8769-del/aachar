@@ -6,7 +6,7 @@ export const WishlistProvider = ({ children }) => {
   const [wishlist, setWishlist] = useState(() => {
     try {
       const saved = localStorage.getItem('marusthali_wishlist');
-      return saved ? JSON.parse(saved) : ['aam-classic', 'lal-mirch-bharwa'];
+      return saved ? JSON.parse(saved) : [];
     } catch (e) {
       return [];
     }

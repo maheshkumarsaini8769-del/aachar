@@ -10,7 +10,9 @@ import {
   LayoutGrid,
   MoreHorizontal,
   Settings,
-  MapPin
+  MapPin,
+  Sun,
+  Moon
 } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
 import { useWishlist } from '../../context/WishlistContext';
@@ -19,7 +21,7 @@ import { useLocation } from '../../context/LocationContext';
 import { products } from '../../data/products';
 import { BrandLogo } from './BrandLogo';
 
-export const Header = ({ currentView, onNavigate }) => {
+export const Header = ({ currentView, onNavigate, isDarkMode = false, toggleDarkMode }) => {
   const { totalItemsCount, openCart } = useCart();
   const { wishlistCount } = useWishlist();
   const { isLoggedIn, openAuthModal } = useAuth();
@@ -227,7 +229,7 @@ export const Header = ({ currentView, onNavigate }) => {
     }
   };
 
-  const cartBadgeCount = totalItemsCount > 0 ? totalItemsCount : 3;
+  const cartBadgeCount = totalItemsCount;
 
   return (
     <>
@@ -353,14 +355,35 @@ export const Header = ({ currentView, onNavigate }) => {
               >
                 <div className="relative">
                   <ShoppingBag className="w-5 h-5 stroke-[1.9] group-hover:scale-105 transition-transform" />
-                  <span className="absolute -top-1.5 -right-2 bg-[#E53935] text-white text-[10px] font-black w-4 h-4 rounded-full flex items-center justify-center shadow-sm">
-                    {cartBadgeCount}
-                  </span>
+                  {cartBadgeCount > 0 && (
+                    <span className="absolute -top-1.5 -right-2 bg-[#E53935] text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center shadow-sm">
+                      {cartBadgeCount}
+                    </span>
+                  )}
                 </div>
                 <span className="text-[11px] sm:text-xs font-medium text-[#4A3B32] group-hover:text-[#B45309] tracking-tight mt-0.5 transition-colors">
                   Cart
                 </span>
               </button>
+
+              {/* Theme Toggle (Bright / Dark) */}
+              {toggleDarkMode && (
+                <button
+                  onClick={toggleDarkMode}
+                  className="flex flex-col items-center group text-[#2D1810] hover:text-[#B45309] transition-colors cursor-pointer"
+                  title={isDarkMode ? "Switch to Bright Theme" : "Switch to Dark Mode"}
+                  aria-label="Toggle color theme"
+                >
+                  {isDarkMode ? (
+                    <Sun className="w-5 h-5 stroke-[1.9] text-amber-400 group-hover:scale-105 transition-transform" />
+                  ) : (
+                    <Moon className="w-5 h-5 stroke-[1.9] group-hover:scale-105 transition-transform" />
+                  )}
+                  <span className="text-xs font-medium text-[#4A3B32] group-hover:text-[#B45309] tracking-tight mt-0.5 transition-colors">
+                    {isDarkMode ? 'Light' : 'Dark'}
+                  </span>
+                </button>
+              )}
             </div>
 
             {/* Mobile Right Icons (Profile, Wishlist & Cart) */}
@@ -394,10 +417,26 @@ export const Header = ({ currentView, onNavigate }) => {
                 aria-label="Cart"
               >
                 <ShoppingBag className="w-5 h-5 stroke-[2.2]" />
-                <span className="absolute top-0 right-0 bg-[#E53935] text-white text-[9px] font-bold w-3.5 h-3.5 rounded-full flex items-center justify-center shadow-sm">
-                  {cartBadgeCount}
-                </span>
+                {cartBadgeCount > 0 && (
+                  <span className="absolute top-0 right-0 bg-[#E53935] text-white text-[9px] font-bold w-3.5 h-3.5 rounded-full flex items-center justify-center shadow-sm">
+                    {cartBadgeCount}
+                  </span>
+                )}
               </button>
+              {toggleDarkMode && (
+                <button
+                  onClick={toggleDarkMode}
+                  className="p-1.5 text-[#1F110B] hover:text-[#B45309] cursor-pointer"
+                  aria-label="Toggle color theme"
+                  title={isDarkMode ? "Switch to Bright Theme" : "Switch to Dark Mode"}
+                >
+                  {isDarkMode ? (
+                    <Sun className="w-5 h-5 stroke-[2] text-amber-400" />
+                  ) : (
+                    <Moon className="w-5 h-5 stroke-[2]" />
+                  )}
+                </button>
+              )}
             </div>
 
           </div>

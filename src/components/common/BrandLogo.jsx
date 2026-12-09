@@ -172,25 +172,14 @@ export const BrandLogo = ({
         <EmblemSvg />
       </div>
 
-      {/* Brand Typography */}
-      <div className="flex flex-col">
-        <div className="flex items-center gap-1.5 leading-none">
-          <span className="font-serif text-xl sm:text-2xl md:text-[26px] font-bold tracking-tight text-[#1F110B] group-hover:text-[#B45309] transition-colors">
-            Marusthali
-          </span>
-          <span className="font-serif text-xl sm:text-2xl md:text-[26px] font-bold tracking-tight text-[#B45309]">
-            Achar
-          </span>
-        </div>
-        <div className="flex items-center gap-1.5 mt-1">
-          <span className="text-xs font-semibold text-[#6E5246] tracking-wide">
-            Sikar, Rajasthan
-          </span>
-          <span className="w-1 h-1 rounded-full bg-[#D97706] inline-block"></span>
-          <span className="text-xs font-semibold text-[#15803D]">
-            Homemade Pickles
-          </span>
-        </div>
+      {/* Brand Typography (Logo & Name Only) */}
+      <div className="flex items-center gap-1.5 leading-none">
+        <span className="font-serif text-xl sm:text-2xl font-bold tracking-tight text-[#1F110B] group-hover:text-[#B45309] transition-colors">
+          Marusthali
+        </span>
+        <span className="font-serif text-xl sm:text-2xl font-bold tracking-tight text-[#B45309]">
+          Achar
+        </span>
       </div>
     </div>
   );

@@ -7,38 +7,7 @@ export const CartProvider = ({ children }) => {
   const [cartItems, setCartItems] = useState(() => {
     try {
       const saved = localStorage.getItem('marusthali_cart');
-      return saved ? JSON.parse(saved) : [
-        {
-          id: 'aam-classic-500g',
-          productId: 'aam-classic',
-          name: 'Classic Mango Pickle',
-          size: '500 g',
-          price: 249,
-          mrp: 299,
-          quantity: 1,
-          image: '/images/products/jar-mango-classic.jpg'
-        },
-        {
-          id: 'nimbu-khatta-meetha-500g',
-          productId: 'nimbu-khatta-meetha',
-          name: 'Traditional Lemon Pickle',
-          size: '500 g',
-          price: 249,
-          mrp: 299,
-          quantity: 1,
-          image: '/images/products/card-nimbu.jpg'
-        },
-        {
-          id: 'garlic-lahsun-500g',
-          productId: 'garlic-lahsun',
-          name: 'Traditional Garlic Pickle',
-          size: '500 g',
-          price: 249,
-          mrp: 299,
-          quantity: 1,
-          image: '/images/products/jar-lahsun-classic.jpg'
-        }
-      ];
+      return saved ? JSON.parse(saved) : [];
     } catch (e) {
       return [];
     }
