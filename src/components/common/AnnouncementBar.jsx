@@ -30,22 +30,22 @@ export const AnnouncementBar = ({ onNavigate }) => {
     {
       id: 'natural',
       icon: <Sun className="w-3.5 h-3.5 text-amber-400 shrink-0" />,
-      text: '100% Homemade • 21-Day Solar Cured in Barnis',
-      highlight: '100% PURE',
+      text: 'Homemade Pickles • Sun-Cured in Ceramic Barnis',
+      highlight: 'SUN-CURED',
       action: null
     },
     {
       id: 'women',
       icon: <Heart className="w-3.5 h-3.5 text-rose-400 fill-rose-400/50 shrink-0" />,
-      text: 'Handcrafted with Love by 45+ Rural Women Artisans',
-      highlight: 'WOMEN EMPOWERMENT',
+      text: 'Handcrafted in Small Batches in Sikar, Rajasthan',
+      highlight: 'SMALL BATCH',
       action: () => onNavigate && onNavigate('our-story')
     },
     {
       id: 'zero-chem',
       icon: <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />,
-      text: 'Zero Chemical Preservatives • Cold-Pressed Mustard Oil',
-      highlight: 'CHEMICAL FREE',
+      text: 'No Chemical Preservatives • Cold-Pressed Mustard Oil',
+      highlight: 'PURE OIL',
       action: null
     },
     {
@@ -65,14 +65,14 @@ export const AnnouncementBar = ({ onNavigate }) => {
     {
       id: 'support',
       icon: <Headphones className="w-3.5 h-3.5 text-amber-300 shrink-0" />,
-      text: 'Need Help with Your Order? Instant Customer Support',
-      highlight: 'HELP & SUPPORT',
+      text: 'Need Help with Your Order? Contact Customer Support',
+      highlight: 'SUPPORT',
       action: () => onNavigate && onNavigate('our-story')
     }
   ];
 
   return (
-    <div className="bg-[#2D1810] text-white text-xs sm:text-[13px] font-bold py-2 border-b border-[#4A2D1B] overflow-hidden relative select-none">
+    <div className="bg-[#2D1810] text-white text-xs sm:text-sm font-semibold py-2 border-b border-[#4A2D1B] overflow-hidden relative select-none">
       {/* Edge gradient smooth fades */}
       <div className="absolute left-0 top-0 bottom-0 w-8 sm:w-16 bg-gradient-to-r from-[#2D1810] to-transparent z-10 pointer-events-none" />
       <div className="absolute right-0 top-0 bottom-0 w-8 sm:w-16 bg-gradient-to-l from-[#2D1810] to-transparent z-10 pointer-events-none" />
@@ -89,11 +89,11 @@ export const AnnouncementBar = ({ onNavigate }) => {
               }`}
             >
               {item.icon}
-              <span className="text-white text-xs sm:text-[13px] font-bold whitespace-nowrap">
+              <span className="text-white text-xs sm:text-sm font-semibold whitespace-nowrap">
                 {item.text}
               </span>
               {item.highlight && (
-                <span className="text-[10px] font-black uppercase tracking-wider text-[#FBBF24] bg-amber-950/80 border border-amber-600/50 px-2 py-0.5 rounded-full shadow-2xs whitespace-nowrap">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#FBBF24] bg-amber-950/80 border border-amber-600/50 px-2.5 py-0.5 rounded-full shadow-2xs whitespace-nowrap">
                   {item.highlight}
                 </span>
               )}

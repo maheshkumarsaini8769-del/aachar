@@ -127,10 +127,10 @@ export const SamplerBoxSection = ({ onNavigate }) => {
                 <Truck className="w-4 h-4 text-emerald-400" /> Free Pan-India Delivery
               </span>
               <span className="flex items-center gap-1.5">
-                <ShieldCheck className="w-4 h-4 text-emerald-400" /> 100% Food-Grade Glass Jars
+                <ShieldCheck className="w-4 h-4 text-emerald-400" /> Food-Grade Glass Jars
               </span>
               <span className="flex items-center gap-1.5">
-                <Heart className="w-4 h-4 text-rose-400" /> 45+ Sikar Women Artisans
+                <Heart className="w-4 h-4 text-rose-400" /> Handcrafted in Sikar
               </span>
             </div>
 

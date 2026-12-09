@@ -205,7 +205,7 @@ export const ReviewsPage = ({ onNavigate, viewParams = {} }) => {
               Customer Reviews (Verified Stories)
             </h1>
             <p className="text-xs sm:text-sm text-brand-brownMuted mt-1">
-              Authentic photo reviews and feedback from 10,000+ happy households across India
+              Authentic photo reviews and feedback from families across India
             </p>
           </div>
 

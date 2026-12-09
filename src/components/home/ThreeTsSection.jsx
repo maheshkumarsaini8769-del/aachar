@@ -77,7 +77,7 @@ export const ThreeTsSection = ({ onNavigate }) => {
           </h2>
 
           <p className="text-sm sm:text-base md:text-lg text-brand-brownMuted leading-relaxed max-w-2xl mx-auto font-medium">
-            Every jar of Marusthali Achar is a symbol of 30-year-old grandmother traditions, certified laboratory purity, and rural women empowerment.
+            Every jar of Marusthali Achar is made with traditional family spice ratios, clean ingredients, and slow sun-curing in Sikar.
           </p>
         </div>
 
@@ -93,20 +93,20 @@ export const ThreeTsSection = ({ onNavigate }) => {
                 <div className="w-14 h-14 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600 shadow-2xs group-hover:scale-110 transition-transform">
                   <Sun className="w-7 h-7 text-amber-600" />
                 </div>
-                <span className="text-[10px] font-black uppercase tracking-wider text-amber-900 bg-amber-100 border border-amber-300 px-2.5 py-1 rounded-full">
+                <span className="text-xs font-bold uppercase tracking-wider text-amber-900 bg-amber-100 border border-amber-300 px-2.5 py-1 rounded-full">
                   T-1: Traditional
                 </span>
               </div>
 
               <div>
                 <h3 className="font-serif font-bold text-xl text-brand-brown mb-1.5 group-hover:text-brand-green transition-colors">
-                  30-Year Heirloom Recipe
+                  Traditional Home Recipe
                 </h3>
                 <h4 className="text-xs font-bold text-amber-800 uppercase tracking-wider mb-3">
-                  Generational Heritage Recipe
+                  Authentic Rajasthani Spice Ratios
                 </h4>
                 <p className="text-xs sm:text-sm text-brand-brownMuted leading-relaxed">
-                  Crisp green Ramkela mangoes, plump Banarasi red chillies, and thin-skinned Kagzi lemons prepared with 30-year-old grandmother spice ratios and aged 21 to 40 days under the Rajasthan sun. Zero industrial machine processing.
+                  Crisp green Ramkela mangoes, plump Banarasi red chillies, and thin-skinned Kagzi lemons prepared with home-style spice ratios and aged naturally under the Rajasthan sun.
                 </p>
               </div>
             </div>
@@ -182,7 +182,7 @@ export const ThreeTsSection = ({ onNavigate }) => {
                   Artisanal Craftsmanship (Traceable Origin)
                 </h3>
                 <h4 className="text-xs font-bold text-rose-800 uppercase tracking-wider mb-3">
-                  45+ Sikar Women Artisans
+                  Sikar Women Kitchen Collective
                 </h4>
                 <p className="text-xs sm:text-sm text-brand-brownMuted leading-relaxed">
                   Behind every jar are the skilled hands of a village artisan mother. Families in Sikar receive dignified livelihoods and independence. Verify your jar with the batch QR code to know who prepared your pickle.

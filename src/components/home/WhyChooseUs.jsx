@@ -13,17 +13,17 @@ export const WhyChooseUs = () => {
         
         {/* Section Header */}
         <div className="max-w-3xl mx-auto mb-14 space-y-3">
-          <div className="inline-flex items-center gap-2 bg-gradient-to-r from-amber-200 to-yellow-200 text-[#251208] border border-amber-300 px-4 py-1.5 rounded-full text-xs sm:text-sm font-black uppercase tracking-wider shadow-xs">
+          <div className="inline-flex items-center gap-2 bg-gradient-to-r from-amber-200 to-yellow-200 text-[#251208] border border-amber-300 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider shadow-xs">
             <Sparkles className="w-4 h-4 text-amber-800" />
-            <span>Pure Craftsmanship • 100% Traditional Guarantee</span>
+            <span>Pure Craftsmanship • Traditional Preparation</span>
           </div>
 
-          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-black text-[#1F110B] tracking-tight">
+          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-[#1F110B] tracking-tight">
             Why Families Trust Marusthali Achar
           </h2>
 
-          <p className="text-sm sm:text-base md:text-lg text-[#5A493F] max-w-2xl mx-auto leading-relaxed font-semibold">
-            In an era of chemical vinegars and artificial food colors, we stay true to 30-year-old grandmother traditions—slow solar fermentation in ceramic jars and pure cold-pressed mustard oil.
+          <p className="text-sm sm:text-base md:text-lg text-[#5A493F] max-w-2xl mx-auto leading-relaxed font-medium">
+            In an era of chemical vinegars and artificial food colors, we stay true to traditional home preparation—slow solar fermentation in ceramic jars and cold-pressed mustard oil.
           </p>
         </div>
 
@@ -112,27 +112,27 @@ export const WhyChooseUs = () => {
                 <div className="w-13 h-13 rounded-2xl bg-gradient-to-br from-[#F5D79E] via-[#E4B86A] to-[#B8860B] border-2 border-[#FFF0C8] flex items-center justify-center text-[#251208] shadow-md group-hover:scale-108 transition-transform">
                   <Users className="w-6 h-6 text-[#251208]" />
                 </div>
-                <span className="text-[10px] font-black uppercase tracking-wider text-amber-950 bg-amber-200/80 border border-amber-400/70 px-3 py-1 rounded-full shadow-2xs">
-                  45+ Sikar Artisans
+                <span className="text-xs font-bold uppercase tracking-wider text-amber-950 bg-amber-200/80 border border-amber-400/70 px-3 py-1 rounded-full shadow-2xs">
+                  Sikar Kitchen
                 </span>
               </div>
 
-              <h3 className="font-serif font-black text-lg sm:text-xl text-[#1F110B] mb-2 group-hover:text-[#B45309] transition-colors leading-snug">
+              <h3 className="font-serif font-bold text-lg sm:text-xl text-[#1F110B] mb-2 group-hover:text-[#B45309] transition-colors leading-snug">
                 Women Artisan Empowered
               </h3>
               
-              <p className="text-xs sm:text-sm text-[#5C483A] leading-relaxed mb-4 font-medium">
-                Every single jar is handcrafted by 45+ skilled rural women artisans in Sikar, Rajasthan, preserving heirloom recipes and enabling dignified livelihoods.
+              <p className="text-xs sm:text-sm text-[#5C483A] leading-relaxed mb-4 font-normal">
+                Every jar is handcrafted by skilled local women in Sikar, Rajasthan, preserving traditional recipes and supporting livelihoods.
               </p>
             </div>
 
             {/* Purity Stamp Pill */}
             <div className="pt-3 border-t border-[#DFC5A2] text-xs space-y-1.5 bg-white/90 p-3 rounded-2xl border border-amber-300/80 shadow-xs">
-              <div className="flex items-center gap-1.5 font-black text-emerald-800">
+              <div className="flex items-center gap-1.5 font-bold text-emerald-800">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>Marusthali: Heirloom Handcrafted</span>
+                <span>Marusthali: Handcrafted in Small Batches</span>
               </div>
-              <div className="text-[11px] text-gray-500 line-through pl-5 font-semibold">
+              <div className="text-xs text-gray-500 line-through pl-5 font-medium">
                 Market: Mass Factory Processing
               </div>
             </div>
@@ -148,28 +148,28 @@ export const WhyChooseUs = () => {
                 <div className="w-13 h-13 rounded-2xl bg-gradient-to-br from-[#F5D79E] via-[#E4B86A] to-[#B8860B] border-2 border-[#FFF0C8] flex items-center justify-center text-[#251208] shadow-md group-hover:scale-108 transition-transform">
                   <ShieldCheck className="w-6 h-6 text-[#251208]" />
                 </div>
-                <span className="text-[10px] font-black uppercase tracking-wider text-amber-950 bg-amber-200/80 border border-amber-400/70 px-3 py-1 rounded-full shadow-2xs">
-                  0% Chemicals
+                <span className="text-xs font-bold uppercase tracking-wider text-amber-950 bg-amber-200/80 border border-amber-400/70 px-3 py-1 rounded-full shadow-2xs">
+                  No Chemicals
                 </span>
               </div>
 
-              <h3 className="font-serif font-black text-lg sm:text-xl text-[#1F110B] mb-2 group-hover:text-[#B45309] transition-colors leading-snug">
-                100% Pure & Vegetarian
+              <h3 className="font-serif font-bold text-lg sm:text-xl text-[#1F110B] mb-2 group-hover:text-[#B45309] transition-colors leading-snug">
+                Pure &amp; Vegetarian
               </h3>
               
-              <p className="text-xs sm:text-sm text-[#5C483A] leading-relaxed mb-4 font-medium">
-                100% free from sodium benzoate, synthetic vinegar (acetic acid), and artificial food colors. Naturally preserved with rock salt and mustard seeds.
+              <p className="text-xs sm:text-sm text-[#5C483A] leading-relaxed mb-4 font-normal">
+                Free from sodium benzoate, synthetic vinegar (acetic acid), and artificial food colors. Naturally preserved with rock salt and mustard seeds.
               </p>
             </div>
 
             {/* Purity Stamp Pill */}
             <div className="pt-3 border-t border-[#DFC5A2] text-xs space-y-1.5 bg-white/90 p-3 rounded-2xl border border-amber-300/80 shadow-xs">
-              <div className="flex items-center gap-1.5 font-black text-emerald-800">
+              <div className="flex items-center gap-1.5 font-bold text-emerald-800">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                 <span>Marusthali: Natural Mineral Shelf-Life</span>
               </div>
-              <div className="text-[11px] text-gray-500 line-through pl-5 font-semibold">
-                Market: Synthetic Benzoates & Acids
+              <div className="text-xs text-gray-500 line-through pl-5 font-medium">
+                Market: Synthetic Benzoates &amp; Acids
               </div>
             </div>
           </div>
@@ -179,27 +179,27 @@ export const WhyChooseUs = () => {
         {/* Bottom Live Heritage Stats Bar */}
         <div className="bg-gradient-to-r from-[#4E2B1E] via-[#3B1F14] to-[#2B170E] rounded-3xl p-6 sm:p-8 text-white shadow-xl border-2 border-brand-yellow/40 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
           <div className="space-y-1">
-            <span className="text-3xl sm:text-4xl font-black text-amber-300">37</span>
+            <span className="text-3xl sm:text-4xl font-bold text-amber-300">37</span>
             <p className="text-xs sm:text-sm font-bold text-amber-100">Pure Pickle Recipes</p>
-            <span className="text-[11px] text-[#D8C7B4]">Traditional Pickles Only</span>
+            <span className="text-xs text-[#D8C7B4]">Traditional Pickles Only</span>
           </div>
 
           <div className="space-y-1">
-            <span className="text-3xl sm:text-4xl font-black text-amber-300">30+ Days</span>
-            <p className="text-xs sm:text-sm font-bold text-amber-100">Natural Sun Aging</p>
-            <span className="text-[11px] text-[#D8C7B4]">Real Ceramic Jars</span>
+            <span className="text-3xl sm:text-4xl font-bold text-amber-300">Sun-Aged</span>
+            <p className="text-xs sm:text-sm font-bold text-amber-100">Natural Sun Curing</p>
+            <span className="text-xs text-[#D8C7B4]">Real Ceramic Jars</span>
           </div>
 
           <div className="space-y-1">
-            <span className="text-3xl sm:text-4xl font-black text-amber-300">45+</span>
-            <p className="text-xs sm:text-sm font-bold text-amber-100">Sikar Women Artisans</p>
-            <span className="text-[11px] text-[#D8C7B4]">Dignified Employment</span>
+            <span className="text-3xl sm:text-4xl font-bold text-amber-300">Sikar</span>
+            <p className="text-xs sm:text-sm font-bold text-amber-100">Rajasthan Kitchen</p>
+            <span className="text-xs text-[#D8C7B4]">Handcrafted Small Batches</span>
           </div>
 
           <div className="space-y-1">
-            <span className="text-3xl sm:text-4xl font-black text-amber-300">4.9 / 5</span>
-            <p className="text-xs sm:text-sm font-bold text-amber-100">Family Trust Rating</p>
-            <span className="text-[11px] text-[#D8C7B4]">10,000+ Verified Buyers</span>
+            <span className="text-3xl sm:text-4xl font-bold text-amber-300">0%</span>
+            <p className="text-xs sm:text-sm font-bold text-amber-100">Artificial Preservatives</p>
+            <span className="text-xs text-[#D8C7B4]">Pure Mustard Oil &amp; Spices</span>
           </div>
         </div>
 

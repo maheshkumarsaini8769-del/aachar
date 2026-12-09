@@ -37,11 +37,11 @@ export const BestsellersSection = ({ onNavigate, onQuickView }) => {
               <Flame className="w-4 h-4 text-amber-600 fill-current" />
               <span>Customer Favorites • Household Essentials</span>
             </div>
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-brand-brown tracking-tight">
+            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-brand-brown tracking-tight">
               Bestselling Homemade Pickles
             </h2>
-            <p className="text-base sm:text-lg md:text-xl text-[#5A493F] mt-2 font-semibold">
-              Hand-picked, sun-cured, and loved by over 10,000+ households across India.
+            <p className="text-base sm:text-lg text-[#5A493F] mt-2 font-medium">
+              Hand-picked, sun-cured in small batches, and loved in homes across India.
             </p>
           </div>
 

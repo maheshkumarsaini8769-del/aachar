@@ -153,14 +153,14 @@
     <polygon points="266,150 268,145 273,144 269,141 270,136 266,139 262,136 263,141 259,144 264,145" />
   </g>
 
-  <!-- Bottom Arched Text: DESI SWAD • EST. 1994 • SIKAR -->
+  <!-- Bottom Arched Text: SIKAR • RAJASTHAN -->
   <text font-family="'Montserrat', 'Inter', sans-serif" 
         font-weight="800" 
         font-size="10" 
         fill="#78350F" 
         letter-spacing="2.5">
     <textPath href="#bottomTextArc" startOffset="50%" text-anchor="middle">
-      • DESI SWAD • EST. 1994 • SIKAR •
+      • SIKAR • RAJASTHAN •
     </textPath>
   </text>
 </svg>

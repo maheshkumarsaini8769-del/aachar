@@ -14,7 +14,6 @@ import { CartDrawer } from './components/common/CartDrawer';
 import { LocationModal } from './components/common/LocationModal';
 import { QuickViewModal } from './components/common/QuickViewModal';
 import { AuthModal } from './components/common/AuthModal';
-import { AiAssistantWidget } from './components/common/AiAssistantWidget';
 import { PageSkeletonLoader } from './components/common/SkeletonLoader';
 
 // Core Landing Page
@@ -356,9 +355,6 @@ export function App() {
                   onNavigate={navigateTo}
                 />
               )}
-
-              {/* Floating Fake AI Assistant Widget (Bottom Right) */}
-              <AiAssistantWidget onNavigate={navigateTo} />
             </div>
           </CartProvider>
         </WishlistProvider>

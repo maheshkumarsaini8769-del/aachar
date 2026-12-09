@@ -59,7 +59,7 @@ export const OurStoryPage = ({ onNavigate }) => {
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 py-4 my-2 border-y border-brand-border/60 text-center">
             <div className="p-4 bg-brand-cream rounded-2xl">
-              <span className="font-serif text-3xl font-extrabold text-brand-brown block">45+</span>
+              <span className="font-serif text-3xl font-bold text-brand-brown block">Sikar</span>
               <span className="text-xs text-brand-brownMuted mt-1 block">Rural Women Employed</span>
             </div>
             <div className="p-4 bg-brand-cream rounded-2xl">

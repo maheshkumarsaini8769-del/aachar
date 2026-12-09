@@ -19,7 +19,10 @@
     background-position: center top;
     background-attachment: scroll;
     color: #2D1810;
+    font-size: 16px;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   @media (min-width: 768px) {

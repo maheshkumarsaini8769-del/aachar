@@ -141,7 +141,7 @@ export const BrandLogo = ({
       >
         <img 
           src="/images/marusthali-logo.svg" 
-          alt="Marusthali Achar Est. 1994 Logo"
+          alt="Marusthali Achar Logo"
           className="w-full h-full object-contain filter drop-shadow-sm" 
         />
       </div>
@@ -175,20 +175,20 @@ export const BrandLogo = ({
       {/* Brand Typography */}
       <div className="flex flex-col">
         <div className="flex items-center gap-1.5 leading-none">
-          <span className="font-serif text-xl sm:text-2xl md:text-[25px] font-black tracking-tight text-[#1F110B] group-hover:text-[#B45309] transition-colors">
+          <span className="font-serif text-xl sm:text-2xl md:text-[26px] font-bold tracking-tight text-[#1F110B] group-hover:text-[#B45309] transition-colors">
             Marusthali
           </span>
-          <span className="font-serif text-xl sm:text-2xl md:text-[25px] font-black tracking-tight text-[#B45309]">
+          <span className="font-serif text-xl sm:text-2xl md:text-[26px] font-bold tracking-tight text-[#B45309]">
             Achar
           </span>
         </div>
-        <div className="flex items-center gap-1.5 mt-0.5">
-          <span className="text-[10px] sm:text-[11px] font-bold text-[#8C6542] tracking-wider uppercase">
-            Est. 1994 • Sikar
+        <div className="flex items-center gap-1.5 mt-1">
+          <span className="text-xs font-semibold text-[#6E5246] tracking-wide">
+            Sikar, Rajasthan
           </span>
           <span className="w-1 h-1 rounded-full bg-[#D97706] inline-block"></span>
-          <span className="text-[10px] sm:text-[11px] font-bold text-[#15803D] tracking-wide">
-            100% Desi
+          <span className="text-xs font-semibold text-[#15803D]">
+            Homemade Pickles
           </span>
         </div>
       </div>

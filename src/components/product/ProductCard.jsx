@@ -294,8 +294,8 @@ export const ProductCard = ({ product, onNavigate, onQuickView, activePriceRange
         </button>
 
         {/* Stamp Tag on Image */}
-        <div className="absolute bottom-4 left-2.5 pointer-events-none z-10 flex items-center gap-1 bg-[#1A0C06]/85 backdrop-blur-xs text-[#FBBF24] text-[9px] font-black px-2 py-0.5 rounded-full border border-amber-500/40 shadow-xs">
-          <span>🏺 100% Mustard Oil • Sun Aged</span>
+        <div className="absolute bottom-4 left-2.5 pointer-events-none z-10 flex items-center gap-1 bg-[#1A0C06]/85 backdrop-blur-xs text-[#FBBF24] text-xs font-semibold px-2.5 py-0.5 rounded-full border border-amber-500/40 shadow-xs">
+          <span>🏺 Mustard Oil • Sun Aged</span>
         </div>
 
         {/* Slide Indicator Dots */}
@@ -327,7 +327,7 @@ export const ProductCard = ({ product, onNavigate, onQuickView, activePriceRange
         {onQuickView && (
           <button
             onClick={(e) => { e.stopPropagation(); onQuickView(product); }}
-            className="absolute bottom-9 left-1/2 -translate-x-1/2 bg-white/95 hover:bg-white text-[#2D1810] text-[11px] sm:text-xs font-black py-1.5 px-3.5 rounded-full opacity-0 group-hover:opacity-100 transition-all duration-200 shadow-md flex items-center gap-1.5 border border-amber-400 z-10 whitespace-nowrap"
+            className="absolute bottom-9 left-1/2 -translate-x-1/2 bg-white/95 hover:bg-white text-[#2D1810] text-xs font-bold py-1.5 px-3.5 rounded-full opacity-0 group-hover:opacity-100 transition-all duration-200 shadow-md flex items-center gap-1.5 border border-amber-400 z-10 whitespace-nowrap"
           >
             <Eye className="w-3.5 h-3.5 text-[#1E5631]" /> Quick View
           </button>
@@ -346,21 +346,21 @@ export const ProductCard = ({ product, onNavigate, onQuickView, activePriceRange
       <div className="p-3 sm:p-4 flex-1 flex flex-col justify-between space-y-2.5">
         <div>
           {/* Origin Tag & Star Rating */}
-          <div className="flex items-center justify-between gap-1 text-[11px] mb-1">
-            <span className="font-black text-[#8C5E35] uppercase tracking-widest text-[9px] sm:text-[10px] truncate">
-              ✦ {product.categoryName || 'Sikar • Sun-Cured'} ✦
+          <div className="flex items-center justify-between gap-1 text-xs mb-1">
+            <span className="font-bold text-[#8C5E35] uppercase tracking-wider text-xs truncate">
+              {product.categoryName || 'Sikar • Sun-Cured'}
             </span>
-            <div className="flex items-center gap-1 text-amber-950 bg-amber-100/80 border border-amber-300/80 px-2 py-0.5 rounded-full font-black text-[10px] sm:text-[11px] shrink-0 shadow-2xs">
+            <div className="flex items-center gap-1 text-amber-950 bg-amber-100/80 border border-amber-300/80 px-2 py-0.5 rounded-full font-bold text-xs shrink-0 shadow-2xs">
               <Star className="w-3 h-3 text-amber-600 fill-current" />
               <span>{product.rating}</span>
-              <span className="text-[10px] text-[#8C5E35] font-bold">
+              <span className="text-xs text-[#8C5E35] font-medium">
                 ({product.reviewCount > 999 ? `${(product.reviewCount/1000).toFixed(1)}k` : product.reviewCount})
               </span>
             </div>
           </div>
 
           {/* Title */}
-          <h3 className="font-serif font-black text-sm sm:text-base lg:text-lg text-[#231209] group-hover:text-[#B45309] transition-colors line-clamp-1 leading-snug">
+          <h3 className="font-serif font-bold text-base sm:text-lg text-[#231209] group-hover:text-[#B45309] transition-colors line-clamp-1 leading-snug">
             {product.name}
           </h3>
         </div>
