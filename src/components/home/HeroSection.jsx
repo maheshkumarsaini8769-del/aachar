@@ -344,7 +344,7 @@ export const HeroSection = ({ onNavigate }) => {
                       loop
                       muted={isMuted}
                       playsInline
-                      preload="auto"
+                      preload="metadata"
                       className="w-full h-full object-cover object-center select-none group-hover:scale-[1.01] transition-transform duration-500"
                     />
                   ) : (
@@ -361,17 +361,18 @@ export const HeroSection = ({ onNavigate }) => {
               ))}
             </div>
 
-            {/* Ambient Video Player (Visible ONLY when isPlayingVideo is true) */}
-            <video
-              ref={videoRef}
-              src="/videos/hero-video2.mp4"
-              loop
-              muted={isMuted}
-              playsInline
-              className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 z-2 ${
-                isPlayingVideo ? 'opacity-90' : 'opacity-0 pointer-events-none'
-              }`}
-            />
+            {/* Ambient Video Player (Mounted ONLY when isPlayingVideo is true) */}
+            {isPlayingVideo && (
+              <video
+                ref={videoRef}
+                src="/videos/hero-video2.mp4"
+                autoPlay
+                loop
+                muted={isMuted}
+                playsInline
+                className="absolute inset-0 w-full h-full object-cover transition-opacity duration-700 z-2 opacity-90"
+              />
+            )}
           </div>
 
           {/* Top-Right Clickable Image Badge */}
@@ -549,7 +550,7 @@ export const HeroSection = ({ onNavigate }) => {
                       loop
                       muted={isMuted}
                       playsInline
-                      preload="auto"
+                      preload="metadata"
                       className="w-full h-full object-cover object-center select-none"
                     />
                   ) : (

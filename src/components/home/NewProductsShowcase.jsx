@@ -83,7 +83,7 @@ export const NewProductsShowcase = ({ onNavigate }) => {
         }}
       >
         <img
-          src="/images/products/marusthali-mango-jar-cutout.png"
+          src="/images/products/marusthali-mango-jar-cutout.webp"
           alt="Marusthali Rajasthani Mango Achar Jar"
           className="w-full h-auto drop-shadow-[0_20px_28px_rgba(45,24,16,0.28)] group-hover:scale-105 transition-transform duration-500"
           loading="lazy"
@@ -100,7 +100,7 @@ export const NewProductsShowcase = ({ onNavigate }) => {
         }}
       >
         <img
-          src="/images/products/marusthali-mango-jar-cutout.png"
+          src="/images/products/marusthali-mango-jar-cutout.webp"
           alt="Marusthali Rajasthani Mango Achar 500g"
           className="w-full h-auto drop-shadow-[0_24px_34px_rgba(45,24,16,0.34)] group-hover:scale-105 transition-transform duration-500"
           loading="lazy"
@@ -117,7 +117,7 @@ export const NewProductsShowcase = ({ onNavigate }) => {
         }}
       >
         <img
-          src="/images/products/marusthali-mango-jar-cutout.png"
+          src="/images/products/marusthali-mango-jar-cutout.webp"
           alt="Marusthali Achar Sun Dried Mango Pickle"
           className="w-full h-auto drop-shadow-[0_18px_24px_rgba(45,24,16,0.25)] group-hover:scale-105 transition-transform duration-500"
           loading="lazy"
