@@ -10,9 +10,7 @@ import {
   LayoutGrid,
   MoreHorizontal,
   Settings,
-  MapPin,
-  Sun,
-  Moon
+  MapPin
 } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
 import { useWishlist } from '../../context/WishlistContext';
@@ -21,7 +19,7 @@ import { useLocation } from '../../context/LocationContext';
 import { products } from '../../data/products';
 import { BrandLogo } from './BrandLogo';
 
-export const Header = ({ currentView, onNavigate, isDarkMode = false, toggleDarkMode }) => {
+export const Header = ({ currentView, onNavigate }) => {
   const { totalItemsCount, openCart } = useCart();
   const { wishlistCount } = useWishlist();
   const { isLoggedIn, openAuthModal } = useAuth();
@@ -365,25 +363,6 @@ export const Header = ({ currentView, onNavigate, isDarkMode = false, toggleDark
                   Cart
                 </span>
               </button>
-
-              {/* Theme Toggle (Bright / Dark) */}
-              {toggleDarkMode && (
-                <button
-                  onClick={toggleDarkMode}
-                  className="flex flex-col items-center group text-[#2D1810] hover:text-[#B45309] transition-colors cursor-pointer"
-                  title={isDarkMode ? "Switch to Bright Theme" : "Switch to Dark Mode"}
-                  aria-label="Toggle color theme"
-                >
-                  {isDarkMode ? (
-                    <Sun className="w-5 h-5 stroke-[1.9] text-amber-400 group-hover:scale-105 transition-transform" />
-                  ) : (
-                    <Moon className="w-5 h-5 stroke-[1.9] group-hover:scale-105 transition-transform" />
-                  )}
-                  <span className="text-xs font-medium text-[#4A3B32] group-hover:text-[#B45309] tracking-tight mt-0.5 transition-colors">
-                    {isDarkMode ? 'Light' : 'Dark'}
-                  </span>
-                </button>
-              )}
             </div>
 
             {/* Mobile Right Icons (Profile, Wishlist & Cart) */}
@@ -423,20 +402,6 @@ export const Header = ({ currentView, onNavigate, isDarkMode = false, toggleDark
                   </span>
                 )}
               </button>
-              {toggleDarkMode && (
-                <button
-                  onClick={toggleDarkMode}
-                  className="p-1.5 text-[#1F110B] hover:text-[#B45309] cursor-pointer"
-                  aria-label="Toggle color theme"
-                  title={isDarkMode ? "Switch to Bright Theme" : "Switch to Dark Mode"}
-                >
-                  {isDarkMode ? (
-                    <Sun className="w-5 h-5 stroke-[2] text-amber-400" />
-                  ) : (
-                    <Moon className="w-5 h-5 stroke-[2]" />
-                  )}
-                </button>
-              )}
             </div>
 
           </div>

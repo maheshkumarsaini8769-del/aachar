@@ -57,37 +57,6 @@ export function App() {
   const location = useLocation();
 
   const [quickViewProduct, setQuickViewProduct] = useState(null);
-  const [isDarkMode, setIsDarkMode] = useState(() => {
-    try {
-      const saved = localStorage.getItem('marusthali_theme');
-      if (saved === 'dark') return true;
-      if (saved === 'light') return false;
-      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    } catch {
-      return false;
-    }
-  });
-
-  useEffect(() => {
-    document.documentElement.classList.toggle('dark', isDarkMode);
-    try {
-      localStorage.setItem('marusthali_theme', isDarkMode ? 'dark' : 'light');
-    } catch {}
-  }, [isDarkMode]);
-
-  useEffect(() => {
-    if (!window.matchMedia) return;
-    const mq = window.matchMedia('(prefers-color-scheme: dark)');
-    const handleChange = (e) => {
-      if (!localStorage.getItem('marusthali_theme')) {
-        setIsDarkMode(e.matches);
-      }
-    };
-    mq.addEventListener?.('change', handleChange);
-    return () => mq.removeEventListener?.('change', handleChange);
-  }, []);
-
-  const toggleDarkMode = () => setIsDarkMode(prev => !prev);
   const [placedOrders, setPlacedOrders] = useState(() => {
     try {
       const saved = localStorage.getItem('marusthali_orders');
@@ -217,12 +186,7 @@ export function App() {
               <AnnouncementBar onNavigate={navigateTo} />
 
               {/* Main Sticky Header */}
-              <Header
-                currentView={currentView}
-                onNavigate={navigateTo}
-                isDarkMode={isDarkMode}
-                toggleDarkMode={toggleDarkMode}
-              />
+              <Header currentView={currentView} onNavigate={navigateTo} />
 
               {/* Main Page Content Body routed with real URLs */}
               <main className="flex-1">

@@ -322,14 +322,26 @@ export const HeroSection = ({ onNavigate }) => {
               className={`flex w-full h-full ${isSwiping ? 'transition-none' : 'transition-transform duration-600 ease-out'}`}
               style={{ transform: `translateX(calc(-${activeSlide * 100}% + ${dragOffset}px))` }}
             >
-              {slides.map((s) => (
+              {slides.map((s, idx) => (
                 <div key={s.id} className="w-full h-full shrink-0 relative overflow-hidden">
-                  <img
-                    src={s.bgImage}
-                    alt={s.title1}
-                    className="w-full h-full object-cover object-right lg:object-center select-none group-hover:scale-[1.01] transition-transform duration-500"
-                    draggable="false"
-                  />
+                  {idx === 0 ? (
+                    <video
+                      src="/videos/hero-bg.mp4"
+                      autoPlay
+                      loop
+                      muted={isMuted}
+                      playsInline
+                      poster={s.bgImage}
+                      className="w-full h-full object-cover object-center select-none group-hover:scale-[1.01] transition-transform duration-500"
+                    />
+                  ) : (
+                    <img
+                      src={s.bgImage}
+                      alt={s.title1}
+                      className="w-full h-full object-cover object-right lg:object-center select-none group-hover:scale-[1.01] transition-transform duration-500"
+                      draggable="false"
+                    />
+                  )}
                   {/* Subtle left-side warm gradient for effortless card contrast */}
                   <div className="absolute inset-0 bg-gradient-to-r from-black/30 via-transparent to-transparent pointer-events-none" />
                 </div>
@@ -514,14 +526,26 @@ export const HeroSection = ({ onNavigate }) => {
               className={`flex w-full h-full ${isSwiping ? 'transition-none' : 'transition-transform duration-500 ease-out'}`}
               style={{ transform: `translateX(calc(-${activeSlide * 100}% + ${dragOffset}px))` }}
             >
-              {slides.map((s) => (
+              {slides.map((s, idx) => (
                 <div key={s.id} className="w-full h-full shrink-0 relative overflow-hidden">
-                  <img
-                    src={s.bgImage}
-                    alt={s.title1}
-                    className="w-full h-full object-cover object-right select-none"
-                    draggable="false"
-                  />
+                  {idx === 0 ? (
+                    <video
+                      src="/videos/hero-bg.mp4"
+                      autoPlay
+                      loop
+                      muted={isMuted}
+                      playsInline
+                      poster={s.bgImage}
+                      className="w-full h-full object-cover object-center select-none"
+                    />
+                  ) : (
+                    <img
+                      src={s.bgImage}
+                      alt={s.title1}
+                      className="w-full h-full object-cover object-right select-none"
+                      draggable="false"
+                    />
+                  )}
                 </div>
               ))}
             </div>
