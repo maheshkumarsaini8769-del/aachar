@@ -65,11 +65,11 @@ export const CartPage = ({ onNavigate, onQuickView }) => {
   const upsellProducts = products.filter(p => !cartItems.some(i => i.productId === p.id)).slice(0, 4);
 
   return (
-    <div className="min-h-screen py-8 bg-white">
+    <div className="min-h-screen py-6 pb-28 bg-white">
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Breadcrumbs */}
-        <div className="flex items-center gap-1.5 text-xs text-brand-brownMuted mb-6 font-medium">
+        <div className="flex items-center gap-1.5 text-xs text-brand-brownMuted mb-5 font-medium">
           <button onClick={() => onNavigate('home')} className="hover:text-brand-green">
             Home
           </button>
@@ -78,15 +78,10 @@ export const CartPage = ({ onNavigate, onQuickView }) => {
         </div>
 
         {/* Header */}
-        <div className="flex items-center justify-between pb-6 border-b border-brand-border mb-8">
-          <div>
-            <h1 className="font-serif text-2xl sm:text-4xl font-extrabold text-brand-brown">
-              Your Cart <span className="text-lg font-sans font-normal text-brand-brownMuted">({cartItems.length} items)</span>
-            </h1>
-            <p className="text-xs text-brand-brownMuted mt-1">
-              Handcrafted, preservative-free Indian pickles prepared with pure mustard oil
-            </p>
-          </div>
+        <div className="flex items-center justify-between pb-4 border-b border-gray-200 mb-6">
+          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#1F110B]">
+            Your Cart <span className="text-base font-sans font-normal text-gray-500">({cartItems.length})</span>
+          </h1>
 
           {cartItems.length > 0 && (
             <button
@@ -315,7 +310,7 @@ export const CartPage = ({ onNavigate, onQuickView }) => {
                           value={couponCode}
                           onChange={(e) => setCouponCode(e.target.value)}
                           placeholder="Coupon code (e.g. DESI10)"
-                          className="w-full bg-brand-bg hover:bg-white focus:bg-white border border-brand-border focus:border-brand-yellow rounded-full pl-8.5 pr-20 py-2 text-xs font-bold uppercase text-brand-brown focus:outline-none focus:ring-1 focus:ring-brand-yellow/30 transition-all shadow-2xs"
+                          className="w-full bg-brand-bg hover:bg-white focus:bg-white border border-brand-border focus:border-brand-yellow rounded-full pl-9 pr-20 py-2 text-xs font-bold uppercase text-brand-brown focus:outline-none focus:ring-1 focus:ring-brand-yellow/30 transition-all shadow-2xs"
                         />
                         <button
                           type="submit"
@@ -380,19 +375,14 @@ export const CartPage = ({ onNavigate, onQuickView }) => {
                   </div>
                 </div>
 
-                {/* Proceed to Checkout CTA (Mustard Yellow matching reference) */}
+                {/* Proceed to Checkout CTA */}
                 <button
                   onClick={handleProceedCheckout}
-                  className="w-full bg-brand-yellow hover:bg-brand-yellowHover text-brand-brown py-4 rounded-full font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 shadow-sm transition-all transform hover:-translate-y-0.5"
+                  className="w-full bg-brand-yellow hover:bg-brand-yellowHover text-brand-brown py-3.5 rounded-full font-extrabold text-sm flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer"
                 >
                   <span>Proceed to Checkout</span>
-                  <ArrowRight className="w-5 h-5" />
+                  <ArrowRight className="w-4 h-4" />
                 </button>
-
-                <div className="text-[11px] text-center text-brand-brownMuted flex items-center justify-center gap-1.5 pt-1">
-                  <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                  <span>100% Secure Checkout • Cash on Delivery Available</span>
-                </div>
 
               </div>
 

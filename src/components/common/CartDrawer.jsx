@@ -161,7 +161,7 @@ export const CartDrawer = ({ onNavigate }) => {
                 <img 
                   src={item.image} 
                   alt={item.name} 
-                  className="w-18 h-18 sm:w-20 sm:h-20 object-cover rounded-lg border border-gray-200 bg-gray-50 shrink-0" 
+                  className="w-16 h-16 sm:w-20 sm:h-20 object-cover rounded-lg border border-gray-200 bg-gray-50 shrink-0" 
                 />
 
                 {/* Info */}
@@ -312,7 +312,7 @@ export const CartDrawer = ({ onNavigate }) => {
                       value={couponInput}
                       onChange={(e) => setCouponInput(e.target.value)}
                       placeholder="Coupon code (e.g. DESI10)"
-                      className="w-full bg-gray-50 hover:bg-white focus:bg-white border border-gray-200 focus:border-[#1F110B] rounded-full pl-8.5 pr-20 py-1.5 text-xs text-[#1F110B] uppercase font-bold tracking-wider placeholder:normal-case placeholder:font-normal placeholder:tracking-normal placeholder:text-gray-400 focus:outline-none transition-all"
+                      className="w-full bg-gray-50 hover:bg-white focus:bg-white border border-gray-200 focus:border-[#1F110B] rounded-full pl-9 pr-20 py-1.5 text-xs text-[#1F110B] uppercase font-bold tracking-wider placeholder:normal-case placeholder:font-normal placeholder:tracking-normal placeholder:text-gray-400 focus:outline-none transition-all"
                     />
                     <button
                       type="submit"

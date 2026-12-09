@@ -88,9 +88,9 @@ export const ProductFilters = ({
 
         {/* Custom Min & Max Price Number Inputs */}
         <div className="grid grid-cols-2 gap-2 pt-1">
-          <div className="bg-[#FAF7F2] border border-[#E5D9C5] rounded-xl px-2.5 py-1.5">
-            <label className="block text-[9px] font-extrabold uppercase tracking-wider text-brand-brownMuted">
-              Min Price (₹)
+          <div className="bg-gray-50 border border-gray-200 rounded-xl px-2.5 py-1.5">
+            <label className="block text-[10px] font-semibold text-gray-500">
+              Min (₹)
             </label>
             <input
               type="number"
@@ -99,12 +99,12 @@ export const ProductFilters = ({
               step="50"
               value={minPrice}
               onChange={(e) => handleMinChange(e.target.value)}
-              className="w-full bg-transparent text-xs font-black text-brand-brown focus:outline-none mt-0.5"
+              className="w-full bg-transparent text-xs font-bold text-[#1F110B] focus:outline-none mt-0.5"
             />
           </div>
-          <div className="bg-[#FAF7F2] border border-[#E5D9C5] rounded-xl px-2.5 py-1.5">
-            <label className="block text-[9px] font-extrabold uppercase tracking-wider text-brand-brownMuted">
-              Max Price (₹)
+          <div className="bg-gray-50 border border-gray-200 rounded-xl px-2.5 py-1.5">
+            <label className="block text-[10px] font-semibold text-gray-500">
+              Max (₹)
             </label>
             <input
               type="number"
@@ -113,7 +113,7 @@ export const ProductFilters = ({
               step="50"
               value={maxPrice}
               onChange={(e) => handleMaxChange(e.target.value)}
-              className="w-full bg-transparent text-xs font-black text-brand-brown focus:outline-none mt-0.5"
+              className="w-full bg-transparent text-xs font-bold text-[#1F110B] focus:outline-none mt-0.5"
             />
           </div>
         </div>
@@ -121,8 +121,8 @@ export const ProductFilters = ({
         {/* Dual Sliders for Min & Max Adjustment */}
         <div className="space-y-2 pt-1">
           <div className="space-y-1">
-            <div className="flex justify-between text-[10px] font-bold text-brand-brownMuted">
-              <span>From (Min): ₹{minPrice}</span>
+            <div className="flex justify-between text-[10px] font-medium text-gray-500">
+              <span>Min: ₹{minPrice}</span>
             </div>
             <input
               type="range"
@@ -131,12 +131,12 @@ export const ProductFilters = ({
               step="50"
               value={minPrice}
               onChange={(e) => handleMinChange(e.target.value)}
-              className="w-full accent-brand-green cursor-pointer h-1.5 bg-brand-cream rounded-lg"
+              className="w-full accent-brand-green cursor-pointer h-1.5 bg-gray-200 rounded-lg"
             />
           </div>
           <div className="space-y-1">
-            <div className="flex justify-between text-[10px] font-bold text-brand-brownMuted">
-              <span>To (Max): ₹{maxPrice}</span>
+            <div className="flex justify-between text-[10px] font-medium text-gray-500">
+              <span>Max: ₹{maxPrice}</span>
             </div>
             <input
               type="range"
@@ -145,35 +145,33 @@ export const ProductFilters = ({
               step="50"
               value={maxPrice}
               onChange={(e) => handleMaxChange(e.target.value)}
-              className="w-full accent-brand-green cursor-pointer h-1.5 bg-brand-cream rounded-lg"
+              className="w-full accent-brand-green cursor-pointer h-1.5 bg-gray-200 rounded-lg"
             />
           </div>
         </div>
       </div>
 
-      {/* Achar Type (Categories) */}
-      <div className="space-y-2.5 pt-4 border-t border-brand-border/60">
-        <h4 className="font-bold text-xs text-brand-brown uppercase tracking-wider">
-          Achar Type
+      {/* Category */}
+      <div className="space-y-2.5 pt-4 border-t border-gray-100">
+        <h4 className="font-bold text-xs text-[#1F110B] uppercase tracking-wider">
+          Category
         </h4>
         <div className="space-y-2">
           {availableCats.map(cat => (
             <label
               key={cat.id}
-              className="flex items-center justify-between text-xs text-brand-brown cursor-pointer hover:text-brand-green group"
+              className="flex items-center justify-between text-xs text-[#1F110B] cursor-pointer hover:text-brand-green group"
             >
               <div className="flex items-center gap-2">
                 <input
                   type="checkbox"
                   checked={selectedCategories.includes(cat.id)}
                   onChange={() => handleCatToggle(cat.id)}
-                  className="rounded border-brand-border text-brand-green focus:ring-brand-green w-3.5 h-3.5"
+                  className="rounded border-gray-300 text-brand-green focus:ring-brand-green w-3.5 h-3.5"
                 />
-                <span className="group-hover:font-semibold transition-all">
-                  {cat.name}
-                </span>
+                <span>{cat.name}</span>
               </div>
-              <span className="text-[10px] text-brand-brownMuted">
+              <span className="text-[10px] text-gray-400">
                 ({cat.count})
               </span>
             </label>
@@ -182,21 +180,21 @@ export const ProductFilters = ({
       </div>
 
       {/* Pack Size */}
-      <div className="space-y-2.5 pt-4 border-t border-brand-border/60">
-        <h4 className="font-bold text-xs text-brand-brown uppercase tracking-wider">
+      <div className="space-y-2.5 pt-4 border-t border-gray-100">
+        <h4 className="font-bold text-xs text-[#1F110B] uppercase tracking-wider">
           Pack Size
         </h4>
         <div className="space-y-2">
           {['250 g','500 g','1 kg'].map(size => (
             <label
               key={size}
-              className="flex items-center gap-2 text-xs text-brand-brown cursor-pointer hover:text-brand-green"
+              className="flex items-center gap-2 text-xs text-[#1F110B] cursor-pointer hover:text-brand-green"
             >
               <input
                 type="checkbox"
                 checked={selectedSizes.includes(size)}
                 onChange={() => handleSizeToggle(size)}
-                className="rounded border-brand-border text-brand-green focus:ring-brand-green w-3.5 h-3.5"
+                className="rounded border-gray-300 text-brand-green focus:ring-brand-green w-3.5 h-3.5"
               />
               <span>{size}</span>
             </label>
@@ -205,56 +203,25 @@ export const ProductFilters = ({
       </div>
 
       {/* Spice Level */}
-      <div className="space-y-2.5 pt-4 border-t border-brand-border/60">
-        <h4 className="font-bold text-xs text-brand-brown uppercase tracking-wider">
+      <div className="space-y-2.5 pt-4 border-t border-gray-100">
+        <h4 className="font-bold text-xs text-[#1F110B] uppercase tracking-wider">
           Spice Level
         </h4>
         <div className="space-y-2">
-          {[
-            { level:'Mild', emoji:''},
-            { level:'Medium', emoji:''},
-            { level:'Spicy', emoji:''}
-          ].map(({ level, emoji }) => (
+          {['Mild', 'Medium', 'Spicy'].map((level) => (
             <label
               key={level}
-              className="flex items-center gap-2 text-xs text-brand-brown cursor-pointer hover:text-brand-green"
+              className="flex items-center gap-2 text-xs text-[#1F110B] cursor-pointer hover:text-brand-green"
             >
               <input
                 type="checkbox"
                 checked={selectedSpices.includes(level)}
                 onChange={() => handleSpiceToggle(level)}
-                className="rounded border-brand-border text-brand-green focus:ring-brand-green w-3.5 h-3.5"
+                className="rounded border-gray-300 text-brand-green focus:ring-brand-green w-3.5 h-3.5"
               />
-              <span>{emoji} {level}</span>
+              <span>{level}</span>
             </label>
           ))}
-        </div>
-      </div>
-
-      {/* Availability */}
-      <div className="space-y-2.5 pt-4 border-t border-brand-border/60">
-        <h4 className="font-bold text-xs text-brand-brown uppercase tracking-wider">
-          Availability
-        </h4>
-        <div className="space-y-2 text-xs">
-          <label className="flex items-center justify-between text-brand-brown cursor-pointer">
-            <div className="flex items-center gap-2">
-              <input
-                type="checkbox"
-                checked={selectedAvailability.includes('in-stock')}
-                onChange={() => {
-                  if (selectedAvailability.includes('in-stock')) {
-                    setSelectedAvailability(selectedAvailability.filter(a => a !=='in-stock'));
-                  } else {
-                    setSelectedAvailability([...selectedAvailability,'in-stock']);
-                  }
-                }}
-                className="rounded border-brand-border text-brand-green focus:ring-brand-green w-3.5 h-3.5"
-              />
-              <span>In Stock</span>
-            </div>
-            <span className="text-[10px] text-brand-brownMuted">({products.filter(p => p.inStock).length})</span>
-          </label>
         </div>
       </div>
 

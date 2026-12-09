@@ -955,9 +955,8 @@ export const AccountPage = ({ initialTab ='menu', initialOrderId = null, onNavig
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-extrabold text-[#2D1810] mb-1.5 flex items-center justify-between">
-                      <span>Mobile Number</span>
-                      <span className="text-[10px] font-semibold text-emerald-700">Verified Login</span>
+                    <label className="block text-xs font-extrabold text-[#2D1810] mb-1.5">
+                      Mobile Number
                     </label>
                     <input
                       type="tel"

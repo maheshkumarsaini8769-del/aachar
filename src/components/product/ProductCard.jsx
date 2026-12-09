@@ -1,11 +1,13 @@
 import React, { useState, useEffect, useRef, useMemo } from'react';
-import { Heart, Star, ShoppingBag, Eye, Check, ChevronLeft, ChevronRight, Leaf, Flame } from'lucide-react';
+import { Heart, Star, ShoppingBag, Eye, Check, ChevronLeft, ChevronRight, Leaf, Flame, ArrowRight } from'lucide-react';
 import { useCart } from'../../context/CartContext';
 import { useWishlist } from'../../context/WishlistContext';
+import { useAuth } from'../../context/AuthContext';
 
 export const ProductCard = ({ product, onNavigate, onQuickView, activePriceRange }) => {
   const { addToCart } = useCart();
   const { isInWishlist, toggleWishlist } = useWishlist();
+  const { isLoggedIn, openAuthModal } = useAuth();
 
   const [selectedSize, setSelectedSize] = useState(() => {
     return product.packSizes && product.packSizes.length > 0 
@@ -162,6 +164,19 @@ export const ProductCard = ({ product, onNavigate, onQuickView, activePriceRange
     addToCart(product, selectedSize, 1, `Spice: ${spiceText}`);
     setAddedAnim(true);
     setTimeout(() => setAddedAnim(false), 1200);
+  };
+
+  const handleBuyNow = (e) => {
+    e.stopPropagation();
+    const spiceText = selectedSpice ==='Low'?'Mild': selectedSpice;
+    addToCart(product, selectedSize, 1, `Spice: ${spiceText}`);
+    if (!isLoggedIn) {
+      openAuthModal(() => {
+        onNavigate('checkout');
+      });
+    } else {
+      onNavigate('checkout');
+    }
   };
 
   const handleWishlist = (e) => {
@@ -392,26 +407,36 @@ export const ProductCard = ({ product, onNavigate, onQuickView, activePriceRange
             )}
           </div>
 
-          <button
-            onClick={handleAddToCart}
-            className={`w-full py-2.5 px-3 rounded-xl font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer ${
-              addedAnim
-                ?'bg-[#174326] text-white'
-                :'bg-[#1E5631] hover:bg-[#174326] text-white'
-            }`}
-          >
-            {addedAnim ? (
-              <>
-                <Check className="w-4 h-4 text-white" />
-                <span>Added to Cart</span>
-              </>
-            ) : (
-              <>
-                <ShoppingBag className="w-4 h-4 text-[#F5A623]" />
-                <span>Add to Cart</span>
-              </>
-            )}
-          </button>
+          <div className="grid grid-cols-2 gap-1.5">
+            <button
+              onClick={handleAddToCart}
+              className={`py-2 px-2 rounded-xl font-semibold text-[11px] sm:text-xs flex items-center justify-center gap-1 transition-colors cursor-pointer ${
+                addedAnim
+                  ?'bg-[#174326] text-white'
+                  :'bg-[#1E5631] hover:bg-[#174326] text-white'
+              }`}
+            >
+              {addedAnim ? (
+                <>
+                  <Check className="w-3.5 h-3.5 text-white shrink-0" />
+                  <span className="truncate">Added</span>
+                </>
+              ) : (
+                <>
+                  <ShoppingBag className="w-3.5 h-3.5 text-[#F5A623] shrink-0" />
+                  <span className="truncate">Add</span>
+                </>
+              )}
+            </button>
+
+            <button
+              onClick={handleBuyNow}
+              className="py-2 px-2 rounded-xl font-bold text-[11px] sm:text-xs bg-[#F5A623] hover:bg-[#E09415] text-[#1F110B] flex items-center justify-center gap-1 transition-colors cursor-pointer"
+            >
+              <span className="truncate">Buy Now</span>
+              <ArrowRight className="w-3 h-3 shrink-0" />
+            </button>
+          </div>
         </div>
       </div>
     </div>
