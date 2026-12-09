@@ -520,7 +520,7 @@ export const AuthProvider = ({ children }) => {
 
   const updateProfile = (updatedFields) => {
     setCurrentUser(prev => {
-      const nextUser = prev ? { ...prev, ...updatedFields } : {
+      const nextUser = prev ? { ...prev, ...updatedFields, phone: prev.phone || updatedFields.phone } : {
         name:'Mahesh Saini',
         phone:'9876543210',
         email:'mahesh.saini@example.com',

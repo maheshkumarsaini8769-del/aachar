@@ -213,7 +213,8 @@ export const AccountPage = ({ initialTab ='menu', initialOrderId = null, onNavig
 
   const handleSaveProfile = (e) => {
     e.preventDefault();
-    updateProfile(profileForm);
+    const { phone: _ignoredPhone, ...editableFields } = profileForm;
+    updateProfile(editableFields);
     setIsEditingProfile(false);
     setProfileSavedMsg(true);
     setTimeout(() => setProfileSavedMsg(false), 3000);
@@ -954,13 +955,16 @@ export const AccountPage = ({ initialTab ='menu', initialOrderId = null, onNavig
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-extrabold text-[#2D1810] mb-1.5">Mobile Number (WhatsApp)</label>
+                    <label className="block text-xs font-extrabold text-[#2D1810] mb-1.5 flex items-center justify-between">
+                      <span>Mobile Number</span>
+                      <span className="text-[10px] font-semibold text-emerald-700">Verified Login</span>
+                    </label>
                     <input
                       type="tel"
-                      disabled={!isEditingProfile}
+                      disabled
+                      readOnly
                       value={profileForm.phone}
-                      onChange={(e) => setProfileForm({ ...profileForm, phone: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-[#D5C7B8] text-sm font-bold text-[#1F110B] disabled:bg-gray-50"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-[#D5C7B8] text-sm font-bold text-gray-500 bg-gray-100 cursor-not-allowed"
                     />
                   </div>
                   <div>

@@ -637,18 +637,6 @@ export const CheckoutPage = ({ onNavigate, onOrderPlaced }) => {
                   </div>
                 </div>
 
-                {/* Live Pincode Location */}
-                {pinCheckInfo && pinCheckInfo.valid && (
-                  <div className="p-2.5 rounded-xl bg-gray-50 border border-gray-200 flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <span className="font-medium text-[#1F110B]">
-                      {pinCheckInfo.area ? `${pinCheckInfo.area}, ` :''}{pinCheckInfo.city}, {pinCheckInfo.state}
-                    </span>
-                    <span className="font-semibold text-[#15803D] text-[11px]">
-                      Delivery by {pinCheckInfo.expectedDate}
-                    </span>
-                  </div>
-                )}
-
                 <div className="text-xs">
                   <label className="block font-semibold text-[#1F110B] mb-1">Address *</label>
                   <textarea
@@ -941,16 +929,6 @@ export const CheckoutPage = ({ onNavigate, onOrderPlaced }) => {
                   <span>Total Payable</span>
                   <span className="text-brand-green font-black">₹{orderTotal}</span>
                 </div>
-              </div>
-
-              <div className="p-3 bg-brand-cream/60 rounded-xl text-[11px] text-brand-brownMuted leading-relaxed border border-brand-border">
-                 <strong>Shipping To:</strong> {addressForm.fullName}, {addressForm.city} ({addressForm.pincode})
-              </div>
-
-              {/* Auto-Track reassurance notice */}
-              <div className="p-2.5 bg-amber-50/80 rounded-xl text-[10px] text-amber-900 border border-amber-200 flex items-center gap-2">
-                <Sparkles className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-                <span>Your order will be available for instant live tracking immediately after placing!</span>
               </div>
 
             </div>
