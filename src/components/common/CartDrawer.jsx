@@ -13,12 +13,14 @@ import {
 } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
 import { useAuth } from '../../context/AuthContext';
+import { products } from '../../data/products';
 
 export const CartDrawer = ({ onNavigate }) => {
   const { 
     isCartOpen, 
     closeCart, 
     cartItems, 
+    addToCart,
     updateQuantity, 
     removeFromCart, 
     subtotal, 
@@ -259,26 +261,59 @@ export const CartDrawer = ({ onNavigate }) => {
                     Remove
                   </button>
                 </div>
-              ) : pendingCoupon ? (
-                <div className="flex items-center justify-between px-3 py-1.5 bg-amber-50/95 border border-amber-300/80 rounded-full text-xs shadow-2xs">
-                  <div className="flex items-center gap-1.5 text-amber-950 font-semibold truncate">
-                    <Tag className="w-3.5 h-3.5 text-[#B45309] shrink-0" />
-                    <span className="font-mono font-black text-amber-950 text-[11px] bg-amber-200/70 px-1.5 py-0.2 rounded">
-                      {pendingCoupon.code}
-                    </span>
-                    <span className="text-[11px] truncate text-[#78350F]">
-                      Add ₹{pendingCoupon.minOrder - subtotal} more to auto-apply!
-                    </span>
+              ) : pendingCoupon ? (() => {
+                const amountNeeded = Math.max(0, pendingCoupon.minOrder - subtotal);
+                const inCartIds = new Set(cartItems.map(i => i.productId));
+                const candidates = products.filter(p => !inCartIds.has(p.id) && p.packSizes?.length);
+                const pool = candidates.length > 0 ? candidates : products.filter(p => p.packSizes?.length);
+                let bestMatch = null;
+                for (const p of pool) {
+                  const sorted = [...p.packSizes].sort((a, b) => a.price - b.price);
+                  const pack = sorted.find(s => s.price >= amountNeeded) || sorted[sorted.length - 1];
+                  if (pack && (!bestMatch || (pack.price >= amountNeeded && pack.price < bestMatch.pack.price))) {
+                    bestMatch = { product: p, pack };
+                  }
+                }
+                return (
+                  <div className="p-2.5 bg-amber-50/95 border border-amber-300/80 rounded-xl text-xs space-y-2 shadow-2xs">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-1.5 text-amber-950 font-semibold min-w-0">
+                        <Tag className="w-3.5 h-3.5 text-[#B45309] shrink-0" />
+                        <span className="font-mono font-bold text-amber-950 bg-amber-200/70 px-1.5 py-0.5 rounded shrink-0">
+                          {pendingCoupon.code}
+                        </span>
+                        <span className="text-[#78350F] truncate">
+                          Add ₹{amountNeeded} more to unlock!
+                        </span>
+                      </div>
+                      <button 
+                        type="button"
+                        onClick={removeCoupon}
+                        className="text-stone-500 hover:text-red-700 font-semibold shrink-0 cursor-pointer hover:underline"
+                      >
+                        Cancel
+                      </button>
+                    </div>
+                    {bestMatch && (
+                      <div className="flex items-center justify-between gap-2 bg-white px-2.5 py-1.5 rounded-lg border border-amber-200">
+                        <div className="min-w-0">
+                          <p className="text-xs font-semibold text-[#1F110B] truncate">
+                            {bestMatch.product.name} ({bestMatch.pack.size})
+                          </p>
+                          <p className="text-xs text-[#6E5246]">₹{bestMatch.pack.price}</p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => addToCart(bestMatch.product, bestMatch.pack.size, 1)}
+                          className="px-2.5 py-1 bg-[#2D1810] hover:bg-[#B45309] text-white rounded-lg text-xs font-semibold shrink-0 cursor-pointer transition-colors"
+                        >
+                          + Add ₹{bestMatch.pack.price}
+                        </button>
+                      </div>
+                    )}
                   </div>
-                  <button 
-                    type="button"
-                    onClick={removeCoupon}
-                    className="text-stone-500 hover:text-red-700 font-bold text-[11px] ml-2 shrink-0 cursor-pointer hover:underline"
-                  >
-                    Cancel
-                  </button>
-                </div>
-              ) : (
+                );
+              })() : (
                 <>
                   <form onSubmit={handleApplyCoupon} className="relative flex items-center">
                     <Tag className="w-3.5 h-3.5 text-[#8C6542] absolute left-3 pointer-events-none" />

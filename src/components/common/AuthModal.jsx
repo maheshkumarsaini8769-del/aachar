@@ -1,397 +1,312 @@
 import React, { useState } from 'react';
-import { X, Lock, Phone, User, MapPin, CheckCircle, ShieldCheck, ArrowRight, Sparkles, RefreshCw } from 'lucide-react';
+import { X, ArrowRight, ArrowLeft, ShieldCheck, CheckCircle2 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 
 export const AuthModal = () => {
-  const { isAuthModalOpen, closeAuthModal, login, register } = useAuth();
+  const { isAuthModalOpen, closeAuthModal, login, register, checkUserByPhone } = useAuth();
 
-  const [mode, setMode] = useState('login'); // 'login' or 'register'
-  const [step, setStep] = useState('phone'); // 'phone' or 'otp' for login
-  
-  // Login State
-  const [phone, setPhone] = useState('9876543210');
+  // Steps: 'phone' -> 'otp' -> (if new user) 'register_details'
+  const [step, setStep] = useState('phone');
+  const [phone, setPhone] = useState('');
   const [otp, setOtp] = useState('');
-  const [otpSent, setOtpSent] = useState(false);
+  const [isChecking, setIsChecking] = useState(false);
+  const [existingUser, setExistingUser] = useState(null);
   const [errorMsg, setErrorMsg] = useState('');
 
-  // Register State
-  const [regStep, setRegStep] = useState('details'); // 'details' or 'otp'
-  const [regOtp, setRegOtp] = useState('');
-  const [regForm, setRegForm] = useState({
-    name: 'Mahesh Saini',
-    phone: '9876543210',
-    email: 'mahesh.saini@example.com',
-    pincode: '332001',
-    city: 'Sikar',
-    state: 'Rajasthan',
-    addressLine: 'H. No. 125, Ward No. 5, Near Old Bus Stand'
+  const [profileForm, setProfileForm] = useState({
+    name: '',
+    email: '',
+    pincode: '',
+    city: '',
+    addressLine: ''
   });
 
   if (!isAuthModalOpen) return null;
 
-  // Login Handlers
-  const handleSendOtp = (e) => {
-    e.preventDefault();
-    if (!phone || phone.length < 10) {
-      setErrorMsg('Please enter a valid 10-digit mobile number');
-      return;
-    }
+  const resetModal = () => {
+    setStep('phone');
+    setPhone('');
+    setOtp('');
+    setExistingUser(null);
     setErrorMsg('');
-    setOtpSent(true);
-    setStep('otp');
-    setOtp('1234'); // Auto-fill demo OTP for convenience
+    setProfileForm({ name: '', email: '', pincode: '', city: '', addressLine: '' });
   };
 
+  const handleClose = () => {
+    resetModal();
+    closeAuthModal();
+  };
+
+  // Step 1: Check if phone is already registered, then move to OTP
+  const handlePhoneContinue = async (e) => {
+    e.preventDefault();
+    const cleanPhone = phone.replace(/\D/g, '');
+    if (cleanPhone.length !== 10) {
+      setErrorMsg('Please enter a valid 10-digit mobile number.');
+      return;
+    }
+
+    setErrorMsg('');
+    setIsChecking(true);
+    try {
+      const result = await checkUserByPhone(cleanPhone);
+      setExistingUser(result?.exists ? (result.user || { phone: cleanPhone }) : null);
+      setStep('otp');
+    } catch {
+      setExistingUser(null);
+      setStep('otp');
+    } finally {
+      setIsChecking(false);
+    }
+  };
+
+  // Step 2: Verify OTP -> If existing user, login directly; if new user, go to profile completion
   const handleVerifyOtp = (e) => {
     e.preventDefault();
-    if (otp !== '1234' && otp.length < 4) {
-      setErrorMsg('Invalid OTP. Use demo OTP: 1234');
+    const cleanOtp = otp.replace(/\D/g, '');
+    if (cleanOtp.length < 4) {
+      setErrorMsg('Please enter the 4-digit OTP sent to your mobile.');
       return;
     }
+
     setErrorMsg('');
-    login(phone, 'Mahesh Saini');
+    const cleanPhone = phone.replace(/\D/g, '');
+
+    if (existingUser) {
+      login(cleanPhone, existingUser.name);
+      resetModal();
+    } else {
+      // Not registered yet -> proceed directly to registration details
+      setStep('register_details');
+    }
   };
 
-  // Register Handlers (Now with OTP Verification)
-  const handleRegisterDetailsSubmit = (e) => {
+  // Step 3 (New User Only): Save details and complete registration
+  const handleCompleteRegistration = (e) => {
     e.preventDefault();
-    if (!regForm.name || !regForm.phone || !regForm.pincode || !regForm.addressLine) {
-      setErrorMsg('Please fill all required registration fields');
+    if (!profileForm.name.trim()) {
+      setErrorMsg('Please enter your full name.');
       return;
     }
-    if (regForm.phone.replace(/\D/g, '').length < 10) {
-      setErrorMsg('Please enter a valid 10-digit mobile number');
-      return;
-    }
-    setErrorMsg('');
-    setRegOtp('1234'); // Pre-fill demo OTP for convenience
-    setRegStep('otp');
-  };
 
-  const handleRegisterOtpSubmit = (e) => {
-    e.preventDefault();
-    if (regOtp !== '1234' && regOtp.length < 4) {
-      setErrorMsg('Invalid OTP. Use demo OTP: 1234');
-      return;
-    }
     setErrorMsg('');
-    register(regForm);
-  };
-
-  const handleQuickDemoLogin = () => {
-    login('9876543210', 'Mahesh Saini');
+    const cleanPhone = phone.replace(/\D/g, '');
+    register({
+      phone: cleanPhone,
+      name: profileForm.name.trim(),
+      email: profileForm.email.trim(),
+      pincode: profileForm.pincode.trim(),
+      city: profileForm.city.trim(),
+      addressLine: profileForm.addressLine.trim()
+    });
+    resetModal();
   };
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       {/* Backdrop */}
-      <div 
-        onClick={closeAuthModal} 
-        className="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity" 
+      <div
+        onClick={handleClose}
+        className="fixed inset-0 bg-black/50 backdrop-blur-[2px] transition-opacity"
       />
 
-      {/* Modal Card */}
-      <div className="relative w-full max-w-md max-h-[90vh] overflow-y-auto bg-white rounded-3xl shadow-2xl border border-brand-border z-10 animate-scale-up">
+      {/* Clean Modern Modal Card */}
+      <div className="relative w-full max-w-md bg-white rounded-2xl shadow-2xl border border-[#E5D9C5] z-10 overflow-hidden animate-fade-in">
         
-        {/* Header Strip with Heritage Branding */}
-        <div className="bg-[#2D1810] text-white p-6 relative">
+        {/* Top Bar */}
+        <div className="px-6 pt-6 pb-4 border-b border-[#EFE7DA] flex items-start justify-between">
+          <div>
+            <span className="text-xs font-semibold text-[#B45309] uppercase tracking-wider">
+              Marusthali Achar
+            </span>
+            <h3 className="font-serif text-2xl font-bold text-[#1F110B] mt-1">
+              {step === 'phone' && 'Sign In'}
+              {step === 'otp' && 'Verify OTP'}
+              {step === 'register_details' && 'Complete Your Profile'}
+            </h3>
+            <p className="text-sm text-[#6E5246] mt-1">
+              {step === 'phone' && 'Enter your mobile number to continue.'}
+              {step === 'otp' && `Enter the 4-digit code sent to +91 ${phone}`}
+              {step === 'register_details' && 'Looks like you are new here. Add your details to finish.'}
+            </p>
+          </div>
+
           <button
-            onClick={closeAuthModal}
-            className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white/80 hover:text-white transition-colors"
+            type="button"
+            onClick={handleClose}
+            className="w-8 h-8 rounded-full hover:bg-[#FAF6EE] flex items-center justify-center text-[#6E5246] hover:text-[#1F110B] transition-colors cursor-pointer"
+            aria-label="Close"
           >
             <X className="w-5 h-5" />
           </button>
-
-          <div className="flex items-center gap-2 mb-2">
-            <div className="w-8 h-8 rounded-full bg-brand-green flex items-center justify-center text-white font-bold text-sm">
-              🌿
-            </div>
-            <span className="font-serif font-bold text-lg text-amber-200">Marusthali Achar Account</span>
-          </div>
-
-          <h3 className="font-serif text-2xl font-black text-white">
-            {mode === 'login' 
-              ? (step === 'phone' ? 'Login with Mobile OTP' : 'Verify Mobile OTP') 
-              : (regStep === 'details' ? 'New Customer Registration' : 'Verify Registration OTP')}
-          </h3>
-
-          <p className="text-xs text-[#E5D7C3] mt-1">
-            Sign in to track orders live and manage your saved delivery addresses.
-          </p>
         </div>
 
-        {/* Benefit Highlight Banner */}
-        <div className="bg-amber-50 px-5 py-2.5 border-b border-amber-200 flex items-center gap-2 text-xs text-amber-900 font-medium">
-          <Sparkles className="w-4 h-4 text-amber-600 shrink-0" />
-          <span>Sign in to access <strong>Live Order Tracking</strong> automatically without needing an Order ID!</span>
-        </div>
-
-        {/* Tab Switcher */}
-        <div className="flex border-b border-brand-border bg-brand-bg/50">
-          <button
-            onClick={() => { setMode('login'); setStep('phone'); setErrorMsg(''); }}
-            className={`flex-1 py-3 text-xs font-bold text-center border-b-2 transition-all ${
-              mode === 'login'
-                ? 'border-brand-yellow text-brand-brown font-extrabold bg-white'
-                : 'border-transparent text-brand-brownMuted hover:text-brand-brown'
-            }`}
-          >
-            Quick Mobile Login
-          </button>
-          <button
-            onClick={() => { setMode('register'); setRegStep('details'); setErrorMsg(''); }}
-            className={`flex-1 py-3 text-xs font-bold text-center border-b-2 transition-all ${
-              mode === 'register'
-                ? 'border-brand-yellow text-brand-brown font-extrabold bg-white'
-                : 'border-transparent text-brand-brownMuted hover:text-brand-brown'
-            }`}
-          >
-            Register (New User)
-          </button>
-        </div>
-
-        {/* Body Content */}
-        <div className="p-6">
+        {/* Form Body */}
+        <div className="p-6 space-y-4">
           {errorMsg && (
-            <div className="mb-4 p-2.5 bg-red-50 border border-red-200 rounded-xl text-xs text-red-700 font-medium">
-              ⚠️ {errorMsg}
+            <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-medium">
+              {errorMsg}
             </div>
           )}
 
-          {/* Mode 1: Login Form */}
-          {mode === 'login' && (
-            <div className="space-y-4">
-              {step === 'phone' ? (
-                <form onSubmit={handleSendOtp} className="space-y-4">
-                  <div>
-                    <label className="block text-xs font-bold text-brand-brown uppercase mb-1">
-                      Mobile Number:
-                    </label>
-                    <div className="relative">
-                      <div className="absolute left-3 top-1/2 -translate-y-1/2 flex items-center gap-1 text-xs font-bold text-brand-brownMuted border-r border-brand-border pr-2">
-                        <span>🇮🇳 +91</span>
-                      </div>
-                      <input
-                        type="tel"
-                        maxLength={10}
-                        required
-                        value={phone}
-                        onChange={(e) => setPhone(e.target.value.replace(/\D/g, ''))}
-                        placeholder="9876543210"
-                        className="w-full bg-brand-bg border border-brand-border rounded-xl pl-20 pr-4 py-3 text-sm font-bold text-brand-brown focus:outline-none focus:ring-2 focus:ring-brand-green/30"
-                      />
-                    </div>
-                  </div>
+          {/* STEP 1: MOBILE NUMBER */}
+          {step === 'phone' && (
+            <form onSubmit={handlePhoneContinue} className="space-y-4">
+              <div>
+                <label className="block text-xs font-semibold text-[#4A3B32] uppercase tracking-wider mb-2">
+                  Mobile Number
+                </label>
+                <div className="flex items-center border border-[#D8C7B4] focus-within:border-[#B45309] focus-within:ring-2 focus-within:ring-[#B45309]/15 rounded-xl bg-[#FDFBF7] px-3.5 py-3 transition-all">
+                  <span className="text-sm font-semibold text-[#1F110B] pr-3 border-r border-[#E5D9C5] select-none">
+                    +91
+                  </span>
+                  <input
+                    type="tel"
+                    inputMode="numeric"
+                    maxLength={10}
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value.replace(/\D/g, ''))}
+                    placeholder="Enter 10-digit mobile number"
+                    className="w-full pl-3 bg-transparent text-base font-medium text-[#1F110B] placeholder-[#9E8B7B] focus:outline-none"
+                    autoFocus
+                    required
+                  />
+                </div>
+              </div>
 
-                  <button
-                    type="submit"
-                    className="w-full bg-brand-yellow hover:bg-brand-yellowHover text-brand-brown font-black py-3 rounded-xl text-sm transition-all shadow-sm flex items-center justify-center gap-2"
-                  >
-                    <span>Send Verification OTP</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
-                </form>
-              ) : (
-                <form onSubmit={handleVerifyOtp} className="space-y-4">
-                  <div className="text-center space-y-1">
-                    <span className="text-xs text-brand-brownMuted">
-                      OTP sent to <strong>+91 {phone}</strong>
-                    </span>
-                    <div className="inline-block bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold px-2 py-0.5 rounded-md">
-                      Demo OTP: <strong>1234</strong>
-                    </div>
-                  </div>
+              <button
+                type="submit"
+                disabled={isChecking || phone.length < 10}
+                className="w-full bg-[#2D1810] hover:bg-[#43251A] disabled:opacity-50 text-white font-semibold text-sm py-3.5 rounded-xl shadow-sm flex items-center justify-center gap-2 transition-all cursor-pointer"
+              >
+                <span>{isChecking ? 'Checking...' : 'Continue'}</span>
+                {!isChecking && <ArrowRight className="w-4 h-4" />}
+              </button>
 
-                  <div>
-                    <label className="block text-xs font-bold text-brand-brown uppercase text-center mb-1">
-                      Enter 4-Digit OTP:
-                    </label>
-                    <input
-                      type="text"
-                      maxLength={4}
-                      required
-                      value={otp}
-                      onChange={(e) => setOtp(e.target.value)}
-                      placeholder="1234"
-                      className="w-40 mx-auto text-center tracking-widest text-2xl font-black bg-brand-bg border-2 border-brand-green rounded-xl py-2 text-brand-brown focus:outline-none block"
-                    />
-                  </div>
+              <p className="text-xs text-[#6E5246] text-center pt-1">
+                We automatically check if your number is registered. New customers are guided to setup in the next step.
+              </p>
+            </form>
+          )}
 
-                  <button
-                    type="submit"
-                    className="w-full bg-brand-green hover:bg-brand-greenHover text-white font-bold py-3 rounded-xl text-sm transition-all shadow-sm flex items-center justify-center gap-2"
-                  >
-                    <CheckCircle className="w-4 h-4" />
-                    <span>Verify & Continue</span>
-                  </button>
-
-                  <div className="text-center">
-                    <button
-                      type="button"
-                      onClick={() => setStep('phone')}
-                      className="text-xs text-brand-brownMuted hover:underline font-medium"
-                    >
-                      ← Change Mobile Number
-                    </button>
-                  </div>
-                </form>
-              )}
-
-              {/* Instant Demo Login Button */}
-              <div className="pt-3 border-t border-brand-border">
+          {/* STEP 2: VERIFY OTP */}
+          {step === 'otp' && (
+            <form onSubmit={handleVerifyOtp} className="space-y-4">
+              <div className="flex items-center justify-between text-xs text-[#6E5246] bg-[#FAF6EE] px-3.5 py-2.5 rounded-xl border border-[#E5D9C5]">
+                <span>
+                  {existingUser ? 'Account found' : 'New mobile number'} • <strong>+91 {phone}</strong>
+                </span>
                 <button
                   type="button"
-                  onClick={handleQuickDemoLogin}
-                  className="w-full py-2.5 px-3 bg-[#FAF7F2] hover:bg-brand-cream border border-brand-border text-brand-brown rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition-colors"
+                  onClick={() => { setStep('phone'); setOtp(''); setErrorMsg(''); }}
+                  className="text-[#B45309] font-semibold hover:underline flex items-center gap-1 cursor-pointer"
                 >
-                  <span>⚡ 1-Click Demo Login (Mahesh Saini - Sikar)</span>
+                  <ArrowLeft className="w-3 h-3" /> Change
                 </button>
               </div>
-            </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-[#4A3B32] uppercase tracking-wider mb-2">
+                  4-Digit OTP
+                </label>
+                <input
+                  type="text"
+                  inputMode="numeric"
+                  maxLength={6}
+                  value={otp}
+                  onChange={(e) => setOtp(e.target.value.replace(/\D/g, ''))}
+                  placeholder="Enter OTP (e.g. 1234)"
+                  className="w-full border border-[#D8C7B4] focus:border-[#B45309] focus:ring-2 focus:ring-[#B45309]/15 rounded-xl bg-[#FDFBF7] px-4 py-3 text-center text-xl font-bold tracking-[0.4em] text-[#1F110B] placeholder:tracking-normal placeholder:text-sm placeholder:font-normal placeholder-[#9E8B7B] focus:outline-none"
+                  autoFocus
+                  required
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="w-full bg-[#2D1810] hover:bg-[#43251A] text-white font-semibold text-sm py-3.5 rounded-xl shadow-sm flex items-center justify-center gap-2 transition-all cursor-pointer"
+              >
+                <CheckCircle2 className="w-4 h-4" />
+                <span>{existingUser ? 'Verify & Sign In' : 'Verify & Continue'}</span>
+              </button>
+            </form>
           )}
 
-          {/* Mode 2: Register Form (With OTP verification step) */}
-          {mode === 'register' && (
-            <div>
-              {regStep === 'details' ? (
-                <form onSubmit={handleRegisterDetailsSubmit} className="space-y-3">
-                  <div>
-                    <label className="block text-xs font-bold text-brand-brown mb-0.5">Your Full Name *</label>
-                    <input
-                      type="text"
-                      required
-                      value={regForm.name}
-                      onChange={(e) => setRegForm({ ...regForm, name: e.target.value })}
-                      placeholder="e.g. Mahesh Saini"
-                      className="w-full bg-brand-bg border border-brand-border rounded-xl p-2.5 text-xs font-semibold text-brand-brown focus:outline-none"
-                    />
-                  </div>
+          {/* STEP 3: NEW USER REGISTRATION DETAILS (AUTO-ROUTED WHEN NOT REGISTERED) */}
+          {step === 'register_details' && (
+            <form onSubmit={handleCompleteRegistration} className="space-y-3.5">
+              <div>
+                <label className="block text-xs font-semibold text-[#4A3B32] mb-1">
+                  Full Name *
+                </label>
+                <input
+                  type="text"
+                  value={profileForm.name}
+                  onChange={(e) => setProfileForm({ ...profileForm, name: e.target.value })}
+                  placeholder="Enter your full name"
+                  className="w-full border border-[#D8C7B4] focus:border-[#B45309] rounded-xl bg-[#FDFBF7] px-3.5 py-2.5 text-sm text-[#1F110B] focus:outline-none"
+                  autoFocus
+                  required
+                />
+              </div>
 
-                  <div className="grid grid-cols-2 gap-2">
-                    <div>
-                      <label className="block text-xs font-bold text-brand-brown mb-0.5">Mobile Number *</label>
-                      <input
-                        type="tel"
-                        required
-                        maxLength={10}
-                        value={regForm.phone}
-                        onChange={(e) => setRegForm({ ...regForm, phone: e.target.value.replace(/\D/g, '') })}
-                        placeholder="9876543210"
-                        className="w-full bg-brand-bg border border-brand-border rounded-xl p-2.5 text-xs font-semibold text-brand-brown focus:outline-none"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-bold text-brand-brown mb-0.5">Pincode *</label>
-                      <input
-                        type="text"
-                        required
-                        maxLength={6}
-                        value={regForm.pincode}
-                        onChange={(e) => setRegForm({ ...regForm, pincode: e.target.value })}
-                        placeholder="332001"
-                        className="w-full bg-brand-bg border border-brand-border rounded-xl p-2.5 text-xs font-mono font-bold text-brand-brown focus:outline-none"
-                      />
-                    </div>
-                  </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-semibold text-[#4A3B32] mb-1">
+                    Pincode
+                  </label>
+                  <input
+                    type="text"
+                    maxLength={6}
+                    value={profileForm.pincode}
+                    onChange={(e) => setProfileForm({ ...profileForm, pincode: e.target.value.replace(/\D/g, '') })}
+                    placeholder="e.g. 332001"
+                    className="w-full border border-[#D8C7B4] focus:border-[#B45309] rounded-xl bg-[#FDFBF7] px-3.5 py-2.5 text-sm text-[#1F110B] focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-[#4A3B32] mb-1">
+                    City
+                  </label>
+                  <input
+                    type="text"
+                    value={profileForm.city}
+                    onChange={(e) => setProfileForm({ ...profileForm, city: e.target.value })}
+                    placeholder="City"
+                    className="w-full border border-[#D8C7B4] focus:border-[#B45309] rounded-xl bg-[#FDFBF7] px-3.5 py-2.5 text-sm text-[#1F110B] focus:outline-none"
+                  />
+                </div>
+              </div>
 
-                  <div>
-                    <label className="block text-xs font-bold text-brand-brown mb-0.5">Delivery Address (House No, Street, Ward) *</label>
-                    <input
-                      type="text"
-                      required
-                      value={regForm.addressLine}
-                      onChange={(e) => setRegForm({ ...regForm, addressLine: e.target.value })}
-                      placeholder="H. No. 125, Ward No. 5"
-                      className="w-full bg-brand-bg border border-brand-border rounded-xl p-2.5 text-xs font-semibold text-brand-brown focus:outline-none"
-                    />
-                  </div>
+              <div>
+                <label className="block text-xs font-semibold text-[#4A3B32] mb-1">
+                  Email (Optional)
+                </label>
+                <input
+                  type="email"
+                  value={profileForm.email}
+                  onChange={(e) => setProfileForm({ ...profileForm, email: e.target.value })}
+                  placeholder="you@example.com"
+                  className="w-full border border-[#D8C7B4] focus:border-[#B45309] rounded-xl bg-[#FDFBF7] px-3.5 py-2.5 text-sm text-[#1F110B] focus:outline-none"
+                />
+              </div>
 
-                  <div className="grid grid-cols-2 gap-2">
-                    <div>
-                      <label className="block text-xs font-bold text-brand-brown mb-0.5">City</label>
-                      <input
-                        type="text"
-                        value={regForm.city}
-                        onChange={(e) => setRegForm({ ...regForm, city: e.target.value })}
-                        placeholder="Sikar"
-                        className="w-full bg-brand-bg border border-brand-border rounded-xl p-2.5 text-xs font-semibold text-brand-brown focus:outline-none"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-bold text-brand-brown mb-0.5">State</label>
-                      <input
-                        type="text"
-                        value={regForm.state}
-                        onChange={(e) => setRegForm({ ...regForm, state: e.target.value })}
-                        placeholder="Rajasthan"
-                        className="w-full bg-brand-bg border border-brand-border rounded-xl p-2.5 text-xs font-semibold text-brand-brown focus:outline-none"
-                      />
-                    </div>
-                  </div>
-
-                  <button
-                    type="submit"
-                    className="w-full bg-brand-yellow hover:bg-brand-yellowHover text-brand-brown font-extrabold py-3 rounded-xl text-xs transition-all shadow-sm flex items-center justify-center gap-2 mt-2"
-                  >
-                    <span>Proceed to Verify Mobile (Get OTP)</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
-                </form>
-              ) : (
-                /* Registration OTP Step */
-                <form onSubmit={handleRegisterOtpSubmit} className="space-y-4">
-                  <div className="text-center space-y-1.5 bg-amber-50/60 p-3.5 rounded-2xl border border-amber-200">
-                    <span className="text-xs text-brand-brown font-medium block">
-                      Registration OTP sent to <strong>+91 {regForm.phone}</strong>
-                    </span>
-                    <div className="inline-block bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold px-2.5 py-0.5 rounded-md">
-                      Demo Registration OTP: <strong>1234</strong>
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-bold text-brand-brown uppercase text-center mb-1">
-                      Enter 4-Digit Registration OTP:
-                    </label>
-                    <input
-                      type="text"
-                      maxLength={4}
-                      required
-                      value={regOtp}
-                      onChange={(e) => setRegOtp(e.target.value)}
-                      placeholder="1234"
-                      className="w-40 mx-auto text-center tracking-widest text-2xl font-black bg-brand-bg border-2 border-brand-green rounded-xl py-2 text-brand-brown focus:outline-none block"
-                    />
-                  </div>
-
-                  <button
-                    type="submit"
-                    className="w-full bg-brand-green hover:bg-brand-greenHover text-white font-bold py-3 rounded-xl text-xs transition-all shadow-sm flex items-center justify-center gap-2"
-                  >
-                    <CheckCircle className="w-4 h-4" />
-                    <span>Verify OTP & Complete Registration</span>
-                  </button>
-
-                  <div className="text-center">
-                    <button
-                      type="button"
-                      onClick={() => setRegStep('details')}
-                      className="text-xs text-brand-brownMuted hover:underline font-medium"
-                    >
-                      ← Edit Details or Mobile Number
-                    </button>
-                  </div>
-                </form>
-              )}
-            </div>
+              <button
+                type="submit"
+                className="w-full bg-[#2D1810] hover:bg-[#43251A] text-white font-semibold text-sm py-3.5 rounded-xl shadow-sm flex items-center justify-center gap-2 transition-all cursor-pointer mt-2"
+              >
+                <span>Create Account & Continue</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </form>
           )}
-
-          {/* Privacy Note */}
-          <div className="mt-4 text-center text-[10px] text-brand-brownMuted">
-            🔒 By continuing, you agree to Marusthali Achar's Terms of Service and Privacy Policy.
-          </div>
         </div>
 
+        {/* Minimal Footer */}
+        <div className="px-6 py-3 bg-[#FAF6EE] border-t border-[#EFE7DA] flex items-center justify-center gap-1.5 text-xs text-[#6E5246]">
+          <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" />
+          <span>Safe &amp; encrypted customer login</span>
+        </div>
       </div>
     </div>
   );

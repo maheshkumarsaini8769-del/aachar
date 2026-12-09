@@ -334,21 +334,55 @@ export const AuthProvider = ({ children }) => {
     }
   }, [userOrders]);
 
-  const login = (phoneOrEmail, name = 'Mahesh Saini') => {
-    const isPhone = /^[0-9+ ]+$/.test(phoneOrEmail);
-    const user = {
+  const getRegisteredUsers = () => {
+    try {
+      const saved = localStorage.getItem('marusthali_registered_users');
+      return saved ? JSON.parse(saved) : {};
+    } catch {
+      return {};
+    }
+  };
+
+  const checkUserByPhone = async (rawPhone) => {
+    const cleanPhone = (rawPhone || '').replace(/\D/g, '').slice(-10);
+    // Optional backend check if API is available
+    try {
+      const res = await fetch(`/api/auth/check-phone?phone=${encodeURIComponent(cleanPhone)}`, {
+        method: 'GET',
+        headers: { 'Accept': 'application/json' }
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (typeof data?.exists === 'boolean') {
+          return { exists: data.exists, user: data.user || null };
+        }
+      }
+    } catch {
+      // Fallback to local registered user store when running static/frontend-only
+    }
+    const users = getRegisteredUsers();
+    const found = users[cleanPhone] || null;
+    return { exists: !!found, user: found };
+  };
+
+  const login = (phoneOrEmail, name) => {
+    const cleanPhone = (phoneOrEmail || '').replace(/\D/g, '').slice(-10);
+    const users = getRegisteredUsers();
+    const existing = users[cleanPhone];
+
+    const user = existing ? { ...existing, isLoggedIn: true } : {
       id: `usr_${Date.now()}`,
-      name: name || 'Mahesh Saini',
-      phone: isPhone ? phoneOrEmail.replace(/^\+91\s*/, '') : '9876543210',
-      email: !isPhone ? phoneOrEmail : 'mahesh.saini@example.com',
-      pincode: '332001',
-      addressLine: 'H. No. 125, Ward No. 5, Near Old Bus Stand',
-      city: 'Sikar, Rajasthan',
-      state: 'Rajasthan',
+      name: name || 'Customer',
+      phone: cleanPhone || phoneOrEmail,
+      email: '',
+      pincode: '',
+      addressLine: '',
+      city: '',
+      state: '',
       isLoggedIn: true,
-      memberSince: 'Oct 2024',
-      tier: 'Royal Patron',
-      pickleCoins: 240
+      memberSince: new Date().toLocaleDateString('en-IN', { month: 'short', year: 'numeric' }),
+      tier: 'Member',
+      pickleCoins: 0
     };
 
     setCurrentUser(user);
@@ -362,20 +396,29 @@ export const AuthProvider = ({ children }) => {
   };
 
   const register = (registrationData) => {
+    const cleanPhone = (registrationData.phone || '').replace(/\D/g, '').slice(-10);
     const user = {
       id: `usr_${Date.now()}`,
-      name: registrationData.name || 'Mahesh Saini',
-      phone: registrationData.phone || '9876543210',
-      email: registrationData.email || 'customer@marusthaliachar.com',
-      pincode: registrationData.pincode || '332001',
-      addressLine: registrationData.addressLine || 'Ward No. 5, Near Old Bus Stand',
-      city: registrationData.city || 'Sikar, Rajasthan',
-      state: registrationData.state || 'Rajasthan',
+      name: registrationData.name || 'Customer',
+      phone: cleanPhone || registrationData.phone,
+      email: registrationData.email || '',
+      pincode: registrationData.pincode || '',
+      addressLine: registrationData.addressLine || '',
+      city: registrationData.city || '',
+      state: registrationData.state || '',
       isLoggedIn: true,
-      memberSince: 'Oct 2026',
-      tier: 'Royal Patron',
-      pickleCoins: 240
+      memberSince: new Date().toLocaleDateString('en-IN', { month: 'short', year: 'numeric' }),
+      tier: 'Member',
+      pickleCoins: 0
     };
+
+    try {
+      const users = getRegisteredUsers();
+      if (cleanPhone) {
+        users[cleanPhone] = user;
+        localStorage.setItem('marusthali_registered_users', JSON.stringify(users));
+      }
+    } catch {}
 
     setCurrentUser(user);
     setIsAuthModalOpen(false);
@@ -454,6 +497,7 @@ export const AuthProvider = ({ children }) => {
         isLoggedIn: !!currentUser?.isLoggedIn,
         login,
         register,
+        checkUserByPhone,
         logout,
         updateProfile,
         userOrders: normalizedOrders,

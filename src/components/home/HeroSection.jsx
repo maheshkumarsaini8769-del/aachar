@@ -14,6 +14,8 @@ export const HeroSection = ({ onNavigate }) => {
   const [isSwiping, setIsSwiping] = useState(false);
 
   const videoRef = useRef(null);
+  const heroDesktopVidRef = useRef(null);
+  const heroMobileVidRef = useRef(null);
   const touchStartX = useRef(null);
   const touchStartY = useRef(null);
   const touchCurrentX = useRef(null);
@@ -124,9 +126,9 @@ export const HeroSection = ({ onNavigate }) => {
     setActiveSlide(idx);
   };
 
-  // Auto-scroll slides every 4.5 seconds (runs continuously unless ambient video is playing or user is actively swiping)
+  // Keep slide-0 video visible on initial load; auto-advance only if user navigated to another slide
   useEffect(() => {
-    if (isPlayingVideo || isSwiping) return;
+    if (isPlayingVideo || isSwiping || activeSlide === 0) return;
 
     const timer = setInterval(() => {
       setActiveSlide((prev) => (prev + 1) % slides.length);
@@ -134,6 +136,16 @@ export const HeroSection = ({ onNavigate }) => {
 
     return () => clearInterval(timer);
   }, [isPlayingVideo, isSwiping, slides.length, activeSlide]);
+
+  // Ensure hero video autoplays reliably across browsers
+  useEffect(() => {
+    [heroDesktopVidRef.current, heroMobileVidRef.current].forEach((el) => {
+      if (!el) return;
+      el.defaultMuted = true;
+      el.muted = isMuted;
+      el.play().catch(() => {});
+    });
+  }, [isMuted, activeSlide]);
 
   // Laptop Touchpad & Horizontal Gesture Support
   const handleWheel = (e) => {
@@ -326,12 +338,13 @@ export const HeroSection = ({ onNavigate }) => {
                 <div key={s.id} className="w-full h-full shrink-0 relative overflow-hidden">
                   {idx === 0 ? (
                     <video
-                      src="/videos/hero-bg.mp4"
+                      ref={heroDesktopVidRef}
+                      src="/videos/hero-video.mp4"
                       autoPlay
                       loop
                       muted={isMuted}
                       playsInline
-                      poster={s.bgImage}
+                      preload="auto"
                       className="w-full h-full object-cover object-center select-none group-hover:scale-[1.01] transition-transform duration-500"
                     />
                   ) : (
@@ -351,7 +364,7 @@ export const HeroSection = ({ onNavigate }) => {
             {/* Ambient Video Player (Visible ONLY when isPlayingVideo is true) */}
             <video
               ref={videoRef}
-              src="/videos/hero-bg.mp4"
+              src="/videos/hero-video.mp4"
               loop
               muted={isMuted}
               playsInline
@@ -530,12 +543,13 @@ export const HeroSection = ({ onNavigate }) => {
                 <div key={s.id} className="w-full h-full shrink-0 relative overflow-hidden">
                   {idx === 0 ? (
                     <video
-                      src="/videos/hero-bg.mp4"
+                      ref={heroMobileVidRef}
+                      src="/videos/hero-video.mp4"
                       autoPlay
                       loop
                       muted={isMuted}
                       playsInline
-                      poster={s.bgImage}
+                      preload="auto"
                       className="w-full h-full object-cover object-center select-none"
                     />
                   ) : (
@@ -566,7 +580,7 @@ export const HeroSection = ({ onNavigate }) => {
             {isPlayingVideo && (
               <>
                 <video
-                  src="/videos/hero-bg.mp4"
+                  src="/videos/hero-video.mp4"
                   autoPlay
                   loop
                   muted={isMuted}
