@@ -3,6 +3,7 @@ import { HeroSection } from '../components/home/HeroSection';
 import { BestsellersSection } from '../components/home/BestsellersSection';
 import { ComboBuilderBanner } from '../components/home/ComboBuilderBanner';
 import { TrustMarquee } from '../components/common/TrustMarquee';
+import { NewProductsShowcase } from '../components/home/NewProductsShowcase';
 import { MakingProcessPost } from '../components/home/MakingProcessPost';
 import { WhyChooseUs } from '../components/home/WhyChooseUs';
 import { ReviewsPreview } from '../components/home/ReviewsPreview';
@@ -23,6 +24,9 @@ export const HomePage = ({ onNavigate, onQuickView }) => {
 
       {/* 4. Trust Ticker Marquee */}
       <TrustMarquee />
+
+      {/* 5. NEW PRODUCTS + 3 Floating Parallax Jars Showcase */}
+      <NewProductsShowcase onNavigate={onNavigate} />
 
       {/* 5. 5-Step Solar Fermentation Making Process (Deferred for Peak FPS) */}
       <DeferredSection fallbackHeight="480px" label="Handcrafted Making Process">
