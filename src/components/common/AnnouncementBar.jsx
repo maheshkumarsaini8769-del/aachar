@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { 
   Truck, 
   Tag, 
@@ -7,11 +7,16 @@ import {
   ShieldCheck, 
   Zap, 
   MapPin, 
-  Headphones, 
-  Sparkles 
+  Headphones 
 } from 'lucide-react';
 
 export const AnnouncementBar = ({ onNavigate }) => {
+  const scrollContainerRef = useRef(null);
+  const isHoveredRef = useRef(false);
+  const isTouchingRef = useRef(false);
+  const isPausedAfterScrollRef = useRef(false);
+  const resumeTimerRef = useRef(null);
+
   const announcements = [
     {
       id: 'freeship',
@@ -71,15 +76,96 @@ export const AnnouncementBar = ({ onNavigate }) => {
     }
   ];
 
-  return (
-    <div className="bg-[#2D1810] text-white text-xs sm:text-sm font-semibold py-2 border-b border-[#4A2D1B] overflow-hidden relative select-none">
-      {/* Edge gradient smooth fades */}
-      <div className="absolute left-0 top-0 bottom-0 w-8 sm:w-16 bg-gradient-to-r from-[#2D1810] to-transparent z-10 pointer-events-none" />
-      <div className="absolute right-0 top-0 bottom-0 w-8 sm:w-16 bg-gradient-to-l from-[#2D1810] to-transparent z-10 pointer-events-none" />
+  // Clear and schedule 2-second resume timer
+  const scheduleResume = () => {
+    if (resumeTimerRef.current) {
+      clearTimeout(resumeTimerRef.current);
+    }
+    isPausedAfterScrollRef.current = true;
+    resumeTimerRef.current = setTimeout(() => {
+      isPausedAfterScrollRef.current = false;
+    }, 2000);
+  };
 
-      {/* Infinite Continuous Scrolling Marquee */}
-      <div className="w-full overflow-hidden flex items-center">
-        <div className="animate-marquee items-center gap-6 sm:gap-8 tracking-wide">
+  useEffect(() => {
+    let rafId = null;
+    let lastTime = performance.now();
+    let floatCarry = 0;
+    const speedPxPerSec = 36; // Slower, comfortable reading speed
+
+    const step = (now) => {
+      const dt = Math.min(0.1, (now - lastTime) / 1000);
+      lastTime = now;
+
+      const el = scrollContainerRef.current;
+      if (
+        el &&
+        !isHoveredRef.current &&
+        !isTouchingRef.current &&
+        !isPausedAfterScrollRef.current
+      ) {
+        const halfWidth = el.scrollWidth / 2;
+        if (halfWidth > 0) {
+          floatCarry += speedPxPerSec * dt;
+          if (floatCarry >= 1) {
+            const px = Math.floor(floatCarry);
+            floatCarry -= px;
+            el.scrollLeft += px;
+            if (el.scrollLeft >= halfWidth) {
+              el.scrollLeft -= halfWidth;
+            }
+          }
+        }
+      }
+
+      rafId = requestAnimationFrame(step);
+    };
+
+    rafId = requestAnimationFrame(step);
+
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
+    };
+  }, []);
+
+  const handleTouchStart = () => {
+    if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
+    isTouchingRef.current = true;
+    isPausedAfterScrollRef.current = true;
+  };
+
+  const handleTouchEnd = () => {
+    isTouchingRef.current = false;
+    scheduleResume();
+  };
+
+  const handleWheel = (e) => {
+    if (Math.abs(e.deltaX) > 2 || Math.abs(e.deltaY) > 2) {
+      scheduleResume();
+    }
+  };
+
+  return (
+    <div
+      className="bg-[#2D1810] text-white text-xs sm:text-sm font-semibold py-2 border-b border-[#4A2D1B] overflow-hidden relative select-none"
+      onMouseEnter={() => { isHoveredRef.current = true; }}
+      onMouseLeave={() => { isHoveredRef.current = false; }}
+    >
+      {/* Edge gradient smooth fades */}
+      <div className="absolute left-0 top-0 bottom-0 w-8 sm:w-14 bg-gradient-to-r from-[#2D1810] to-transparent z-10 pointer-events-none" />
+      <div className="absolute right-0 top-0 bottom-0 w-8 sm:w-14 bg-gradient-to-l from-[#2D1810] to-transparent z-10 pointer-events-none" />
+
+      {/* Scrollable Continuous Ticker (Supports finger swipe, trackpad scroll & hover pause) */}
+      <div
+        ref={scrollContainerRef}
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+        onTouchCancel={handleTouchEnd}
+        onWheel={handleWheel}
+        className="w-full overflow-x-auto no-scrollbar flex items-center touch-pan-x"
+      >
+        <div className="flex items-center gap-6 sm:gap-8 tracking-wide w-max px-4">
           {[...announcements, ...announcements].map((item, idx) => (
             <div 
               key={`${item.id}-${idx}`}
