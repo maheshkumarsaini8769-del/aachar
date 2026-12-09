@@ -54,7 +54,7 @@ export const NewProductsShowcase = ({ onNavigate }) => {
       ref={sectionRef}
       onClick={handleOpenProduct}
       aria-label="New Products Showcase"
-      className="relative w-full overflow-hidden select-none cursor-pointer bg-transparent border-y border-brand-yellow/30 h-[440px] sm:h-[580px] md:h-[720px] lg:h-[820px] flex items-center justify-center group"
+      className="relative w-full overflow-hidden select-none cursor-pointer bg-transparent border-y border-brand-yellow/30 h-[340px] sm:h-[440px] md:h-[540px] lg:h-[600px] flex items-center justify-center group"
     >
       {/* Infinite Horizontal Oswald Marquee: NEW PRODUCTS */}
       <div className="w-full overflow-hidden flex items-center pointer-events-none z-0">
@@ -65,7 +65,7 @@ export const NewProductsShowcase = ({ onNavigate }) => {
           {[0, 1, 2, 3].map((idx) => (
             <span
               key={idx}
-              className="text-[#1F110B] font-bold uppercase tracking-[-0.04em] leading-none px-8 sm:px-14 md:px-20 text-[88px] sm:text-[138px] md:text-[190px] lg:text-[240px]"
+              className="text-[#1F110B] font-bold uppercase tracking-[-0.04em] leading-none px-8 sm:px-14 md:px-20 text-[84px] sm:text-[132px] md:text-[180px] lg:text-[220px]"
               style={{ fontFamily: "'Oswald', sans-serif" }}
             >
               NEW PRODUCTS
@@ -76,7 +76,7 @@ export const NewProductsShowcase = ({ onNavigate }) => {
 
       {/* JAR 1: Left Floating Parallax Jar */}
       <div
-        className="absolute z-10 top-[7%] sm:top-[6%] left-[4%] sm:left-[10%] md:left-[13%] w-[118px] sm:w-[185px] md:w-[240px] lg:w-[290px] pointer-events-none will-change-transform"
+        className="absolute z-10 top-[10%] sm:top-[8%] left-[6%] sm:left-[12%] md:left-[15%] w-[82px] sm:w-[125px] md:w-[155px] lg:w-[185px] pointer-events-none will-change-transform"
         style={{
           transform: `translate3d(0, ${leftY}px, 0) rotate(${leftRotate}deg)`,
           transition: 'transform 0.08s linear'
@@ -85,7 +85,7 @@ export const NewProductsShowcase = ({ onNavigate }) => {
         <img
           src="/images/products/marusthali-mango-jar-cutout.webp"
           alt="Marusthali Rajasthani Mango Achar Jar"
-          className="w-full h-auto drop-shadow-[0_20px_28px_rgba(45,24,16,0.28)] group-hover:scale-105 transition-transform duration-500"
+          className="w-full h-auto drop-shadow-[0_18px_24px_rgba(45,24,16,0.26)] group-hover:scale-105 transition-transform duration-500"
           loading="lazy"
           draggable="false"
         />
@@ -93,7 +93,7 @@ export const NewProductsShowcase = ({ onNavigate }) => {
 
       {/* JAR 2: Bottom-Center Floating Parallax Jar */}
       <div
-        className="absolute z-20 bottom-[3%] sm:bottom-[2%] md:bottom-[2%] left-[36%] sm:left-[39%] md:left-[40%] w-[132px] sm:w-[205px] md:w-[265px] lg:w-[320px] pointer-events-none will-change-transform"
+        className="absolute z-20 bottom-[4%] sm:bottom-[3%] md:bottom-[3%] left-[38%] sm:left-[41%] md:left-[42%] w-[96px] sm:w-[140px] md:w-[175px] lg:w-[210px] pointer-events-none will-change-transform"
         style={{
           transform: `translate3d(0, ${centerY}px, 0) rotate(${centerRotate}deg)`,
           transition: 'transform 0.08s linear'
@@ -102,7 +102,7 @@ export const NewProductsShowcase = ({ onNavigate }) => {
         <img
           src="/images/products/marusthali-mango-jar-cutout.webp"
           alt="Marusthali Rajasthani Mango Achar 500g"
-          className="w-full h-auto drop-shadow-[0_24px_34px_rgba(45,24,16,0.34)] group-hover:scale-105 transition-transform duration-500"
+          className="w-full h-auto drop-shadow-[0_20px_28px_rgba(45,24,16,0.30)] group-hover:scale-105 transition-transform duration-500"
           loading="lazy"
           draggable="false"
         />
@@ -110,7 +110,7 @@ export const NewProductsShowcase = ({ onNavigate }) => {
 
       {/* JAR 3: Right Floating Parallax Jar */}
       <div
-        className="absolute z-10 top-[14%] sm:top-[15%] right-[4%] sm:right-[10%] md:right-[14%] w-[92px] sm:w-[145px] md:w-[180px] lg:w-[215px] pointer-events-none will-change-transform"
+        className="absolute z-10 top-[16%] sm:top-[17%] right-[6%] sm:right-[12%] md:right-[16%] w-[66px] sm:w-[95px] md:w-[120px] lg:w-[145px] pointer-events-none will-change-transform"
         style={{
           transform: `translate3d(0, ${rightY}px, 0) rotate(${rightRotate}deg)`,
           transition: 'transform 0.08s linear'
@@ -119,7 +119,7 @@ export const NewProductsShowcase = ({ onNavigate }) => {
         <img
           src="/images/products/marusthali-mango-jar-cutout.webp"
           alt="Marusthali Achar Sun Dried Mango Pickle"
-          className="w-full h-auto drop-shadow-[0_18px_24px_rgba(45,24,16,0.25)] group-hover:scale-105 transition-transform duration-500"
+          className="w-full h-auto drop-shadow-[0_16px_22px_rgba(45,24,16,0.24)] group-hover:scale-105 transition-transform duration-500"
           loading="lazy"
           draggable="false"
         />
