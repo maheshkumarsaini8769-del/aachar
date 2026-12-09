@@ -135,6 +135,7 @@ export const CheckoutPage = ({ onNavigate, onOrderPlaced }) => {
     return 'mahesh@oksbi';
   });
   const [isProcessing, setIsProcessing] = useState(false);
+  const [showOrderDetails, setShowOrderDetails] = useState(false);
 
   const calculatedShipping = deliveryMethod ==='express'? 50 : (subtotal >= 499 ? 0 : 50);
   const orderTotal = Math.max(0, subtotal - discountAmount + calculatedShipping);
@@ -295,6 +296,84 @@ export const CheckoutPage = ({ onNavigate, onOrderPlaced }) => {
             >
               Change
             </button>
+          </div>
+        )}
+
+        {/* Interactive Order & Price Details Bar */}
+        {cartItems.length > 0 && (
+          <div className="max-w-5xl mx-auto mb-5 bg-white border border-gray-200 rounded-xl overflow-hidden">
+            <div className="px-3.5 py-2.5 flex items-center justify-between gap-3 text-xs">
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="font-bold text-[#1F110B]">
+                  {cartItems.length} {cartItems.length === 1 ? 'Item' : 'Items'}
+                </span>
+                <span className="text-gray-300">•</span>
+                <span className="font-extrabold text-[#15803D]">₹{orderTotal}</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowOrderDetails(prev => !prev)}
+                className="text-xs font-bold text-[#B45309] hover:underline cursor-pointer shrink-0"
+              >
+                {showOrderDetails ? 'Hide Details' : 'View Details'}
+              </button>
+            </div>
+
+            {showOrderDetails && (
+              <div className="px-3.5 pb-3.5 pt-2 border-t border-gray-100 space-y-3 text-xs">
+                <div className="space-y-2 max-h-48 overflow-y-auto">
+                  {cartItems.map((item) => (
+                    <div key={item.id} className="flex items-center justify-between gap-2.5">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <img
+                          src={item.image}
+                          alt={item.name}
+                          className="w-10 h-10 rounded-lg object-cover border border-gray-200 shrink-0"
+                        />
+                        <div className="min-w-0">
+                          <p className="font-semibold text-[#1F110B] truncate">{item.name}</p>
+                          <p className="text-[11px] text-gray-500">{item.size} × {item.quantity}</p>
+                        </div>
+                      </div>
+                      <span className="font-bold text-[#1F110B] shrink-0">₹{item.price * item.quantity}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="pt-2 border-t border-gray-100 space-y-1 text-[11px] text-gray-600">
+                  <div className="flex justify-between">
+                    <span>Subtotal</span>
+                    <span className="font-semibold text-[#1F110B]">₹{subtotal}</span>
+                  </div>
+                  {discountAmount > 0 && (
+                    <div className="flex justify-between text-[#15803D] font-semibold">
+                      <span>Discount</span>
+                      <span>-₹{discountAmount}</span>
+                    </div>
+                  )}
+                  <div className="flex justify-between">
+                    <span>Delivery</span>
+                    <span className="font-semibold text-[#1F110B]">
+                      {calculatedShipping === 0 ? 'FREE' : `₹${calculatedShipping}`}
+                    </span>
+                  </div>
+                  <div className="flex justify-between pt-1.5 border-t border-gray-100 text-xs font-bold text-[#1F110B]">
+                    <span>Total Payable</span>
+                    <span className="text-[#15803D]">₹{orderTotal}</span>
+                  </div>
+                </div>
+
+                <div className="flex justify-end">
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('cart')}
+                    className="text-[11px] font-bold text-[#B45309] hover:underline cursor-pointer"
+                  >
+                    Edit Cart / Apply Coupon →
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
         )}
 

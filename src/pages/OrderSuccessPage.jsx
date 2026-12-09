@@ -16,68 +16,80 @@ export const OrderSuccessPage = ({ orderId ='ORD123456789', orderSummary, onNavi
     }
   }, []);
 
+  const firstItem = orderSummary?.items?.[0];
+
   return (
-    <div className="bg-transparent min-h-screen py-12">
-      <div className="max-w-xl mx-auto px-4 text-center">
+    <div className="bg-white min-h-screen py-8 pb-28">
+      <div className="max-w-lg mx-auto px-4 text-center">
         
-        <div className="bg-white rounded-3xl p-8 sm:p-10 border border-brand-border shadow-warm space-y-6">
+        <div className="bg-white rounded-2xl p-6 sm:p-8 border border-gray-200 shadow-sm space-y-5">
           
-          {/* Animated Big Green Checkmark matching reference */}
-          <div className="w-20 h-20 bg-emerald-100 text-brand-green rounded-full mx-auto flex items-center justify-center shadow-sm animate-scale-up">
-            <CheckCircle2 className="w-12 h-12 text-brand-green" />
+          {/* Green Checkmark */}
+          <div className="w-16 h-16 bg-emerald-50 text-[#15803D] rounded-full mx-auto flex items-center justify-center">
+            <CheckCircle2 className="w-10 h-10 text-[#15803D]" />
           </div>
 
-          <div className="space-y-2">
-            <h1 className="font-serif text-2xl sm:text-3xl font-extrabold text-brand-brown">
-              Order Placed Successfully!
+          <div className="space-y-1.5">
+            <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#1F110B]">
+              Order Placed!
             </h1>
-            <div className="inline-block bg-brand-cream border border-brand-border px-3.5 py-1 rounded-full text-xs font-mono font-bold text-brand-brown">
-              Order ID: <span className="text-brand-green">{orderId}</span>
+            <div className="inline-block bg-gray-100 border border-gray-200 px-3 py-1 rounded-full text-xs font-mono font-bold text-[#1F110B]">
+              Order #{orderId}
             </div>
-            <p className="text-xs text-brand-brownMuted leading-relaxed max-w-sm mx-auto pt-1">
-              Thank you for trusting Marusthali Achar! Our rural artisans in Sikar have received your order and are preparing your fresh pickle jars.
+            <p className="text-xs text-gray-500 pt-1">
+              Your order is confirmed and will be dispatched soon.
             </p>
           </div>
 
-          {/* Festive Gift Illustration Box from Showcase */}
-          <div className="w-24 h-24 mx-auto rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center p-2 shadow-xs">
-            <img
-              src="/images/banners/order-success-gift.jpg"
-              alt="Gift Packaging"
-              className="w-full h-full object-contain"
-            />
-          </div>
+          {/* Ordered Product Preview */}
+          {firstItem && (
+            <div className="flex items-center gap-3 p-3 rounded-xl bg-gray-50 border border-gray-200 text-left">
+              <img
+                src={firstItem.image}
+                alt={firstItem.name}
+                className="w-14 h-14 rounded-lg object-cover border border-gray-200 bg-white shrink-0"
+              />
+              <div className="min-w-0 flex-1">
+                <p className="text-xs font-bold text-[#1F110B] truncate">
+                  {firstItem.name}
+                </p>
+                <p className="text-[11px] text-gray-500 mt-0.5">
+                  {firstItem.size} × {firstItem.quantity}
+                  {orderSummary.items.length > 1 ? ` + ${orderSummary.items.length - 1} more` : ''}
+                </p>
+              </div>
+              <span className="text-xs font-bold text-[#15803D] shrink-0">
+                ₹{orderSummary.total}
+              </span>
+            </div>
+          )}
 
           {/* Delivery Details Summary */}
           {orderSummary && (
-            <div className="p-4 rounded-2xl bg-brand-bg border border-brand-border text-left text-xs space-y-2">
-              <div className="flex items-center justify-between font-bold text-brand-brown border-b border-brand-border/60 pb-1.5">
-                <span>Total Amount Paid:</span>
-                <span className="text-brand-green text-sm">₹{orderSummary.total}</span>
+            <div className="p-3.5 rounded-xl bg-gray-50 border border-gray-200 text-left text-xs space-y-1.5">
+              <div className="text-gray-600 leading-relaxed">
+                <strong className="text-[#1F110B]">Delivery to:</strong> {orderSummary.address?.fullName}, {orderSummary.address?.addressLine}, {orderSummary.address?.city} ({orderSummary.address?.pincode})
               </div>
-              <div className="text-brand-brownMuted leading-relaxed">
-                <strong>Delivery Address:</strong> {orderSummary.address?.fullName}, {orderSummary.address?.addressLine}, {orderSummary.address?.city} ({orderSummary.address?.pincode})
-              </div>
-              <div className="text-brand-green font-bold flex items-center gap-1.5 pt-1">
-                <Truck className="w-4 h-4" />
-                <span>Estimated Arrival: 2-3 Business Days</span>
+              <div className="text-[#15803D] font-semibold flex items-center gap-1.5 pt-0.5">
+                <Truck className="w-4 h-4 shrink-0" />
+                <span>Estimated delivery: 2–3 days</span>
               </div>
             </div>
           )}
 
           {/* Actions */}
-          <div className="space-y-3 pt-2">
+          <div className="space-y-2.5 pt-1">
             <button
               onClick={() => onNavigate('account', { tab:'orders', activeOrderId: orderId })}
-              className="w-full bg-brand-yellow hover:bg-brand-yellowHover text-brand-brown py-3.5 rounded-full font-extrabold text-sm flex items-center justify-center gap-2 shadow-sm transition-all"
+              className="w-full bg-[#F5A623] hover:bg-[#E09415] text-[#1F110B] py-3 rounded-full font-bold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
             >
               <Truck className="w-4 h-4" />
-              <span>View Order in Account & Track</span>
+              <span>Track Order</span>
             </button>
 
             <button
               onClick={() => onNavigate('home')}
-              className="w-full bg-white border border-brand-border hover:bg-brand-cream text-brand-brown py-3 rounded-full font-bold text-xs transition-colors"
+              className="w-full bg-white border border-gray-200 hover:bg-gray-50 text-[#1F110B] py-2.5 rounded-full font-semibold text-xs transition-colors cursor-pointer"
             >
               Continue Shopping
             </button>
