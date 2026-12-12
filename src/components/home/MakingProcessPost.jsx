@@ -246,18 +246,17 @@ export const MakingProcessPost = ({ onNavigate }) => {
         </div>
 
         {/* ========================================================================= */}
-        {/* DESKTOP VIEW (lg+): INTERACTIVE SIDE-BY-SIDE SHOWCASE */}
+        {/* DESKTOP VIEW (lg+): CLEAN LAPTOP SIDE-BY-SIDE SHOWCASE */}
         {/* ========================================================================= */}
-        <div className="hidden lg:grid grid-cols-12 gap-8 items-start mb-12">
+        <div className="hidden lg:grid grid-cols-12 gap-6 items-start mb-10">
           
-          {/* Left Visual Story Showcase Card (5 cols) */}
-          <div className="lg:col-span-5 bg-[#FFFDF9] rounded-2xl p-6 border border-[#E2D6C3] space-y-5 relative overflow-hidden sticky top-28">
+          {/* Left Visual Story Showcase Card (6 cols) */}
+          <div className="lg:col-span-6 bg-white rounded-2xl p-5 border border-gray-200 shadow-xs space-y-4">
             
-            {/* Step Counter Top Bar */}
-            <div className="flex items-center justify-between pb-3 border-b border-[#E2D6C3] text-xs">
-              <span className="font-medium text-[#2D1810] flex items-center gap-2 tabular-nums">
-                <span className="w-2 h-2 rounded-full bg-[#1E5631]" />
-                <span>Step <strong className="font-semibold">{currentStep.step} of 5</strong></span>
+            {/* Step Counter Top Bar (No green dot) */}
+            <div className="flex items-center justify-between pb-2.5 border-b border-gray-100 text-xs">
+              <span className="font-semibold text-[#1F110B] tabular-nums">
+                Step {currentStep.step} of 5
               </span>
               <span className="font-mono text-[#8C5E35] bg-[#FAF4E6] border border-[#E2D6C3] px-2.5 py-0.5 rounded-md text-xs font-medium tabular-nums">
                 {currentStep.day}
@@ -267,8 +266,8 @@ export const MakingProcessPost = ({ onNavigate }) => {
             {/* DYNAMIC SIDE IMAGE */}
             <div 
               onClick={() => setLightboxImage(currentStep)}
-              className="relative aspect-4/3 rounded-xl overflow-hidden border border-[#E2D6C3] bg-[#FAF4E6] cursor-pointer group"
-              title="Click to enlarge making process photo"
+              className="relative aspect-[16/10] rounded-xl overflow-hidden border border-gray-200 bg-gray-50 cursor-pointer group"
+              title="Click to enlarge photo"
             >
               <img 
                 key={currentStep.step}
@@ -276,10 +275,9 @@ export const MakingProcessPost = ({ onNavigate }) => {
                 alt={currentStep.title} 
                 className="w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent" />
               
               {/* Click to Zoom Pill */}
-              <div className="absolute top-3 right-3 bg-black/60 hover:bg-black/80 backdrop-blur-md text-white p-2 rounded-lg border border-white/15 opacity-90 group-hover:opacity-100 transition-opacity">
+              <div className="absolute top-3 right-3 bg-black/60 hover:bg-black/80 backdrop-blur-md text-white p-1.5 rounded-lg border border-white/15 opacity-90 group-hover:opacity-100 transition-opacity">
                 <ZoomIn className="w-4 h-4" />
               </div>
 
@@ -287,140 +285,100 @@ export const MakingProcessPost = ({ onNavigate }) => {
               <button
                 onClick={handlePrev}
                 className="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/55 hover:bg-black/80 text-white flex items-center justify-center backdrop-blur-md border border-white/15 transition-colors opacity-80 group-hover:opacity-100 cursor-pointer"
-                title="Previous making step"
+                title="Previous step"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
               <button
                 onClick={handleNext}
                 className="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/55 hover:bg-black/80 text-white flex items-center justify-center backdrop-blur-md border border-white/15 transition-colors opacity-80 group-hover:opacity-100 cursor-pointer"
-                title="Next making step"
+                title="Next step"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
 
-              {/* Text Overlay on Dynamic Image */}
-              <div className="absolute bottom-4 left-4 right-4 text-white">
-                <span className="text-[11px] font-medium bg-[#F5A623] text-[#1F110B] px-2.5 py-0.5 rounded-md inline-block mb-1.5">
+              <div className="absolute bottom-3 left-3">
+                <span className="text-[11px] font-semibold bg-[#F5A623] text-[#1F110B] px-2.5 py-1 rounded-md shadow-xs">
                   {currentStep.phase}
                 </span>
-                <h4 className="font-serif font-semibold text-lg leading-snug">
-                  {currentStep.title}
-                </h4>
-                <p className="text-xs text-[#F5EEDB]/90 mt-0.5 line-clamp-1">
-                  {currentStep.subtitle}
-                </p>
               </div>
             </div>
 
-            {/* 5-Step Interactive Navigation Pills under image */}
-            <div className="flex items-center justify-between gap-1.5 pt-1 overflow-x-auto no-scrollbar">
-              {PROCESS_STEPS.map((s, i) => (
-                <button
-                  key={s.step}
-                  onClick={() => setActiveStep(i)}
-                  className={`flex-1 min-w-[52px] py-1.5 rounded-lg text-xs font-medium transition-colors border text-center cursor-pointer tabular-nums ${
-                    activeStep === i
-                      ?'bg-[#2D1810] text-[#F5A623] border-[#2D1810]'
-                      :'bg-[#FAF4E6] text-[#2D1810] border-[#E2D6C3] hover:bg-[#F3E8D2]'
-                  }`}
-                >
-                  <span className="block text-[10px] opacity-75">{s.day}</span>
-                  <span className="text-xs">Step {s.step}</span>
-                </button>
-              ))}
+            {/* Title & Description */}
+            <div className="space-y-1.5">
+              <h3 className="font-serif font-bold text-lg text-[#1F110B] leading-snug">
+                {currentStep.title}
+              </h3>
+              <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                {currentStep.desc}
+              </p>
             </div>
 
-            {/* Dynamic Artisan Quote */}
-            <div className="p-4 sm:p-5 rounded-xl bg-[#FAF4E6] border border-[#E2D6C3] space-y-2">
+            {/* Clean Artisan Quote (No green icon) */}
+            <div className="p-3.5 rounded-xl bg-[#FAF4E6]/70 border border-[#E2D6C3] space-y-1.5">
               <p className="font-serif text-xs sm:text-sm text-[#1F110B] leading-relaxed">
                 &ldquo;{currentStep.artisanQuote}&rdquo;
               </p>
-              <div className="pt-2.5 border-t border-[#E2D6C3] flex items-center justify-between">
-                <div>
-                  <span className="text-xs font-semibold text-[#1F110B] block">
-                    {currentStep.artisanName}
-                  </span>
-                  <span className="text-xs text-[#5A493F]">
-                    {currentStep.artisanRole}
-                  </span>
-                </div>
-                <div className="w-8 h-8 rounded-full bg-[#1E5631] text-white flex items-center justify-center">
-                  <Users className="w-4 h-4 text-white" />
-                </div>
-              </div>
-            </div>
-
-            {/* Quick Trust Checks */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-medium text-[#1E5631]">
-              <div className="flex items-center gap-2 p-2.5 rounded-xl bg-[#EDF5EF] border border-[#C6DFCD]">
-                <CheckCircle2 className="w-4 h-4 text-[#1E5631] shrink-0" />
-                <span>0% Synthetic Vinegar</span>
-              </div>
-              <div className="flex items-center gap-2 p-2.5 rounded-xl bg-[#EDF5EF] border border-[#C6DFCD]">
-                <CheckCircle2 className="w-4 h-4 text-[#1E5631] shrink-0" />
-                <span>0% Sodium Benzoate</span>
+              <div className="text-[11px] text-[#5A493F]">
+                <span className="font-semibold text-[#1F110B]">{currentStep.artisanName}</span>
+                <span> • {currentStep.artisanRole}</span>
               </div>
             </div>
 
           </div>
 
-          {/* Right 5-Step Process Timeline Cards (7 cols) */}
-          <div className="lg:col-span-7 space-y-4">
+          {/* Right Compact 5-Step Selector List (6 cols) */}
+          <div className="lg:col-span-6 space-y-2.5">
             {PROCESS_STEPS.map((step, idx) => {
               const isActive = activeStep === idx;
               return (
-                <div
+                <button
                   key={step.step}
+                  type="button"
                   onClick={() => setActiveStep(idx)}
-                  className={`p-5 rounded-2xl border transition-colors cursor-pointer relative ${
+                  className={`w-full text-left p-3.5 rounded-xl border transition-all cursor-pointer flex items-center gap-3.5 ${
                     isActive
-                      ?'bg-[#FFFDF9] border-[#B45309]'
-                      :'bg-[#FFFDF9]/70 border-[#E2D6C3] hover:border-[#C59A3F]'
+                      ? 'bg-[#FFFDF9] border-[#B45309] shadow-sm'
+                      : 'bg-white border-gray-200 hover:border-gray-300 hover:bg-gray-50/50'
                   }`}
                 >
-                  <div className="flex items-start gap-4">
-                    
-                    {/* Step Thumbnail Preview */}
-                    <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden border border-[#E2D6C3] shrink-0 bg-[#FAF4E6]">
-                      <img
-                        src={step.image}
-                        alt={step.title}
-                        className="w-full h-full object-cover"
-                      />
-                      <div className="absolute top-1 left-1 bg-[#1F110B]/80 text-[#F5A623] text-[10px] font-medium px-1.5 py-0.5 rounded tabular-nums">
-                        {step.day}
-                      </div>
-                    </div>
-
-                    {/* Step Info */}
-                    <div className="flex-1 min-w-0 space-y-1.5">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="text-xs font-medium text-[#8C5E35] bg-[#FAF4E6] px-2.5 py-0.5 rounded-md border border-[#E2D6C3]">
-                          {step.phase}
-                        </span>
-                      </div>
-
-                      <h3 className="font-serif font-semibold text-base sm:text-lg leading-snug text-[#1F110B]">
-                        {step.title}
-                      </h3>
-
-                      <p className="text-xs font-medium text-[#8C5E35]">
-                        {step.subtitle}
-                      </p>
-
-                      <p className="text-xs sm:text-sm text-[#5A493F] leading-relaxed pt-0.5">
-                        {step.desc}
-                      </p>
-
-                      <div className="pt-1 flex items-center gap-1 text-xs font-medium text-[#9A4707]">
-                        <span>View process photo</span>
-                        <ChevronRight className="w-3.5 h-3.5" />
-                      </div>
-                    </div>
-
+                  {/* Step Thumbnail */}
+                  <div className="relative w-16 h-16 rounded-lg overflow-hidden border border-gray-200 shrink-0 bg-gray-50">
+                    <img
+                      src={step.image}
+                      alt={step.title}
+                      className="w-full h-full object-cover"
+                    />
                   </div>
-                </div>
+
+                  {/* Step Info */}
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2 mb-0.5">
+                      <span className={`text-[10px] font-semibold px-2 py-0.5 rounded tabular-nums ${
+                        isActive
+                          ? 'bg-[#2D1810] text-[#F5A623]'
+                          : 'bg-gray-100 text-gray-600'
+                      }`}>
+                        {step.day}
+                      </span>
+                      <span className="text-[11px] text-[#8C5E35] font-medium truncate">
+                        {step.phase}
+                      </span>
+                    </div>
+
+                    <h3 className="font-serif font-bold text-sm sm:text-base leading-snug text-[#1F110B] truncate">
+                      {step.title}
+                    </h3>
+
+                    <p className="text-xs text-gray-500 truncate mt-0.5">
+                      {step.subtitle}
+                    </p>
+                  </div>
+
+                  <ChevronRight className={`w-4 h-4 shrink-0 transition-colors ${
+                    isActive ? 'text-[#B45309]' : 'text-gray-300'
+                  }`} />
+                </button>
               );
             })}
           </div>
