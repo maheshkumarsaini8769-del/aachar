@@ -511,21 +511,21 @@ export const AccountPage = ({ initialTab ='menu', initialOrderId = null, onNavig
   return (
     <div className="min-h-screen bg-transparent pb-20">
       
-      {/* Compact App-Style Profile Header */}
-      <div className="bg-[#15803D] text-white py-5 sm:py-6 px-4 sm:px-6 lg:px-8">
+      {/* Compact Frosted-Glass Profile Header */}
+      <div className="relative overflow-hidden bg-gradient-to-r from-emerald-50/85 via-white/80 to-amber-50/85 backdrop-blur-xl border-b border-gray-200/70 text-[#1F110B] py-4 sm:py-5 px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mx-auto">
           {activePage !== 'menu' ? (
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0">
                 <button
                   onClick={handleBackToSettingsMenu}
-                  className="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                  className="w-9 h-9 rounded-full bg-black/5 hover:bg-black/10 text-[#1F110B] flex items-center justify-center transition-colors cursor-pointer shrink-0"
                   aria-label="Back to Account"
                 >
                   <ArrowLeft className="w-4 h-4" />
                 </button>
                 <div className="min-w-0">
-                  <h1 className="font-serif text-lg sm:text-xl font-bold text-white truncate">
+                  <h1 className="font-serif text-lg sm:text-xl font-bold text-[#1F110B] truncate">
                     {({
                       language: t('account.item.changeLanguage', 'Change language'),
                       delivery: t('account.item.deliveryPreferences', 'Delivery preferences'),
@@ -535,7 +535,7 @@ export const AccountPage = ({ initialTab ='menu', initialOrderId = null, onNavig
                       devices: t('account.item.manageDevices', 'Manage devices')
                     }[activePage] || currentPageObj?.title)}
                   </h1>
-                  <p className="text-xs text-amber-100/75 truncate">
+                  <p className="text-xs text-gray-500 truncate">
                     {activeUser.name}
                   </p>
                 </div>
@@ -544,14 +544,14 @@ export const AccountPage = ({ initialTab ='menu', initialOrderId = null, onNavig
           ) : (
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-3.5 min-w-0">
-                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#F5A623] flex items-center justify-center text-[#2D1810] font-serif font-bold text-xl shrink-0">
+                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#F5A623] flex items-center justify-center text-[#2D1810] font-serif font-bold text-xl shrink-0 shadow-xs">
                   {activeUser.name.charAt(0)}
                 </div>
                 <div className="min-w-0">
-                  <h1 className="font-serif text-lg sm:text-xl font-bold text-white truncate">
+                  <h1 className="font-serif text-lg sm:text-xl font-bold text-[#1F110B] truncate">
                     {activeUser.name}
                   </h1>
-                  <p className="text-xs text-amber-100/80 mt-0.5 truncate">
+                  <p className="text-xs text-gray-500 mt-0.5 truncate">
                     +91 {activeUser.phone} • {activeUser.city || 'Sikar'}
                   </p>
                 </div>
@@ -1007,15 +1007,15 @@ export const AccountPage = ({ initialTab ='menu', initialOrderId = null, onNavig
         {activePage ==='profile'&& (
           <div className="bg-white sm:rounded-2xl sm:border sm:border-gray-200 overflow-hidden shadow-xs">
             
-            {/* Avatar Selector Banner (Flipkart Style) */}
-            <div className="bg-[#15803D] py-6 px-4 flex items-center justify-center gap-4">
+            {/* Avatar Selector Banner (Frosted Glass Style) */}
+            <div className="bg-gradient-to-r from-emerald-50/85 via-white/80 to-amber-50/85 backdrop-blur-xl border-b border-gray-200/70 py-5 px-4 flex items-center justify-center gap-4">
               <button
                 type="button"
                 onClick={() => setProfileForm(prev => ({ ...prev, gender: 'male' }))}
                 className={`w-16 h-16 rounded-full bg-white flex items-center justify-center overflow-hidden transition-all cursor-pointer ${
                   profileForm.gender === 'male'
-                    ? 'ring-4 ring-white shadow-lg scale-105 opacity-100'
-                    : 'opacity-70 hover:opacity-95'
+                    ? 'ring-4 ring-[#15803D]/25 shadow-lg scale-105 opacity-100'
+                    : 'opacity-70 hover:opacity-95 border border-gray-200'
                 }`}
                 aria-label="Male avatar"
               >
@@ -1028,15 +1028,15 @@ export const AccountPage = ({ initialTab ='menu', initialOrderId = null, onNavig
                 </svg>
               </button>
 
-              <span className="text-xs font-medium text-white/90">or</span>
+              <span className="text-xs font-medium text-gray-500">or</span>
 
               <button
                 type="button"
                 onClick={() => setProfileForm(prev => ({ ...prev, gender: 'female' }))}
                 className={`w-16 h-16 rounded-full bg-white flex items-center justify-center overflow-hidden transition-all cursor-pointer ${
                   profileForm.gender === 'female'
-                    ? 'ring-4 ring-white shadow-lg scale-105 opacity-100'
-                    : 'opacity-70 hover:opacity-95'
+                    ? 'ring-4 ring-[#15803D]/25 shadow-lg scale-105 opacity-100'
+                    : 'opacity-70 hover:opacity-95 border border-gray-200'
                 }`}
                 aria-label="Female avatar"
               >
