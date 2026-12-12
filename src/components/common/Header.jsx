@@ -226,7 +226,7 @@ export const Header = ({ currentView, onNavigate }) => {
 
             {/* Desktop Search Bar (Hidden on Account/Orders/Settings pages) */}
             {currentView !== 'account' && (
-            <div ref={searchRef} className="hidden md:flex flex-1 max-w-xl mx-4 relative">
+            <div ref={searchRef} className="hidden md:flex flex-1 min-w-[180px] max-w-sm lg:max-w-md mx-2 lg:mx-4 relative">
               <div className="relative w-full">
                 <input
                   type="text"
@@ -238,14 +238,14 @@ export const Header = ({ currentView, onNavigate }) => {
                       handleSelectProduct(searchResults[0].id);
                     }
                   }}
-                  placeholder="Search for mango, lemon, garlic, or chilli pickles..."
-                  className="w-full bg-white hover:bg-gray-50/60 focus:bg-white border border-gray-200 focus:border-[#B45309] focus:ring-2 focus:ring-[#B45309]/15 rounded-full pl-10 pr-9 py-2.5 text-xs sm:text-sm text-[#1F110B] placeholder-gray-400 font-medium transition-all outline-none shadow-2xs"
+                  placeholder="Search pickles..."
+                  className="w-full bg-white hover:bg-gray-50/60 focus:bg-white border border-gray-200 focus:border-[#B45309] focus:ring-2 focus:ring-[#B45309]/15 rounded-full pl-9 pr-8 py-2 text-xs lg:text-sm text-[#1F110B] placeholder-gray-400 font-medium transition-all outline-none shadow-2xs"
                 />
-                <Search className="w-4 h-4 text-gray-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Search className="w-4 h-4 text-gray-500 absolute left-3 top-1/2 -translate-y-1/2" />
                 {searchQuery && (
                   <button 
                     onClick={() => setSearchQuery('')}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-black bg-gray-100 hover:bg-gray-200 rounded-full w-5 h-5 flex items-center justify-center transition-colors cursor-pointer"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-500 hover:text-black bg-gray-100 hover:bg-gray-200 rounded-full w-5 h-5 flex items-center justify-center transition-colors cursor-pointer"
                     aria-label="Clear search"
                   >
                     <X className="w-3 h-3" />
@@ -316,6 +316,62 @@ export const Header = ({ currentView, onNavigate }) => {
             </div>
             )}
 
+            {/* Desktop Navigation Links & Actions */}
+            <div className="hidden md:flex items-center gap-3 lg:gap-4 shrink-0">
+              {[
+                { label: 'Home', view: 'home' },
+                { label: 'All Pickles', view: 'all-products' },
+                { label: 'Combo', view: 'combo-builder' },
+                { label: 'Offers', view: 'offers' },
+                { label: 'Our Story', view: 'our-story' },
+                { label: 'Reviews', view: 'reviews' },
+              ].map((item) => {
+                const isActive = currentView === item.view;
+                return (
+                  <button
+                    key={item.view}
+                    onClick={() => onNavigate(item.view)}
+                    className={`text-xs lg:text-[13px] font-semibold whitespace-nowrap transition-colors cursor-pointer px-1.5 py-1 rounded-lg ${
+                      isActive
+                        ? 'text-[#B45309] bg-amber-50'
+                        : 'text-[#1F110B] hover:text-[#B45309]'
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                );
+              })}
+
+              <div className="h-4 w-px bg-gray-200 mx-0.5" />
+
+              <button
+                onClick={openCart}
+                className="relative p-2 text-[#1F110B] hover:text-[#B45309] hover:bg-gray-50 rounded-full transition-colors cursor-pointer"
+                aria-label="Open Cart"
+                title="Cart"
+              >
+                <ShoppingBag className="w-5 h-5 stroke-[1.9]" />
+                {cartBadgeCount > 0 && (
+                  <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#B45309] text-white text-[10px] font-bold flex items-center justify-center">
+                    {cartBadgeCount}
+                  </span>
+                )}
+              </button>
+
+              <button
+                onClick={handleProfileClick}
+                className={`p-2 rounded-full transition-colors cursor-pointer flex items-center gap-1.5 ${
+                  currentView === 'account'
+                    ? 'text-[#B45309] bg-amber-50'
+                    : 'text-[#1F110B] hover:text-[#B45309] hover:bg-gray-50'
+                }`}
+                aria-label="Account"
+                title="Account"
+              >
+                <User className="w-5 h-5 stroke-[1.9]" />
+              </button>
+            </div>
+
             {/* Mobile: Hamburger Button (Right) */}
             <button 
               onClick={() => setIsMobileMenuOpen(true)}
@@ -361,7 +417,7 @@ export const Header = ({ currentView, onNavigate }) => {
       {/* 2. Visual Category Icons Strip - Larger Crisp Colorful Icons */}
       {(currentView ==='home'|| !currentView) && (
         <nav aria-label="Pickle Categories" className="relative z-20 bg-white border-b border-gray-100 select-none">
-          <div className="max-w-[1400px] mx-auto px-2 sm:px-6 lg:px-8 py-2.5 sm:py-3.5">
+          <div className="max-w-[1360px] mx-auto px-2 sm:px-4 lg:px-6 py-2.5 sm:py-3">
             <div 
               ref={roundelsRef}
               onMouseDown={handlePointerDown}
@@ -372,7 +428,7 @@ export const Header = ({ currentView, onNavigate }) => {
               onTouchMove={handlePointerMove}
               onTouchEnd={handlePointerUp}
               onScroll={handleScroll}
-              className={`flex items-start justify-start xl:justify-between gap-2.5 sm:gap-4 lg:gap-5 overflow-x-auto no-scrollbar px-1 cursor-grab active:cursor-grabbing select-none ${
+              className={`flex items-start justify-start lg:justify-between gap-2 sm:gap-3 lg:gap-1.5 overflow-x-auto no-scrollbar px-1 cursor-grab active:cursor-grabbing select-none ${
                 isDragging ?'scroll-auto':'scroll-smooth'
               }`}
               style={{
@@ -388,9 +444,9 @@ export const Header = ({ currentView, onNavigate }) => {
                     key={cat.id}
                     onClick={() => handleRoundelClick(cat)}
                     style={{ touchAction:'pan-x pan-y'}}
-                    className="flex flex-col items-center group shrink-0 focus:outline-none cursor-pointer min-w-[74px] sm:min-w-[96px] md:min-w-[108px] px-1 text-center transition-colors"
+                    className="flex flex-col items-center group shrink-0 focus:outline-none cursor-pointer min-w-[72px] sm:min-w-[80px] lg:min-w-[82px] xl:min-w-[92px] px-0.5 text-center transition-colors"
                   >
-                    <div className="w-14 h-14 sm:w-[72px] sm:h-[72px] md:w-[82px] md:h-[82px] aspect-square shrink-0 rounded-full bg-white border border-gray-200 shadow-sm overflow-hidden flex items-center justify-center group-hover:border-[#B45309] group-hover:scale-105 transition-all pointer-events-none">
+                    <div className="w-14 h-14 sm:w-16 sm:h-16 lg:w-[66px] lg:h-[66px] aspect-square shrink-0 rounded-full bg-white border border-gray-200 shadow-sm overflow-hidden flex items-center justify-center group-hover:border-[#B45309] group-hover:scale-105 transition-all pointer-events-none">
                       {cat.image ? (
                         <img
                           src={cat.image}
@@ -399,11 +455,11 @@ export const Header = ({ currentView, onNavigate }) => {
                           loading="lazy"
                         />
                       ) : (
-                        <IconComponent className="w-6 h-6 sm:w-8 sm:h-8 text-gray-700 stroke-[1.75]" />
+                        <IconComponent className="w-6 h-6 sm:w-7 sm:h-7 text-gray-700 stroke-[1.75]" />
                       )}
                     </div>
 
-                    <span className="text-xs sm:text-[13px] md:text-sm font-semibold text-[#1F110B] group-hover:text-[#B45309] text-center leading-tight mt-2 transition-colors pointer-events-none">
+                    <span className="text-[11px] sm:text-xs font-semibold text-[#1F110B] group-hover:text-[#B45309] text-center leading-tight mt-1.5 transition-colors pointer-events-none whitespace-nowrap">
                       <span className="hidden sm:inline">{cat.name}</span>
                       <span className="sm:hidden">{cat.mobileName}</span>
                     </span>

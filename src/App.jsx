@@ -21,23 +21,66 @@ import { PageSkeletonLoader } from'./components/common/SkeletonLoader';
 // Core Landing Page
 import { HomePage } from'./pages/HomePage';
 
-// Lazy-Loaded Sub-pages (Code-split for instant initial load and smooth transitions)
-const AllProductsPage = lazy(() => import('./pages/AllProductsPage').then(m => ({ default: m.AllProductsPage })));
-const AllCategoriesPage = lazy(() => import('./pages/AllCategoriesPage').then(m => ({ default: m.AllCategoriesPage })));
-const CategoryPage = lazy(() => import('./pages/CategoryPage').then(m => ({ default: m.CategoryPage })));
-const ProductDetailPage = lazy(() => import('./pages/ProductDetailPage').then(m => ({ default: m.ProductDetailPage })));
-const ComboBuilderPage = lazy(() => import('./pages/ComboBuilderPage').then(m => ({ default: m.ComboBuilderPage })));
-const FestiveCollectionPage = lazy(() => import('./pages/FestiveCollectionPage').then(m => ({ default: m.FestiveCollectionPage })));
-const CartPage = lazy(() => import('./pages/CartPage').then(m => ({ default: m.CartPage })));
-const CheckoutPage = lazy(() => import('./pages/CheckoutPage').then(m => ({ default: m.CheckoutPage })));
-const OrderSuccessPage = lazy(() => import('./pages/OrderSuccessPage').then(m => ({ default: m.OrderSuccessPage })));
-const ReviewsPage = lazy(() => import('./pages/ReviewsPage').then(m => ({ default: m.ReviewsPage })));
-const StoreLocationPage = lazy(() => import('./pages/StoreLocationPage').then(m => ({ default: m.StoreLocationPage })));
-const OffersPage = lazy(() => import('./pages/OffersPage').then(m => ({ default: m.OffersPage })));
-const OurStoryPage = lazy(() => import('./pages/OurStoryPage').then(m => ({ default: m.OurStoryPage })));
-const WishlistPage = lazy(() => import('./pages/WishlistPage').then(m => ({ default: m.WishlistPage })));
-const AccountPage = lazy(() => import('./pages/AccountPage').then(m => ({ default: m.AccountPage })));
-const PolicyPage = lazy(() => import('./pages/PolicyPage').then(m => ({ default: m.PolicyPage })));
+// Retry dynamic imports once on stale chunk load failure (prevents white screen after deploy)
+function lazyWithRetry(importer) {
+  return lazy(() =>
+    importer().catch((err) => {
+      const key = 'marusthali_chunk_retried';
+      const hasRetried = sessionStorage.getItem(key);
+      if (!hasRetried) {
+        sessionStorage.setItem(key, '1');
+        window.location.reload();
+        return new Promise(() => {});
+      }
+      throw err;
+    })
+  );
+}
+
+class AppErrorBoundary extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = { hasError: false };
+  }
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="min-h-screen bg-white flex flex-col items-center justify-center p-6 text-center">
+          <h2 className="font-serif text-xl font-bold text-[#1F110B] mb-2">Something went wrong</h2>
+          <p className="text-xs text-gray-500 mb-4">Please reload the page to load the latest version.</p>
+          <button
+            onClick={() => window.location.reload()}
+            className="px-5 py-2.5 bg-[#2D1810] text-white text-xs font-semibold rounded-xl cursor-pointer"
+          >
+            Reload Page
+          </button>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
+// Lazy-Loaded Sub-pages (Code-split with stale-chunk retry)
+const AllProductsPage = lazyWithRetry(() => import('./pages/AllProductsPage').then(m => ({ default: m.AllProductsPage })));
+const AllCategoriesPage = lazyWithRetry(() => import('./pages/AllCategoriesPage').then(m => ({ default: m.AllCategoriesPage })));
+const CategoryPage = lazyWithRetry(() => import('./pages/CategoryPage').then(m => ({ default: m.CategoryPage })));
+const ProductDetailPage = lazyWithRetry(() => import('./pages/ProductDetailPage').then(m => ({ default: m.ProductDetailPage })));
+const ComboBuilderPage = lazyWithRetry(() => import('./pages/ComboBuilderPage').then(m => ({ default: m.ComboBuilderPage })));
+const FestiveCollectionPage = lazyWithRetry(() => import('./pages/FestiveCollectionPage').then(m => ({ default: m.FestiveCollectionPage })));
+const CartPage = lazyWithRetry(() => import('./pages/CartPage').then(m => ({ default: m.CartPage })));
+const CheckoutPage = lazyWithRetry(() => import('./pages/CheckoutPage').then(m => ({ default: m.CheckoutPage })));
+const OrderSuccessPage = lazyWithRetry(() => import('./pages/OrderSuccessPage').then(m => ({ default: m.OrderSuccessPage })));
+const ReviewsPage = lazyWithRetry(() => import('./pages/ReviewsPage').then(m => ({ default: m.ReviewsPage })));
+const StoreLocationPage = lazyWithRetry(() => import('./pages/StoreLocationPage').then(m => ({ default: m.StoreLocationPage })));
+const OffersPage = lazyWithRetry(() => import('./pages/OffersPage').then(m => ({ default: m.OffersPage })));
+const OurStoryPage = lazyWithRetry(() => import('./pages/OurStoryPage').then(m => ({ default: m.OurStoryPage })));
+const WishlistPage = lazyWithRetry(() => import('./pages/WishlistPage').then(m => ({ default: m.WishlistPage })));
+const AccountPage = lazyWithRetry(() => import('./pages/AccountPage').then(m => ({ default: m.AccountPage })));
+const PolicyPage = lazyWithRetry(() => import('./pages/PolicyPage').then(m => ({ default: m.PolicyPage })));
 
 // Scroll to top helper strictly on genuine route changes
 function ScrollToTop() {
@@ -206,6 +249,7 @@ export function App() {
 
               {/* Main Page Content Body routed with real URLs */}
               <main className="flex-1">
+                <AppErrorBoundary>
                 <Suspense fallback={<PageSkeletonLoader />}>
                   <Routes>
                   {/* Home Route */}
@@ -346,6 +390,7 @@ export function App() {
                   />
                 </Routes>
               </Suspense>
+              </AppErrorBoundary>
             </main>
 
               {/* Comprehensive FarmDidi-style Footer */}
