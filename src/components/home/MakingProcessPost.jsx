@@ -146,11 +146,11 @@ export const MakingProcessPost = ({ onNavigate }) => {
         {/* ========================================================================= */}
         {/* MOBILE VIEW (< lg): 5-CIRCLE STEP SWITCHER + SINGLE DETAIL CARD (NO SCROLL) */}
         {/* ========================================================================= */}
-        <div className="lg:hidden mb-10">
-          <div className="bg-[#FFFDF9] rounded-2xl border border-[#E2D6C3] p-4 space-y-4">
+        <div className="lg:hidden mb-6">
+          <div className="bg-[#FFFDF9] rounded-2xl border border-[#E2D6C3] p-3 space-y-2.5">
             
             {/* 5 Circular Step Buttons (Finger Scrollable) */}
-            <div className="relative flex items-start justify-between gap-2 px-1 pt-1 overflow-x-auto no-scrollbar touch-pan-x">
+            <div className="relative flex items-start justify-between gap-1.5 px-0.5 pt-0.5 overflow-x-auto no-scrollbar touch-pan-x">
               {PROCESS_STEPS.map((s, idx) => {
                 const isSelected = activeStep === idx;
                 const shortLabels = ['Harvest', 'Sun-Dry', 'Spices', 'Barnis', 'Packing'];
@@ -159,10 +159,10 @@ export const MakingProcessPost = ({ onNavigate }) => {
                     key={s.step}
                     type="button"
                     onClick={() => setActiveStep(idx)}
-                    className="relative z-10 flex flex-col items-center gap-1.5 cursor-pointer focus:outline-none min-w-[64px] shrink-0"
+                    className="relative z-10 flex flex-col items-center gap-1 cursor-pointer focus:outline-none min-w-[58px] shrink-0"
                   >
                     <div
-                      className={`w-11 h-11 rounded-full overflow-hidden border-2 transition-colors flex items-center justify-center ${
+                      className={`w-10 h-10 rounded-full overflow-hidden border-2 transition-colors flex items-center justify-center ${
                         isSelected
                           ? 'border-[#B45309] ring-2 ring-[#F5A623]/40 bg-[#2D1810]'
                           : 'border-[#D8CBB8] bg-[#FAF4E6]'
@@ -175,7 +175,7 @@ export const MakingProcessPost = ({ onNavigate }) => {
                       />
                     </div>
                     <span
-                      className={`text-[11px] leading-tight tabular-nums whitespace-nowrap ${
+                      className={`text-[10.5px] leading-tight tabular-nums whitespace-nowrap ${
                         isSelected
                           ? 'font-semibold text-[#9A4707]'
                           : 'font-medium text-[#5A493F]'
@@ -192,72 +192,53 @@ export const MakingProcessPost = ({ onNavigate }) => {
             <div
               onTouchStart={handleTouchStart}
               onTouchEnd={handleTouchEnd}
-              className="pt-3 border-t border-[#E2D6C3] space-y-3.5 touch-pan-y"
+              className="pt-2.5 border-t border-[#E2D6C3] space-y-2.5 touch-pan-y"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-medium text-[#8C5E35] bg-[#FAF4E6] px-2.5 py-0.5 rounded-md border border-[#E2D6C3] tabular-nums">
+                <h3 className="font-serif font-semibold text-sm text-[#1F110B] leading-snug">
+                  {currentStep.title}
+                </h3>
+                <span className="shrink-0 text-[10px] font-medium text-[#8C5E35] bg-[#FAF4E6] px-2 py-0.5 rounded border border-[#E2D6C3] tabular-nums">
                   {currentStep.day}
                 </span>
               </div>
 
-              <h3 className="font-serif font-semibold text-base text-[#1F110B] leading-snug">
-                {currentStep.title}
-              </h3>
-
               {/* Step Photo with click-to-zoom */}
               <div 
                 onClick={() => setLightboxImage(currentStep)}
-                className="relative aspect-16/10 rounded-xl overflow-hidden border border-[#E2D6C3] bg-[#FAF4E6] cursor-pointer"
+                className="relative h-40 w-full rounded-xl overflow-hidden border border-[#E2D6C3] bg-[#FAF4E6] cursor-pointer"
               >
                 <img
                   src={currentStep.image}
                   alt={currentStep.title}
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute top-2 right-2 bg-black/60 text-white p-1.5 rounded-lg text-xs">
+                <div className="absolute top-2 right-2 bg-black/60 text-white p-1 rounded-md text-xs">
                   <ZoomIn className="w-3.5 h-3.5" />
                 </div>
-                <div className="absolute bottom-2 left-2 bg-[#F5A623] text-[#1F110B] text-[11px] font-medium px-2.5 py-0.5 rounded-md">
+                <div className="absolute bottom-2 left-2 bg-[#F5A623] text-[#1F110B] text-[10px] font-medium px-2 py-0.5 rounded">
                   {currentStep.phase}
                 </div>
               </div>
 
               {/* Subtitle & Description */}
               <div>
-                <p className="text-xs font-semibold text-[#1E5631] mb-1">
+                <p className="text-[11.5px] font-semibold text-[#1E5631] mb-0.5">
                   {currentStep.subtitle}
                 </p>
-                <p className="text-xs text-[#5A493F] leading-relaxed">
+                <p className="text-[11.5px] text-[#5A493F] leading-snug">
                   {currentStep.desc}
                 </p>
               </div>
 
-              {/* Artisan Quote Box */}
-              <div className="p-3.5 rounded-xl bg-[#FAF4E6] border border-[#E2D6C3] text-xs">
-                <p className="font-serif text-[#1F110B] leading-relaxed">
+              {/* Compact Artisan Quote Box */}
+              <div className="p-2.5 rounded-lg bg-[#FAF4E6] border border-[#E2D6C3] text-[11px]">
+                <p className="font-serif text-[#1F110B] leading-snug">
                   &ldquo;{currentStep.artisanQuote}&rdquo;
                 </p>
-                <span className="block text-[11px] font-medium text-[#5A493F] mt-1.5">
+                <span className="block text-[10px] font-medium text-[#5A493F] mt-1">
                   — {currentStep.artisanName} ({currentStep.artisanRole})
                 </span>
-              </div>
-
-              {/* Step Next / Previous navigation buttons */}
-              <div className="flex items-center justify-between pt-1">
-                <button
-                  onClick={handlePrev}
-                  className="text-xs font-medium text-[#2D1810] flex items-center gap-1 hover:text-[#1E5631] p-1 cursor-pointer"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                  <span>Previous Step</span>
-                </button>
-                <button
-                  onClick={handleNext}
-                  className="text-xs font-semibold text-[#9A4707] flex items-center gap-1 hover:underline p-1 cursor-pointer"
-                >
-                  <span>Next Step</span>
-                  <ChevronRight className="w-4 h-4" />
-                </button>
               </div>
             </div>
 
@@ -447,32 +428,29 @@ export const MakingProcessPost = ({ onNavigate }) => {
         </div>
 
         {/* Bottom Banner Strip CTA */}
-        <div className="bg-[#2D1810] rounded-2xl p-6 sm:p-8 text-[#FAF4E6] border border-[#4A2B1E] flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="space-y-1.5 text-center md:text-left">
-            <p className="text-xs sm:text-sm font-medium text-[#F5A623]">
-              Small-batch Rajasthan pickles
-            </p>
-            <h3 className="font-serif font-semibold text-2xl sm:text-3xl text-[#FAF4E6]">
+        <div className="bg-white rounded-2xl p-4 sm:p-6 text-[#1F110B] border border-gray-200 shadow-xs flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="space-y-1 text-center md:text-left">
+            <h3 className="font-serif font-semibold text-lg sm:text-2xl text-[#1F110B]">
               Taste Sun-Cured Homemade Pickles
             </h3>
-            <p className="text-xs sm:text-sm text-[#C7B5A5] max-w-xl">
-              37 traditional achar varieties in glass jars with free shipping above ₹499.
+            <p className="text-xs sm:text-sm text-gray-500 max-w-xl">
+              Traditional achar varieties in glass jars with free shipping above ₹499.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
+          <div className="flex items-center gap-2.5 shrink-0 w-full md:w-auto justify-center">
             <button
               onClick={() => onNavigate('all-products')}
-              className="px-5 py-2.5 bg-[#F5A623] hover:bg-[#E09415] text-[#1F110B] font-semibold text-sm rounded-xl transition-colors flex items-center gap-2 cursor-pointer"
+              className="flex-1 md:flex-none px-4 py-2.5 bg-[#F5A623] hover:bg-[#E09415] text-[#1F110B] font-semibold text-xs sm:text-sm rounded-xl transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
             >
-              <ShoppingBag className="w-4 h-4" />
-              <span>Order Homemade Pickles</span>
+              <ShoppingBag className="w-4 h-4 shrink-0" />
+              <span>Order Pickles</span>
             </button>
             <button
               onClick={() => onNavigate('combo-builder')}
-              className="px-5 py-2.5 bg-transparent hover:bg-white/10 text-[#FAF4E6] border border-white/25 font-medium text-sm rounded-xl transition-colors flex items-center gap-2 cursor-pointer"
+              className="flex-1 md:flex-none px-4 py-2.5 bg-gray-50 hover:bg-gray-100 text-[#1F110B] border border-gray-200 font-medium text-xs sm:text-sm rounded-xl transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
             >
-              <span>Build Custom Combo</span>
+              <span>Build Combo</span>
             </button>
           </div>
         </div>

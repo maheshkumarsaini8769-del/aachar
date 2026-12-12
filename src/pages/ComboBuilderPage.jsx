@@ -304,133 +304,85 @@ export const ComboBuilderPage = ({ onNavigate, viewParams }) => {
   });
 
   return (
-    <div className="bg-transparent min-h-screen pb-32">
+    <div className="bg-white min-h-screen pb-32">
       
-      {/* 1. HEADER BANNER */}
-      <div className="bg-gradient-to-b from-[#2A150B] via-[#3D2314] to-[#2D1810] text-white pt-8 pb-14 border-b-2 border-amber-500/30">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-          
-          {/* Breadcrumb */}
-          <nav className="flex items-center gap-1.5 text-xs text-amber-200 mb-4 font-bold">
-            <button onClick={() => onNavigate('home')} className="hover:text-[#FBBF24] transition-colors cursor-pointer">
-              Home
-            </button>
-            <ChevronRight className="w-3.5 h-3.5 text-amber-300" />
-            <span className="text-white font-extrabold">Build Your Own Achar Combo</span>
-          </nav>
-
-          <div className="text-center max-w-2xl mx-auto space-y-3.5">
-            <div className="inline-flex items-center gap-1.5 bg-amber-400/20 border border-amber-400/50 px-4 py-1.5 rounded-full text-xs font-black text-[#FBBF24]">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>MARUSTHALI ACHAR • CUSTOM COMBO BUILDER</span>
-            </div>
-
-            <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight drop-shadow-sm">
-              Build Your Own <br className="hidden sm:inline" />
-              <span className="text-[#FBBF24]">Achar Combo Pack</span>
-            </h1>
-
-            <p className="text-xs sm:text-sm text-amber-50 font-semibold leading-relaxed max-w-xl mx-auto">
-              Choose your Combo Box size (2, 3, or 4 Jars), click on your favorite Marusthali Achar Jar Boxes below to fill your slots, and get up to <strong className="text-[#FBBF24] font-extrabold">23% bundle savings</strong>!
-            </p>
-
-            {/* 3-Step Breadcrumb Bar */}
-            <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 pt-3 text-xs font-extrabold text-white">
-              <span className="bg-black/45 px-3.5 py-1.5 rounded-full border border-amber-400/50 text-amber-100">
-                1. Choose Combo Size
-              </span>
-              <span className="text-[#FBBF24] font-black">→</span>
-              <span className="bg-black/45 px-3.5 py-1.5 rounded-full border border-amber-400/50 text-amber-100">
-                2. Fill Your Achar Jar Boxes
-              </span>
-              <span className="text-[#FBBF24] font-black">→</span>
-              <span className="bg-black/45 px-3.5 py-1.5 rounded-full border border-amber-400/50 text-amber-100">
-                3. Add Combo to Cart
-              </span>
-            </div>
-          </div>
-
-        </div>
+      {/* Compact Clean Header */}
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-4 pb-3 border-b border-gray-100">
+        <h1 className="font-serif text-xl sm:text-2xl font-bold text-[#1F110B]">
+          Build Your Combo
+        </h1>
+        <p className="text-xs text-gray-500 mt-0.5">
+          Pick a box size and select your favorite pickle jars.
+        </p>
       </div>
 
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 -mt-4 space-y-8">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-4 space-y-5">
         
         {/* ================= STEP 1: CHOOSE COMBO BOX SIZE ================= */}
-        <section className="bg-white rounded-3xl p-5 sm:p-7 border border-[#E8DDCD] shadow-sm">
-          <div className="flex items-center justify-between pb-4 border-b border-[#EFE8DD] mb-5">
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="w-6 h-6 rounded-full bg-[#D97706] text-white text-xs font-black flex items-center justify-center">1</span>
-                <h2 className="font-serif text-lg sm:text-xl font-bold text-[#1F110B]">
-                  Select Combo Box Size
-                </h2>
-              </div>
-              <p className="text-xs text-[#4A3B32] font-bold mt-0.5">
-                How many Marusthali Achar Jar Boxes would you like in your combo?
-              </p>
-            </div>
-            <span className="text-[11px] font-extrabold text-[#1E5631] bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
-              Save Up to ₹250 on Combos
-            </span>
+        <section className="bg-white rounded-2xl p-4 sm:p-6 border border-gray-200 shadow-xs">
+          <div className="flex items-center gap-2 pb-3 border-b border-gray-100 mb-4">
+            <span className="w-5 h-5 rounded-full bg-[#D97706] text-white text-[11px] font-bold flex items-center justify-center">1</span>
+            <h2 className="font-serif text-base sm:text-lg font-bold text-[#1F110B]">
+              Select Combo Size
+            </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             {COMBO_PACK_OPTIONS.map(pack => {
               const isSelected = selectedPack.id === pack.id;
               return (
                 <button
                   key={pack.id}
                   onClick={() => handlePackChange(pack)}
-                  className={`text-left p-4 sm:p-5 rounded-2xl border-2 transition-all relative flex flex-col justify-between cursor-pointer ${
+                  className={`text-left p-3 sm:p-4 rounded-xl border-2 transition-all relative flex flex-col justify-between cursor-pointer ${
                     isSelected
-                      ?'border-[#D97706] bg-[#FFF9EE] shadow-md ring-2 ring-[#D97706]/40'
-                      :'border-[#E8DDCD] bg-white hover:border-[#D97706]/60 hover:bg-[#FAF6EE]'
+                      ? 'border-[#D97706] bg-[#FFFDF9] shadow-sm'
+                      : 'border-gray-200 bg-white hover:border-gray-300'
                   }`}
                 >
                   {pack.popular && (
-                    <span className="absolute -top-3 left-4 bg-[#F5A623] text-[#1F110B] font-black text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full shadow-xs">
-                      ⭐ Most Popular Combo
+                    <span className="absolute -top-2.5 left-3 bg-[#F5A623] text-[#1F110B] font-bold text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full">
+                      Popular
                     </span>
                   )}
                   {pack.bestValue && (
-                    <span className="absolute -top-3 left-4 bg-[#1E5631] text-white font-black text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full shadow-xs">
-                       Best Value Pack
+                    <span className="absolute -top-2.5 left-3 bg-[#1E5631] text-white font-bold text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full">
+                      Best Value
                     </span>
                   )}
 
-                  <div className="space-y-2.5">
-                    <div className="relative h-36 w-full rounded-xl overflow-hidden border border-[#E5D9C5] bg-[#FAF6EE]">
+                  <div className="flex sm:block items-center gap-3">
+                    <div className="relative w-20 h-20 sm:w-full sm:h-32 shrink-0 rounded-lg overflow-hidden border border-gray-200 bg-gray-50">
                       <img src={pack.image} alt={pack.name} className="w-full h-full object-cover" />
-                      <span className="absolute top-2 left-2 text-[10px] font-black text-[#FBBF24] bg-[#2D1810]/90 px-2 py-0.5 rounded">
-                        {pack.requiredCount} Jar Boxes
+                      <span className="hidden sm:inline-block absolute top-2 left-2 text-[10px] font-bold text-white bg-black/75 px-2 py-0.5 rounded">
+                        {pack.requiredCount} Jars
                       </span>
-                      <span className="absolute top-2 right-2 text-[10px] font-black text-white bg-red-600 px-2 py-0.5 rounded">
+                      <span className="absolute top-1 right-1 sm:top-2 sm:right-2 text-[9px] sm:text-[10px] font-bold text-white bg-red-600 px-1.5 py-0.5 rounded">
                         {pack.discount}
                       </span>
                     </div>
 
-                    <div>
-                      <h3 className="font-serif font-black text-base sm:text-lg text-[#1F110B]">
+                    <div className="flex-1 min-w-0 sm:mt-2.5">
+                      <h3 className="font-serif font-bold text-sm sm:text-base text-[#1F110B] truncate">
                         {pack.name}
                       </h3>
-                      <p className="text-xs text-[#4A3B32] font-medium mt-0.5">
-                        {pack.desc}
+                      <p className="text-[11px] text-gray-500 mt-0.5 line-clamp-1">
+                        {pack.requiredCount} Jars • {pack.desc}
                       </p>
+                      <div className="flex items-baseline justify-between mt-1.5 sm:pt-2 sm:border-t sm:border-gray-100">
+                        <div>
+                          <span className="text-base sm:text-lg font-extrabold text-[#1F110B]">
+                            ₹{pack.price}
+                          </span>
+                          <span className="text-[11px] text-gray-400 line-through ml-1.5">
+                            ₹{pack.mrp}
+                          </span>
+                        </div>
+                        <span className="text-[11px] font-semibold text-[#1E5631]">
+                          Save ₹{pack.savings}
+                        </span>
+                      </div>
                     </div>
-                  </div>
-
-                  <div className="pt-3 border-t border-[#EFE8DD] mt-3 flex items-baseline justify-between">
-                    <div>
-                      <span className="text-xl sm:text-2xl font-black text-[#1F110B]">
-                        ₹{pack.price}
-                      </span>
-                      <span className="text-xs text-gray-400 line-through ml-1.5 font-bold">
-                        ₹{pack.mrp}
-                      </span>
-                    </div>
-                    <span className="text-xs font-extrabold text-[#1E5631]">
-                      Save ₹{pack.savings}
-                    </span>
                   </div>
                 </button>
               );
@@ -439,65 +391,58 @@ export const ComboBuilderPage = ({ onNavigate, viewParams }) => {
         </section>
 
         {/* ================= STEP 2: LIVE ACHAR BOX SLOTS & FLAVOUR JAR BOXES ================= */}
-        <section className="bg-white rounded-3xl p-5 sm:p-7 border border-[#E8DDCD] shadow-sm space-y-6">
+        <section className="bg-white rounded-2xl p-4 sm:p-6 border border-gray-200 shadow-xs space-y-4">
           
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#EFE8DD] gap-2">
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="w-6 h-6 rounded-full bg-[#D97706] text-white text-xs font-black flex items-center justify-center">2</span>
-                <h2 className="font-serif text-lg sm:text-xl font-bold text-[#1F110B]">
-                  Choose Your Achar Jar Boxes ({selectedFlavours.length} of {selectedPack.requiredCount} Boxes Filled)
-                </h2>
-              </div>
-              <p className="text-xs text-[#4A3B32] font-bold mt-0.5">
-                Click on any Marusthali Achar Jar Box below to place it into your Combo Box slots.
-              </p>
+          <div className="flex items-center justify-between pb-3 border-b border-gray-100 gap-2">
+            <div className="flex items-center gap-2">
+              <span className="w-5 h-5 rounded-full bg-[#D97706] text-white text-[11px] font-bold flex items-center justify-center">2</span>
+              <h2 className="font-serif text-base sm:text-lg font-bold text-[#1F110B]">
+                Choose Pickles ({selectedFlavours.length}/{selectedPack.requiredCount})
+              </h2>
             </div>
 
-            <div className="flex items-center gap-2 self-start sm:self-auto">
+            <div className="flex items-center gap-2">
               <button
                 onClick={handleAutoFill}
-                className="inline-flex items-center gap-1.5 bg-[#FAF5EC] hover:bg-amber-100 text-[#1F110B] text-xs font-extrabold px-3.5 py-2 rounded-xl border border-amber-300 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1 bg-amber-50 hover:bg-amber-100 text-[#1F110B] text-[11px] font-semibold px-2.5 py-1.5 rounded-lg border border-amber-200 transition-colors cursor-pointer"
               >
-                <Zap className="w-3.5 h-3.5 fill-current text-amber-600" />
-                <span>Auto-Fill Bestsellers</span>
+                <Zap className="w-3 h-3 fill-current text-amber-600" />
+                <span>Auto-Fill</span>
               </button>
               {selectedFlavours.length > 0 && (
                 <button
                   onClick={handleClearAll}
-                  className="inline-flex items-center gap-1 text-red-700 hover:bg-red-50 text-xs font-extrabold px-3 py-2 rounded-xl border border-red-200 transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1 text-red-600 hover:bg-red-50 text-[11px] font-semibold px-2.5 py-1.5 rounded-lg border border-red-200 transition-colors cursor-pointer"
                 >
                   <RotateCcw className="w-3 h-3" />
-                  <span>Empty Box</span>
+                  <span>Clear</span>
                 </button>
               )}
             </div>
           </div>
 
-          {/* --- LIVE ACHAR BOX TRAY (VISUAL RECTANGULAR ACHAR BOXES) --- */}
-          <div className="bg-gradient-to-br from-[#2D1810] via-[#3D2314] to-[#2D1810] rounded-2xl p-4 sm:p-6 border-2 border-[#F5A623]/60 shadow-inner">
-            <div className="flex items-center justify-between mb-4 text-xs font-extrabold">
-              <span className="text-white flex items-center gap-2">
-                <Package className="w-4 h-4 text-[#FBBF24]" />
-                <span>Your {selectedPack.name}:</span>
-                <span className={isBoxComplete ?'text-emerald-300':'text-[#FBBF24]'}>
-                  {isBoxComplete 
-                    ?'✓ All Achar Boxes Packed!'
-                    : `Select ${remainingCount} more Achar Box${remainingCount > 1 ?'es':''}`}
+          {/* --- COMPACT LIVE ACHAR BOX TRAY --- */}
+          <div className="bg-gray-50 rounded-xl p-3 border border-gray-200">
+            <div className="flex items-center justify-between mb-2.5 text-[11px] font-semibold">
+              <span className="text-[#1F110B] flex items-center gap-1.5">
+                <Package className="w-3.5 h-3.5 text-[#D97706]" />
+                <span>{selectedPack.name}</span>
+                <span className={isBoxComplete ? 'text-[#1E5631]' : 'text-amber-700'}>
+                  • {isBoxComplete ? 'Ready' : `Add ${remainingCount} more`}
                 </span>
               </span>
-              <span className="text-[#1F110B] bg-[#FBBF24] px-3 py-1 rounded-full font-black">
-                {selectedFlavours.length} / {selectedPack.requiredCount} Boxes
+              <span className="text-[#1F110B] bg-amber-100 px-2 py-0.5 rounded-full font-bold">
+                {selectedFlavours.length} / {selectedPack.requiredCount}
               </span>
             </div>
 
-            {/* Slots Grid */}
-            <div className={`grid gap-4 ${
+            {/* Compact Slots Grid */}
+            <div className={`grid gap-2.5 ${
               selectedPack.requiredCount === 2 
-                ?'grid-cols-2 max-w-xl mx-auto'
+                ? 'grid-cols-2'
                 : selectedPack.requiredCount === 3 
-                ?'grid-cols-1 sm:grid-cols-3 max-w-3xl mx-auto'
-                :'grid-cols-2 sm:grid-cols-4'
+                ? 'grid-cols-3'
+                : 'grid-cols-2 sm:grid-cols-4'
             }`}>
               {Array.from({ length: selectedPack.requiredCount }).map((_, idx) => {
                 const flavourId = selectedFlavours[idx];
@@ -506,56 +451,37 @@ export const ComboBuilderPage = ({ onNavigate, viewParams }) => {
                 return (
                   <div 
                     key={idx}
-                    className={`rounded-2xl p-3 flex flex-col justify-between transition-all ${
+                    className={`rounded-xl p-2 flex flex-col justify-between transition-all ${
                       flavour 
-                        ?'bg-white border-2 border-[#FBBF24] shadow-md'
-                        :'border-2 border-dashed border-amber-300/60 bg-white/10 min-h-[210px] items-center justify-center text-center'
+                        ? 'bg-white border border-[#D97706] shadow-xs'
+                        : 'border border-dashed border-gray-300 bg-white/70 min-h-[76px] items-center justify-center text-center'
                     }`}
                   >
                     {flavour ? (
-                      <>
-                        <div className="w-full flex justify-between items-center mb-2">
-                          <span className="text-[10px] font-black uppercase bg-[#2D1810] text-[#FBBF24] px-2 py-0.5 rounded">
-                            Achar Box #{idx + 1}
-                          </span>
-                          <button
-                            onClick={() => handleRemoveFromSlot(idx)}
-                            className="text-red-600 hover:bg-red-50 p-1 rounded-lg cursor-pointer"
-                            title="Remove Box"
-                          >
-                            <Trash2 className="w-3.5 h-3.5" />
-                          </button>
-                        </div>
-
-                        <div className="w-full h-32 sm:h-36 rounded-xl overflow-hidden border border-[#E5D9C5] bg-[#FAF6EE] relative">
-                          <img
-                            src={flavour.image}
-                            alt={flavour.name}
-                            className="w-full h-full object-cover"
-                          />
-                          <span className="absolute bottom-1.5 right-1.5 bg-[#1E5631] text-white text-[9px] font-black px-2 py-0.5 rounded">
-                            400g Jar
-                          </span>
-                        </div>
-
-                        <div className="mt-2 text-left">
-                          <p className="text-xs sm:text-sm font-extrabold text-[#1F110B] line-clamp-1">
+                      <div className="flex items-center gap-2">
+                        <img
+                          src={flavour.image}
+                          alt={flavour.name}
+                          className="w-10 h-10 rounded-lg object-cover border border-gray-200 shrink-0"
+                        />
+                        <div className="flex-1 min-w-0">
+                          <p className="text-[11px] font-bold text-[#1F110B] truncate">
                             {flavour.name}
                           </p>
-                          <p className="text-[10px] font-bold text-[#B45309]">{flavour.spice}</p>
+                          <p className="text-[10px] text-gray-500 truncate">{flavour.weight}</p>
                         </div>
-                      </>
+                        <button
+                          onClick={() => handleRemoveFromSlot(idx)}
+                          className="text-red-500 hover:bg-red-50 p-1 rounded cursor-pointer shrink-0"
+                          title="Remove"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
                     ) : (
-                      <div className="space-y-1.5 py-4 text-center">
-                        <div className="w-11 h-11 rounded-2xl bg-amber-400/20 border border-amber-300/50 text-[#FBBF24] flex items-center justify-center mx-auto text-lg font-black">
-                          +
-                        </div>
-                        <span className="text-xs font-extrabold text-white block">
-                          Empty Achar Box #{idx + 1}
-                        </span>
-                        <span className="text-[11px] text-amber-200 block">
-                          Click any Achar Jar below
-                        </span>
+                      <div className="py-1 text-center">
+                        <span className="text-xs font-bold text-gray-400 block">+ Box #{idx + 1}</span>
+                        <span className="text-[10px] text-gray-400">Tap below</span>
                       </div>
                     )}
                   </div>
@@ -567,10 +493,10 @@ export const ComboBuilderPage = ({ onNavigate, viewParams }) => {
           {/* --- CATEGORY FILTER TABS --- */}
           <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
             {[
-              { id:'all', label:'All 12 Achar Boxes'},
-              { id:'mango', label:'Mango Achar Boxes'},
-              { id:'spicy', label:'Spicy Mirch & Lasun Boxes'},
-              { id:'citrus', label:'Nimbu & Tangy Boxes'}
+              { id:'all', label:'All'},
+              { id:'mango', label:'Mango'},
+              { id:'spicy', label:'Spicy'},
+              { id:'citrus', label:'Nimbu & Tangy'}
             ].map(tab => (
               <button
                 key={tab.id}
@@ -587,7 +513,7 @@ export const ComboBuilderPage = ({ onNavigate, viewParams }) => {
           </div>
 
           {/* --- 12 ACHAR JAR BOXES GRID --- */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
             {filteredFlavours.map(flavour => {
               const isSelected = selectedFlavours.includes(flavour.id);
               const isBoxFull = selectedFlavours.length >= selectedPack.requiredCount && !isSelected;
@@ -596,71 +522,64 @@ export const ComboBuilderPage = ({ onNavigate, viewParams }) => {
                 <div
                   key={flavour.id}
                   onClick={() => !isBoxFull && handleToggleFlavour(flavour.id)}
-                  className={`p-3.5 sm:p-4 rounded-2xl border-2 transition-all flex flex-col justify-between cursor-pointer ${
+                  className={`p-2.5 sm:p-3 rounded-xl border transition-all flex flex-col justify-between cursor-pointer ${
                     isSelected
-                      ?'border-[#1E5631] bg-emerald-50/70 shadow-md ring-2 ring-[#1E5631]/20'
+                      ? 'border-[#1E5631] bg-emerald-50/60 shadow-sm'
                       : isBoxFull
-                      ?'border-[#E8DDCD] bg-gray-50 opacity-60 cursor-not-allowed'
-                      :'border-[#E8DDCD] bg-white hover:border-[#D97706] hover:shadow-md'
+                      ? 'border-gray-200 bg-gray-50 opacity-55 cursor-not-allowed'
+                      : 'border-gray-200 bg-white hover:border-[#D97706]'
                   }`}
                 >
-                  <div className="space-y-2.5">
-                    {/* Rectangular/Square Achar Jar Box Image */}
-                    <div className="relative w-full aspect-square rounded-xl overflow-hidden border border-[#D5C7B8] bg-[#FAF6EE] shadow-2xs">
+                  <div className="space-y-2">
+                    {/* Square Jar Image (No overlay badge) */}
+                    <div className="relative w-full aspect-square rounded-lg overflow-hidden border border-gray-100 bg-gray-50">
                       <img
                         src={flavour.image}
                         alt={flavour.name}
-                        className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                        className="w-full h-full object-cover"
                       />
-                      <span className="absolute top-2 left-2 bg-[#2D1810]/90 text-[#FBBF24] text-[10px] font-black px-2 py-0.5 rounded-md">
-                        {flavour.tag}
-                      </span>
                       {isSelected && (
-                        <div className="absolute inset-0 bg-[#1E5631]/40 flex items-center justify-center text-white">
-                          <div className="bg-[#1E5631] text-white px-3 py-1.5 rounded-full text-xs font-black flex items-center gap-1 shadow-lg">
-                            <Check className="w-4 h-4 stroke-[3]" /> In Box
+                        <div className="absolute inset-0 bg-[#1E5631]/35 flex items-center justify-center text-white">
+                          <div className="bg-[#1E5631] text-white px-2.5 py-1 rounded-full text-[11px] font-bold flex items-center gap-1 shadow">
+                            <Check className="w-3.5 h-3.5 stroke-[3]" /> Added
                           </div>
                         </div>
                       )}
                     </div>
 
                     <div>
-                      <div className="flex items-center justify-between text-[10px] font-extrabold text-[#6B5744] mb-1">
-                        <span>{flavour.weight}</span>
-                        <span>{flavour.spice}</span>
-                      </div>
-                      <h4 className="font-serif font-black text-sm sm:text-base text-[#1F110B] line-clamp-1">
+                      <h4 className="font-serif font-bold text-xs sm:text-sm text-[#1F110B] line-clamp-1">
                         {flavour.name}
                       </h4>
-                      <p className="text-[11px] text-[#4A3B32] font-medium line-clamp-2 mt-1 leading-snug">
-                        {flavour.desc}
+                      <p className="text-[11px] text-gray-500 mt-0.5">
+                        400g • {flavour.spice}
                       </p>
                     </div>
                   </div>
 
-                  <div className="pt-3 mt-3 border-t border-[#EFE8DD]">
+                  <div className="pt-2 mt-2">
                     <button
                       type="button"
                       disabled={isBoxFull}
-                      className={`w-full py-2 px-3 rounded-xl text-xs font-black flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+                      className={`w-full py-1.5 px-2.5 rounded-lg text-xs font-bold flex items-center justify-center gap-1 transition-all cursor-pointer ${
                         isSelected
-                          ?'bg-[#1E5631] text-white shadow-xs'
+                          ? 'bg-[#1E5631] text-white'
                           : isBoxFull
-                          ?'bg-gray-200 text-gray-500'
-                          :'bg-[#F5A623] hover:bg-[#E09415] text-[#1F110B] shadow-xs'
+                          ? 'bg-gray-200 text-gray-500'
+                          : 'bg-[#F5A623] hover:bg-[#E09415] text-[#1F110B]'
                       }`}
                     >
                       {isSelected ? (
                         <>
                           <Check className="w-3.5 h-3.5 stroke-[3]" />
-                          <span>Added in Box</span>
+                          <span>Added</span>
                         </>
                       ) : isBoxFull ? (
-                        <span>Combo Box Full</span>
+                        <span>Box Full</span>
                       ) : (
                         <>
                           <Plus className="w-3.5 h-3.5 stroke-[3]" />
-                          <span>Add Achar Box</span>
+                          <span>Add</span>
                         </>
                       )}
                     </button>
@@ -673,90 +592,84 @@ export const ComboBuilderPage = ({ onNavigate, viewParams }) => {
         </section>
 
         {/* ================= STEP 3 (OPTIONAL): ADD NOTE ================= */}
-        <section className="bg-white rounded-3xl p-5 sm:p-7 border border-[#E8DDCD] shadow-sm">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#EFE8DD] gap-2">
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="w-6 h-6 rounded-full bg-[#1E5631] text-white text-xs font-black flex items-center justify-center">3</span>
-                <h2 className="font-serif text-lg sm:text-xl font-bold text-[#1F110B]">
-                  Special Packing Note (Optional)
+        {/* ================= STEP 3 (OPTIONAL): GIFT NOTE ================= */}
+        <section className="bg-white rounded-2xl p-4 sm:p-5 border border-gray-200 shadow-xs">
+          <div
+            onClick={() => setIncludeGiftNote(prev => !prev)}
+            className="flex items-center justify-between gap-2 cursor-pointer select-none"
+          >
+            <div className="flex items-center gap-2">
+              <span className="w-5 h-5 rounded-full bg-[#1E5631] text-white text-[11px] font-bold flex items-center justify-center">3</span>
+              <div>
+                <h2 className="font-serif text-base sm:text-lg font-bold text-[#1F110B] leading-tight">
+                  Gift Note <span className="text-xs font-normal text-gray-400">(Optional)</span>
                 </h2>
               </div>
-              <p className="text-xs text-[#4A3B32] font-medium mt-0.5">
-                Sending this Combo Pack to family or friends? Add a complimentary greeting note inside the box.
-              </p>
             </div>
 
-            <label className="flex items-center gap-2 cursor-pointer bg-[#FAF5EC] px-3.5 py-1.5 rounded-full border border-amber-300 self-start sm:self-auto">
-              <input
-                type="checkbox"
-                checked={includeGiftNote}
-                onChange={(e) => setIncludeGiftNote(e.target.checked)}
-                className="w-4 h-4 rounded text-emerald-600 focus:ring-amber-500 cursor-pointer"
+            <button
+              type="button"
+              role="switch"
+              aria-checked={includeGiftNote}
+              onClick={(e) => {
+                e.stopPropagation();
+                setIncludeGiftNote(prev => !prev);
+              }}
+              className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors cursor-pointer ${
+                includeGiftNote ? 'bg-[#1E5631]' : 'bg-gray-300'
+              }`}
+            >
+              <span
+                className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white transition-transform ${
+                  includeGiftNote ? 'translate-x-4.5' : 'translate-x-1'
+                }`}
               />
-              <span className="text-xs font-extrabold text-[#1F110B]">
-                Add Note to Box
-              </span>
-            </label>
+            </button>
           </div>
 
           {includeGiftNote && (
-            <div className="pt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 animate-fadeIn">
-              <div>
-                <label className="text-xs font-extrabold text-[#1F110B] block mb-1">To (Receiver Name)</label>
-                <input
-                  type="text"
-                  placeholder="e.g. Papa & Maa"
-                  value={giftNoteData.to}
-                  onChange={(e) => setGiftNoteData({ ...giftNoteData, to: e.target.value })}
-                  className="w-full bg-[#FAF5EC] border border-[#D5C7B8] rounded-xl px-3 py-2 text-xs font-bold text-[#1F110B] focus:outline-none focus:border-amber-500"
-                />
+            <div className="pt-3.5 mt-3 border-t border-gray-100 space-y-2.5 animate-fadeIn">
+              <div className="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label className="text-[11px] font-medium text-gray-600 block mb-1">To</label>
+                  <input
+                    type="text"
+                    placeholder="Receiver name"
+                    value={giftNoteData.to}
+                    onChange={(e) => setGiftNoteData({ ...giftNoteData, to: e.target.value })}
+                    className="w-full bg-white border border-gray-300 rounded-lg px-2.5 py-2 text-xs text-[#1F110B] focus:outline-none focus:border-[#D97706]"
+                  />
+                </div>
+
+                <div>
+                  <label className="text-[11px] font-medium text-gray-600 block mb-1">From</label>
+                  <input
+                    type="text"
+                    placeholder="Your name"
+                    value={giftNoteData.from}
+                    onChange={(e) => setGiftNoteData({ ...giftNoteData, from: e.target.value })}
+                    className="w-full bg-white border border-gray-300 rounded-lg px-2.5 py-2 text-xs text-[#1F110B] focus:outline-none focus:border-[#D97706]"
+                  />
+                </div>
               </div>
 
               <div>
-                <label className="text-xs font-extrabold text-[#1F110B] block mb-1">From (Your Name)</label>
-                <input
-                  type="text"
-                  placeholder="e.g. Mahesh"
-                  value={giftNoteData.from}
-                  onChange={(e) => setGiftNoteData({ ...giftNoteData, from: e.target.value })}
-                  className="w-full bg-[#FAF5EC] border border-[#D5C7B8] rounded-xl px-3 py-2 text-xs font-bold text-[#1F110B] focus:outline-none focus:border-amber-500"
-                />
-              </div>
-
-              <div>
-                <label className="text-xs font-extrabold text-[#1F110B] block mb-1">Message</label>
-                <input
-                  type="text"
-                  placeholder="e.g. Homemade Rajasthani achar from Sikar!"
+                <div className="flex items-center justify-between mb-1">
+                  <label className="text-[11px] font-medium text-gray-600">Message</label>
+                  <span className="text-[10px] text-gray-400">{giftNoteData.message.length}/120</span>
+                </div>
+                <textarea
+                  rows={2}
+                  maxLength={120}
+                  placeholder="Write a short message for the box..."
                   value={giftNoteData.message}
                   onChange={(e) => setGiftNoteData({ ...giftNoteData, message: e.target.value })}
-                  className="w-full bg-[#FAF5EC] border border-[#D5C7B8] rounded-xl px-3 py-2 text-xs font-bold text-[#1F110B] focus:outline-none focus:border-amber-500"
+                  className="w-full bg-white border border-gray-300 rounded-lg px-2.5 py-2 text-xs text-[#1F110B] focus:outline-none focus:border-[#D97706] resize-none"
                 />
               </div>
             </div>
           )}
         </section>
-
-        {/* 4 Trust Inclusions */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center text-xs font-extrabold text-[#1F110B]">
-          <div className="bg-white rounded-2xl p-3 border border-[#E8DDCD]">
-            <span className="text-base block mb-0.5"></span>
-            <span>100% Mustard Oil</span>
-          </div>
-          <div className="bg-white rounded-2xl p-3 border border-[#E8DDCD]">
-            <span className="text-base block mb-0.5"></span>
-            <span>Marusthali Combo Box</span>
-          </div>
-          <div className="bg-white rounded-2xl p-3 border border-[#E8DDCD]">
-            <span className="text-base block mb-0.5"></span>
-            <span>Free Wooden Spoon</span>
-          </div>
-          <div className="bg-white rounded-2xl p-3 border border-[#E8DDCD]">
-            <span className="text-base block mb-0.5"></span>
-            <span>Safe Courier Packing</span>
-          </div>
-        </div>
 
       </div>
 

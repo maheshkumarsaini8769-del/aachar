@@ -183,8 +183,8 @@ export const CartDrawer = ({ onNavigate }) => {
                       Pack: {item.size}
                     </span>
                     {item.customNote && (
-                      <div className="mt-1 text-[10px] font-semibold text-amber-900 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-md leading-snug">
-                         Custom: {item.customNote}
+                      <div className="mt-1 text-[10px] font-bold text-yellow-800 bg-yellow-100 border border-yellow-300 px-2 py-0.5 rounded-md leading-snug w-fit">
+                        Custom: {item.customNote}
                       </div>
                     )}
                   </div>

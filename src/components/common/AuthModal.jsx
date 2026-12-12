@@ -6,9 +6,9 @@ const OTP_LENGTH = 6;
 const EXPECTED_OTP = '000000';
 
 export const AuthModal = () => {
-  const { isAuthModalOpen, closeAuthModal, login, register, checkUserByPhone } = useAuth();
+  const { isAuthModalOpen, closeAuthModal, login, checkUserByPhone } = useAuth();
 
-  // Steps: 'phone' -> 'otp' -> (if new user) 'register_details'
+  // Steps: 'phone' -> 'otp'
   const [step, setStep] = useState('phone');
   const [phone, setPhone] = useState('');
   const [otpDigits, setOtpDigits] = useState(Array(OTP_LENGTH).fill(''));
@@ -17,15 +17,24 @@ export const AuthModal = () => {
   const [errorMsg, setErrorMsg] = useState('');
   const otpRefs = useRef([]);
 
-  const [profileForm, setProfileForm] = useState({
-    name: '',
-    email: '',
-    pincode: '',
-    city: '',
-    addressLine: ''
-  });
-
   if (!isAuthModalOpen) return null;
+
+  const requestMobilePermissionsAfterOtp = () => {
+    try {
+      if (typeof navigator !== 'undefined' && navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          () => {},
+          () => {},
+          { enableHighAccuracy: false, timeout: 8000, maximumAge: 60000 }
+        );
+      }
+    } catch {}
+    try {
+      if (typeof window !== 'undefined' && 'Notification' in window && Notification.permission === 'default') {
+        Notification.requestPermission().catch(() => {});
+      }
+    } catch {}
+  };
 
   const resetModal = () => {
     setStep('phone');
@@ -33,7 +42,6 @@ export const AuthModal = () => {
     setOtpDigits(Array(OTP_LENGTH).fill(''));
     setExistingUser(null);
     setErrorMsg('');
-    setProfileForm({ name: '', email: '', pincode: '', city: '', addressLine: '' });
   };
 
   const handleClose = () => {
@@ -43,10 +51,6 @@ export const AuthModal = () => {
 
   const handleCrossClick = () => {
     setErrorMsg('');
-    if (step === 'register_details') {
-      setStep('otp');
-      return;
-    }
     if (step === 'otp') {
       setOtpDigits(Array(OTP_LENGTH).fill(''));
       setStep('phone');
@@ -131,33 +135,8 @@ export const AuthModal = () => {
 
     setErrorMsg('');
     const cleanPhone = phone.replace(/\D/g, '');
-
-    if (existingUser) {
-      login(cleanPhone, existingUser.name);
-      resetModal();
-    } else {
-      setStep('register_details');
-    }
-  };
-
-  // Step 3 (New User Only): Save details and complete registration
-  const handleCompleteRegistration = (e) => {
-    e.preventDefault();
-    if (!profileForm.name.trim()) {
-      setErrorMsg('Please enter your full name.');
-      return;
-    }
-
-    setErrorMsg('');
-    const cleanPhone = phone.replace(/\D/g, '');
-    register({
-      phone: cleanPhone,
-      name: profileForm.name.trim(),
-      email: profileForm.email.trim(),
-      pincode: profileForm.pincode.trim(),
-      city: profileForm.city.trim(),
-      addressLine: profileForm.addressLine.trim()
-    });
+    login(cleanPhone, existingUser?.name);
+    requestMobilePermissionsAfterOtp();
     resetModal();
   };
 
@@ -178,12 +157,10 @@ export const AuthModal = () => {
             <h3 className="font-serif text-2xl font-bold text-[#1F110B]">
               {step === 'phone' && 'Sign In'}
               {step === 'otp' && 'Verify OTP'}
-              {step === 'register_details' && 'Complete Your Profile'}
             </h3>
             <p className="text-sm text-[#6E5246] mt-1">
               {step === 'phone' && 'Enter your mobile number to continue.'}
               {step === 'otp' && 'Enter OTP'}
-              {step === 'register_details' && 'Add your details to finish.'}
             </p>
           </div>
 
@@ -285,75 +262,6 @@ export const AuthModal = () => {
               >
                 <CheckCircle2 className="w-4 h-4" />
                 <span>{existingUser ? 'Verify & Sign In' : 'Verify & Continue'}</span>
-              </button>
-            </form>
-          )}
-
-          {/* STEP 3: NEW USER REGISTRATION DETAILS (AUTO-ROUTED WHEN NOT REGISTERED) */}
-          {step ==='register_details'&& (
-            <form onSubmit={handleCompleteRegistration} className="space-y-3.5">
-              <div>
-                <label className="block text-xs font-semibold text-[#4A3B32] mb-1">
-                  Full Name *
-                </label>
-                <input
-                  type="text"
-                  value={profileForm.name}
-                  onChange={(e) => setProfileForm({ ...profileForm, name: e.target.value })}
-                  placeholder="Enter your full name"
-                  className="w-full border border-[#D8C7B4] focus:border-[#B45309] rounded-xl bg-[#FDFBF7] px-3.5 py-2.5 text-sm text-[#1F110B] focus:outline-none"
-                  autoFocus
-                  required
-                />
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs font-semibold text-[#4A3B32] mb-1">
-                    Pincode
-                  </label>
-                  <input
-                    type="text"
-                    maxLength={6}
-                    value={profileForm.pincode}
-                    onChange={(e) => setProfileForm({ ...profileForm, pincode: e.target.value.replace(/\D/g,'') })}
-                    placeholder="e.g. 332001"
-                    className="w-full border border-[#D8C7B4] focus:border-[#B45309] rounded-xl bg-[#FDFBF7] px-3.5 py-2.5 text-sm text-[#1F110B] focus:outline-none"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-[#4A3B32] mb-1">
-                    City
-                  </label>
-                  <input
-                    type="text"
-                    value={profileForm.city}
-                    onChange={(e) => setProfileForm({ ...profileForm, city: e.target.value })}
-                    placeholder="City"
-                    className="w-full border border-[#D8C7B4] focus:border-[#B45309] rounded-xl bg-[#FDFBF7] px-3.5 py-2.5 text-sm text-[#1F110B] focus:outline-none"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-[#4A3B32] mb-1">
-                  Email (Optional)
-                </label>
-                <input
-                  type="email"
-                  value={profileForm.email}
-                  onChange={(e) => setProfileForm({ ...profileForm, email: e.target.value })}
-                  placeholder="you@example.com"
-                  className="w-full border border-[#D8C7B4] focus:border-[#B45309] rounded-xl bg-[#FDFBF7] px-3.5 py-2.5 text-sm text-[#1F110B] focus:outline-none"
-                />
-              </div>
-
-              <button
-                type="submit"
-                className="w-full bg-[#2D1810] hover:bg-[#43251A] text-white font-semibold text-sm py-3.5 rounded-xl shadow-sm flex items-center justify-center gap-2 transition-all cursor-pointer mt-2"
-              >
-                <span>Create Account & Continue</span>
-                <ArrowRight className="w-4 h-4" />
               </button>
             </form>
           )}

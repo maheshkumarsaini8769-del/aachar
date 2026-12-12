@@ -137,7 +137,7 @@ export const CheckoutPage = ({ onNavigate, onOrderPlaced }) => {
   const [isProcessing, setIsProcessing] = useState(false);
   const [showOrderDetails, setShowOrderDetails] = useState(false);
 
-  const calculatedShipping = deliveryMethod ==='express'? 50 : (subtotal >= 499 ? 0 : 50);
+  const calculatedShipping = deliveryMethod ==='express'? 79 : (subtotal >= 499 ? 0 : 50);
   const orderTotal = Math.max(0, subtotal - discountAmount + calculatedShipping);
 
   // Auth Handlers
@@ -750,82 +750,86 @@ export const CheckoutPage = ({ onNavigate, onOrderPlaced }) => {
 
             {/* STEP 2: Delivery Method */}
             {step === 2 && (
-              <form onSubmit={handleDeliverySubmit} className="bg-white p-6 sm:p-8 rounded-3xl border border-brand-border shadow-warm space-y-5">
-                <div className="flex items-center justify-between border-b border-brand-border pb-3">
-                  <h3 className="font-serif text-lg font-bold text-brand-brown flex items-center gap-2">
-                    <Truck className="w-5 h-5 text-brand-yellow" />
-                    <span>Select Delivery Method</span>
+              <form onSubmit={handleDeliverySubmit} className="bg-white p-5 sm:p-6 rounded-2xl border border-gray-200 shadow-xs space-y-4 animate-fade-in">
+                <div className="flex items-center justify-between border-b border-gray-100 pb-3">
+                  <h3 className="font-serif text-lg font-bold text-[#1F110B] flex items-center gap-2">
+                    <Truck className="w-4 h-4 text-[#B45309]" />
+                    <span>Delivery Method</span>
                   </h3>
-                  <span className="text-xs text-brand-green font-bold">Step {isLoggedIn ?'2 of 3':'3 of 4'}</span>
+                  <span className="text-xs text-gray-500 font-medium">Step {isLoggedIn ?'2 of 3':'3 of 4'}</span>
                 </div>
 
-                <div className="space-y-3">
+                <div className="space-y-2.5">
                   <div
                     onClick={() => setDeliveryMethod('standard')}
-                    className={`p-4 rounded-2xl border-2 cursor-pointer transition-all flex items-center justify-between ${
+                    className={`p-3.5 rounded-xl border cursor-pointer transition-all duration-200 active:scale-[0.99] flex items-center justify-between gap-3 ${
                       deliveryMethod ==='standard'
-                        ?'border-brand-green bg-emerald-50/50 shadow-xs ring-1 ring-brand-green'
-                        :'border-brand-border bg-white hover:border-brand-yellow'
+                        ?'border-[#15803D] bg-emerald-50/40 shadow-xs'
+                        :'border-gray-200 bg-white hover:border-gray-300'
                     }`}
                   >
-                    <div className="flex items-center gap-3">
-                      <div className="w-5 h-5 rounded-full border-2 flex items-center justify-center border-brand-green">
-                        {deliveryMethod ==='standard'&& <div className="w-2.5 h-2.5 rounded-full bg-brand-green" />}
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors ${
+                        deliveryMethod === 'standard' ? 'border-[#15803D]' : 'border-gray-300'
+                      }`}>
+                        {deliveryMethod ==='standard'&& <div className="w-2 h-2 rounded-full bg-[#15803D] animate-scale-up" />}
                       </div>
-                      <div>
-                        <div className="font-bold text-xs sm:text-sm text-brand-brown">
-                          Standard Safe Delivery (Pan-India)
+                      <div className="min-w-0">
+                        <div className="font-bold text-xs sm:text-sm text-[#1F110B]">
+                          Standard Delivery
                         </div>
-                        <div className="text-[11px] text-brand-brownMuted mt-0.5">
-                          Estimated delivery in <strong>2-3 business days</strong> with shock-insulation
+                        <div className="text-[11px] text-gray-500 mt-0.5">
+                          2–3 business days
                         </div>
                       </div>
                     </div>
-                    <span className="text-xs font-bold text-brand-green">
+                    <span className="text-xs font-bold text-[#15803D] shrink-0">
                       {subtotal >= 499 ?'FREE':'₹50'}
                     </span>
                   </div>
 
                   <div
                     onClick={() => setDeliveryMethod('express')}
-                    className={`p-4 rounded-2xl border-2 cursor-pointer transition-all flex items-center justify-between ${
+                    className={`p-3.5 rounded-xl border cursor-pointer transition-all duration-200 active:scale-[0.99] flex items-center justify-between gap-3 ${
                       deliveryMethod ==='express'
-                        ?'border-brand-green bg-emerald-50/50 shadow-xs ring-1 ring-brand-green'
-                        :'border-brand-border bg-white hover:border-brand-yellow'
+                        ?'border-[#15803D] bg-emerald-50/40 shadow-xs'
+                        :'border-gray-200 bg-white hover:border-gray-300'
                     }`}
                   >
-                    <div className="flex items-center gap-3">
-                      <div className="w-5 h-5 rounded-full border-2 flex items-center justify-center border-brand-green">
-                        {deliveryMethod ==='express'&& <div className="w-2.5 h-2.5 rounded-full bg-brand-green" />}
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors ${
+                        deliveryMethod === 'express' ? 'border-[#15803D]' : 'border-gray-300'
+                      }`}>
+                        {deliveryMethod ==='express'&& <div className="w-2 h-2 rounded-full bg-[#15803D] animate-scale-up" />}
                       </div>
-                      <div>
-                        <div className="font-bold text-xs sm:text-sm text-brand-brown flex items-center gap-2">
-                          <span>Express Priority Dispatch (Next Flight)</span>
-                          <span className="bg-amber-100 text-amber-800 text-[10px] font-bold px-2 py-0.2 rounded-full">Fast</span>
+                      <div className="min-w-0">
+                        <div className="font-bold text-xs sm:text-sm text-[#1F110B] flex items-center gap-2">
+                          <span>Express Delivery</span>
+                          <span className="bg-amber-100 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded-full">Fast</span>
                         </div>
-                        <div className="text-[11px] text-brand-brownMuted mt-0.5">
-                          Dispatched same day via BlueDart Air (1-2 business days)
+                        <div className="text-[11px] text-gray-500 mt-0.5">
+                          1–2 business days
                         </div>
                       </div>
                     </div>
-                    <span className="text-xs font-bold text-brand-brown">
-                      ₹50
+                    <span className="text-xs font-bold text-[#1F110B] shrink-0">
+                      ₹79
                     </span>
                   </div>
                 </div>
 
-                <div className="pt-4 flex items-center justify-between border-t border-brand-border">
+                <div className="pt-3 flex items-center justify-between border-t border-gray-100">
                   <button
                     type="button"
                     onClick={() => setStep(1)}
-                    className="text-xs font-bold text-brand-brownMuted hover:text-brand-brown"
+                    className="text-xs font-semibold text-gray-500 hover:text-[#1F110B] cursor-pointer"
                   >
                     ← Edit Address
                   </button>
 
                   <button
                     type="submit"
-                    className="bg-brand-green hover:bg-brand-greenHover text-white px-8 py-3 rounded-xl text-xs font-bold flex items-center gap-2 shadow-xs transition-colors"
+                    className="bg-[#15803D] hover:bg-[#166534] text-white px-6 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 transition-colors cursor-pointer"
                   >
                     <span>Proceed to Payment</span>
                     <ArrowRight className="w-4 h-4" />
@@ -836,7 +840,7 @@ export const CheckoutPage = ({ onNavigate, onOrderPlaced }) => {
 
             {/* STEP 3: Payment */}
             {step === 3 && (
-              <div className="bg-white p-6 sm:p-8 rounded-3xl border border-brand-border shadow-warm space-y-6">
+              <div className="bg-white p-5 sm:p-6 rounded-2xl border border-gray-200 shadow-xs space-y-5 animate-fade-in">
                 <div className="flex items-center justify-between border-b border-brand-border pb-3">
                   <h3 className="font-serif text-lg font-bold text-brand-brown flex items-center gap-2">
                     <CreditCard className="w-5 h-5 text-brand-green" />

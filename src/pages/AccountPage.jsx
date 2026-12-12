@@ -61,6 +61,7 @@ export const AccountPage = ({ initialTab ='menu', initialOrderId = null, onNavig
     logout = () => {},
     deleteAccount = () => {},
     updateProfile = () => {},
+    changeLoginPhone = () => false,
     addAddress = () => {},
     deleteAddress = () => {},
     setDefaultAddress = () => {}
@@ -108,16 +109,27 @@ export const AccountPage = ({ initialTab ='menu', initialOrderId = null, onNavig
   const [selectedOrder, setSelectedOrder] = useState(null);
   const [copiedId, setCopiedId] = useState(null);
 
-  // Profile Edit State
+  // Profile Edit State (Flipkart-style)
   const [isEditingProfile, setIsEditingProfile] = useState(false);
+  const nameParts = (user?.name || 'Mahesh Saini').trim().split(/\s+/);
   const [profileForm, setProfileForm] = useState({
-    name: user?.name ||'Mahesh Saini',
-    email: user?.email ||'mahesh.saini@example.com',
-    phone: user?.phone ||'9876543210',
-    altPhone: user?.altPhone ||'9414012345',
-    city: user?.city ||'Sikar, Rajasthan',
-    dob: user?.dob ||'1998-08-15'
+    name: user?.name || 'Mahesh Saini',
+    firstName: nameParts[0] || '',
+    lastName: nameParts.slice(1).join(' ') || '',
+    gender: user?.gender || 'male',
+    email: user?.email || '',
+    phone: user?.phone || '9876543210',
+    altPhone: user?.altPhone || '9414012345',
+    city: user?.city || 'Sikar, Rajasthan',
+    dob: user?.dob || '1998-08-15'
   });
+  const [isUpdatingEmail, setIsUpdatingEmail] = useState(false);
+  const [emailDraft, setEmailDraft] = useState(user?.email || '');
+  const [isUpdatingPhone, setIsUpdatingPhone] = useState(false);
+  const [phoneDraft, setPhoneDraft] = useState('');
+  const [phoneOtpStep, setPhoneOtpStep] = useState(false);
+  const [phoneOtp, setPhoneOtp] = useState('');
+  const [phoneOtpError, setPhoneOtpError] = useState('');
   const [profileSavedMsg, setProfileSavedMsg] = useState(false);
 
   // Address Modal State
@@ -181,7 +193,7 @@ export const AccountPage = ({ initialTab ='menu', initialOrderId = null, onNavig
     }
   ]);
   const [ticketForm, setTicketForm] = useState({
-    category:'Order & Delivery Tracking',
+    category:'Delivery Delayed',
     orderId: orders?.[0]?.id ||'ORD-98234',
     subject:'',
     message:''
@@ -211,11 +223,87 @@ export const AccountPage = ({ initialTab ='menu', initialOrderId = null, onNavig
     setTimeout(() => setCopiedId(null), 2000);
   };
 
+  const currentNameParts = (user?.name || 'Mahesh Saini').trim().split(/\s+/);
+  const currentFirstName = currentNameParts[0] || '';
+  const currentLastName = currentNameParts.slice(1).join(' ') || '';
+  const currentGender = user?.gender || 'male';
+  const hasProfileChanges =
+    profileForm.firstName.trim() !== currentFirstName ||
+    profileForm.lastName.trim() !== currentLastName ||
+    profileForm.gender !== currentGender;
+
   const handleSaveProfile = (e) => {
     e.preventDefault();
-    const { phone: _ignoredPhone, ...editableFields } = profileForm;
-    updateProfile(editableFields);
+    if (!hasProfileChanges) return;
+    const fullName = `${profileForm.firstName.trim()} ${profileForm.lastName.trim()}`.trim() || profileForm.name;
+    updateProfile({
+      name: fullName,
+      gender: profileForm.gender,
+      email: profileForm.email,
+      city: profileForm.city
+    });
+    setProfileForm(prev => ({
+      ...prev,
+      name: fullName,
+      firstName: profileForm.firstName.trim(),
+      lastName: profileForm.lastName.trim()
+    }));
     setIsEditingProfile(false);
+    setProfileSavedMsg(true);
+    setTimeout(() => setProfileSavedMsg(false), 3000);
+  };
+
+  const handleSaveEmail = (e) => {
+    e.preventDefault();
+    const trimmed = emailDraft.trim();
+    if (trimmed === (profileForm.email || '').trim()) {
+      setIsUpdatingEmail(false);
+      return;
+    }
+    updateProfile({ email: trimmed });
+    setProfileForm(prev => ({ ...prev, email: trimmed }));
+    setIsUpdatingEmail(false);
+    setProfileSavedMsg(true);
+    setTimeout(() => setProfileSavedMsg(false), 3000);
+  };
+
+  const handleSendPhoneOtp = (e) => {
+    e.preventDefault();
+    const cleanPhone = phoneDraft.replace(/\D/g, '').slice(-10);
+    const currentPhone = (user?.phone || profileForm.phone || '').replace(/\D/g, '').slice(-10);
+    if (cleanPhone.length !== 10) {
+      setPhoneOtpError('Enter a valid 10-digit mobile number.');
+      return;
+    }
+    if (cleanPhone === currentPhone) {
+      setPhoneOtpError('This mobile number is already linked to your account. Enter a new number.');
+      return;
+    }
+    setPhoneDraft(cleanPhone);
+    setPhoneOtp('');
+    setPhoneOtpError('');
+    setPhoneOtpStep(true);
+  };
+
+  const handleVerifyPhoneOtp = (e) => {
+    e.preventDefault();
+    const cleanPhone = phoneDraft.replace(/\D/g, '').slice(-10);
+    const currentPhone = (user?.phone || profileForm.phone || '').replace(/\D/g, '').slice(-10);
+    if (cleanPhone === currentPhone) {
+      setPhoneOtpError('This mobile number is already linked to your account. Enter a new number.');
+      setPhoneOtpStep(false);
+      return;
+    }
+    if (phoneOtp.trim() !== '000000') {
+      setPhoneOtpError('Invalid OTP. Please enter 000000 to verify.');
+      return;
+    }
+    changeLoginPhone(cleanPhone);
+    setProfileForm(prev => ({ ...prev, phone: cleanPhone }));
+    setIsUpdatingPhone(false);
+    setPhoneOtpStep(false);
+    setPhoneOtp('');
+    setPhoneOtpError('');
     setProfileSavedMsg(true);
     setTimeout(() => setProfileSavedMsg(false), 3000);
   };
@@ -424,7 +512,7 @@ export const AccountPage = ({ initialTab ='menu', initialOrderId = null, onNavig
     <div className="min-h-screen bg-transparent pb-20">
       
       {/* Compact App-Style Profile Header */}
-      <div className="bg-gradient-to-r from-[#2D1810] via-[#4A2511] to-[#2D1810] text-white py-5 sm:py-6 px-4 sm:px-6 lg:px-8">
+      <div className="bg-[#15803D] text-white py-5 sm:py-6 px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mx-auto">
           {activePage !== 'menu' ? (
             <div className="flex items-center justify-between gap-3">
@@ -917,95 +1005,258 @@ export const AccountPage = ({ initialTab ='menu', initialOrderId = null, onNavig
         {/* PAGE 2: PERSONAL PROFILE DETAILS */}
         {/* ================================================================= */}
         {activePage ==='profile'&& (
-          <div className="space-y-4 px-4 sm:px-0">
-            {!isEditingProfile && (
-              <div className="flex justify-end">
-                <button
-                  onClick={() => setIsEditingProfile(true)}
-                  className="inline-flex items-center gap-1.5 bg-[#2D1810] text-white text-xs font-bold px-4 py-2 rounded-xl cursor-pointer"
-                >
-                  <Edit2 className="w-3.5 h-3.5" /> Edit Profile
-                </button>
-              </div>
-            )}
+          <div className="bg-white sm:rounded-2xl sm:border sm:border-gray-200 overflow-hidden shadow-xs">
+            
+            {/* Avatar Selector Banner (Flipkart Style) */}
+            <div className="bg-[#15803D] py-6 px-4 flex items-center justify-center gap-4">
+              <button
+                type="button"
+                onClick={() => setProfileForm(prev => ({ ...prev, gender: 'male' }))}
+                className={`w-16 h-16 rounded-full bg-white flex items-center justify-center overflow-hidden transition-all cursor-pointer ${
+                  profileForm.gender === 'male'
+                    ? 'ring-4 ring-white shadow-lg scale-105 opacity-100'
+                    : 'opacity-70 hover:opacity-95'
+                }`}
+                aria-label="Male avatar"
+              >
+                <svg viewBox="0 0 64 64" className="w-14 h-14">
+                  <circle cx="32" cy="32" r="30" fill="#FDE68A" />
+                  <circle cx="32" cy="27" r="11" fill="#FDBA74" />
+                  <path d="M21 24 C21 15, 43 15, 43 24 C39 20, 25 20, 21 24 Z" fill="#1F2937" />
+                  <path d="M24 31 Q32 36 40 31 L40 34 Q32 39 24 34 Z" fill="#1F2937" />
+                  <path d="M16 56 C18 44, 46 44, 48 56" fill="#15803D" />
+                </svg>
+              </button>
 
-            <div className="bg-white rounded-2xl p-6 shadow-sm border border-[#E8DDCD]">
-              <h2 className="font-serif text-xl font-bold text-[#1F110B] mb-1">Personal Profile Details</h2>
-              <p className="text-xs text-[#4A3B32] font-medium mb-5">
-                Update your contact information for order tracking and invoices
-              </p>
+              <span className="text-xs font-medium text-white/90">or</span>
 
+              <button
+                type="button"
+                onClick={() => setProfileForm(prev => ({ ...prev, gender: 'female' }))}
+                className={`w-16 h-16 rounded-full bg-white flex items-center justify-center overflow-hidden transition-all cursor-pointer ${
+                  profileForm.gender === 'female'
+                    ? 'ring-4 ring-white shadow-lg scale-105 opacity-100'
+                    : 'opacity-70 hover:opacity-95'
+                }`}
+                aria-label="Female avatar"
+              >
+                <svg viewBox="0 0 64 64" className="w-14 h-14">
+                  <circle cx="32" cy="32" r="30" fill="#FCE7F3" />
+                  <path d="M18 32 C18 14, 46 14, 46 32 L46 42 L18 42 Z" fill="#1F2937" />
+                  <circle cx="32" cy="28" r="10.5" fill="#FDBA74" />
+                  <path d="M22 25 C25 20, 39 20, 42 25" fill="#1F2937" />
+                  <path d="M16 56 C18 44, 46 44, 48 56" fill="#E11D48" />
+                </svg>
+              </button>
+            </div>
+
+            <div className="p-5 sm:p-6 space-y-6">
               {profileSavedMsg && (
-                <div className="mb-5 bg-emerald-50 border border-emerald-300 text-emerald-900 px-4 py-3 rounded-xl text-xs font-extrabold flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-700" />
-                  Profile details saved successfully!
+                <div className="bg-gray-900 text-white px-3.5 py-2.5 rounded-lg text-xs font-medium flex items-center gap-2 shadow-sm">
+                  <CheckCircle2 className="w-4 h-4 text-gray-300 shrink-0" />
+                  <span>Profile updated!</span>
                 </div>
               )}
 
-              <form onSubmit={handleSaveProfile} className="space-y-4">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-extrabold text-[#2D1810] mb-1.5">Full Name</label>
-                    <input
-                      type="text"
-                      disabled={!isEditingProfile}
-                      value={profileForm.name}
-                      onChange={(e) => setProfileForm({ ...profileForm, name: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-[#D5C7B8] text-sm font-bold text-[#1F110B] disabled:bg-gray-50"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-extrabold text-[#2D1810] mb-1.5">
-                      Mobile Number
-                    </label>
-                    <input
-                      type="tel"
-                      disabled
-                      readOnly
-                      value={profileForm.phone}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-[#D5C7B8] text-sm font-bold text-gray-500 bg-gray-100 cursor-not-allowed"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-extrabold text-[#2D1810] mb-1.5">Email Address</label>
-                    <input
-                      type="email"
-                      disabled={!isEditingProfile}
-                      value={profileForm.email}
-                      onChange={(e) => setProfileForm({ ...profileForm, email: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-[#D5C7B8] text-sm font-bold text-[#1F110B] disabled:bg-gray-50"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-extrabold text-[#2D1810] mb-1.5">City / District</label>
-                    <input
-                      type="text"
-                      disabled={!isEditingProfile}
-                      value={profileForm.city}
-                      onChange={(e) => setProfileForm({ ...profileForm, city: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-[#D5C7B8] text-sm font-bold text-[#1F110B] disabled:bg-gray-50"
-                    />
-                  </div>
+              {/* First Name & Last Name Form */}
+              <form onSubmit={handleSaveProfile} className="space-y-5">
+                <div>
+                  <label className="block text-[11px] font-medium text-gray-500 mb-1">
+                    First Name
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={profileForm.firstName}
+                    onChange={(e) => setProfileForm({ ...profileForm, firstName: e.target.value })}
+                    className="w-full py-2 border-b border-gray-300 focus:border-[#2874F0] text-sm font-medium text-[#1F110B] bg-transparent focus:outline-none transition-colors"
+                  />
                 </div>
 
-                {isEditingProfile && (
-                  <div className="flex items-center gap-3 pt-2">
-                    <button
-                      type="submit"
-                      className="bg-[#1E5631] text-white text-xs font-extrabold px-6 py-2.5 rounded-xl cursor-pointer"
-                    >
-                      Save Changes
-                    </button>
+                <div>
+                  <label className="block text-[11px] font-medium text-gray-500 mb-1">
+                    Last Name
+                  </label>
+                  <input
+                    type="text"
+                    value={profileForm.lastName}
+                    onChange={(e) => setProfileForm({ ...profileForm, lastName: e.target.value })}
+                    className="w-full py-2 border-b border-gray-300 focus:border-[#2874F0] text-sm font-medium text-[#1F110B] bg-transparent focus:outline-none transition-colors"
+                  />
+                </div>
+
+                <div className="pt-1 flex justify-center">
+                  <button
+                    type="submit"
+                    disabled={!hasProfileChanges}
+                    className={`px-8 py-2 text-xs font-bold tracking-wider uppercase rounded-lg transition-colors ${
+                      hasProfileChanges
+                        ? 'text-[#2874F0] hover:bg-blue-50 cursor-pointer'
+                        : 'text-gray-300 cursor-not-allowed'
+                    }`}
+                  >
+                    SUBMIT
+                  </button>
+                </div>
+              </form>
+
+              {/* Mobile Number Row (OTP-Verified Update Flow) */}
+              <div className="pt-2 border-t border-gray-100">
+                <label className="block text-[11px] font-medium text-gray-500 mb-1">
+                  Mobile Number
+                </label>
+                {isUpdatingPhone ? (
+                  phoneOtpStep ? (
+                    <form onSubmit={handleVerifyPhoneOtp} className="space-y-2.5 pt-1">
+                      <p className="text-[11px] text-gray-500">
+                        Enter 6-digit OTP sent to <span className="font-semibold text-[#1F110B]">+91 {phoneDraft}</span>
+                      </p>
+                      <div className="flex items-center gap-2">
+                        <input
+                          type="text"
+                          inputMode="numeric"
+                          maxLength={6}
+                          value={phoneOtp}
+                          onChange={(e) => {
+                            setPhoneOtp(e.target.value.replace(/\D/g, '').slice(0, 6));
+                            if (phoneOtpError) setPhoneOtpError('');
+                          }}
+                          placeholder="Enter 6-digit OTP"
+                          autoFocus
+                          className="flex-1 py-2 border-b-2 border-[#2874F0] text-sm font-medium tracking-widest text-[#1F110B] bg-transparent outline-none"
+                        />
+                        <button
+                          type="submit"
+                          className="px-3 py-1.5 text-xs font-semibold text-[#2874F0] hover:bg-blue-50 rounded transition-colors whitespace-nowrap"
+                        >
+                          Verify & Update
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setIsUpdatingPhone(false);
+                            setPhoneOtpStep(false);
+                            setPhoneOtp('');
+                            setPhoneOtpError('');
+                          }}
+                          className="px-2 py-1.5 text-xs font-medium text-gray-500 hover:bg-gray-100 rounded transition-colors"
+                        >
+                          Cancel
+                        </button>
+                      </div>
+                      {phoneOtpError && (
+                        <p className="text-[11px] font-medium text-red-600">{phoneOtpError}</p>
+                      )}
+                    </form>
+                  ) : (
+                    <form onSubmit={handleSendPhoneOtp} className="space-y-2 pt-1">
+                      <div className="flex items-center gap-2">
+                        <span className="text-sm font-medium text-gray-500">+91</span>
+                        <input
+                          type="tel"
+                          inputMode="numeric"
+                          maxLength={10}
+                          value={phoneDraft}
+                          onChange={(e) => {
+                            setPhoneDraft(e.target.value.replace(/\D/g, '').slice(0, 10));
+                            if (phoneOtpError) setPhoneOtpError('');
+                          }}
+                          placeholder="Enter 10-digit mobile number"
+                          autoFocus
+                          className="flex-1 py-2 border-b-2 border-[#2874F0] text-sm font-medium text-[#1F110B] bg-transparent outline-none"
+                        />
+                        <button
+                          type="submit"
+                          className="px-3 py-1.5 text-xs font-semibold text-[#2874F0] hover:bg-blue-50 rounded transition-colors whitespace-nowrap"
+                        >
+                          Send OTP
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setIsUpdatingPhone(false);
+                            setPhoneOtpStep(false);
+                            setPhoneOtp('');
+                            setPhoneOtpError('');
+                          }}
+                          className="px-2 py-1.5 text-xs font-medium text-gray-500 hover:bg-gray-100 rounded transition-colors"
+                        >
+                          Cancel
+                        </button>
+                      </div>
+                      {phoneOtpError && (
+                        <p className="text-[11px] font-medium text-red-600">{phoneOtpError}</p>
+                      )}
+                    </form>
+                  )
+                ) : (
+                  <div className="py-2 border-b border-gray-200 flex items-center justify-between text-sm font-medium text-[#1F110B]">
+                    <span>+91{profileForm.phone}</span>
                     <button
                       type="button"
-                      onClick={() => setIsEditingProfile(false)}
-                      className="bg-gray-100 text-gray-700 text-xs font-extrabold px-5 py-2.5 rounded-xl cursor-pointer"
+                      onClick={() => {
+                        setPhoneDraft('');
+                        setPhoneOtpStep(false);
+                        setPhoneOtp('');
+                        setPhoneOtpError('');
+                        setIsUpdatingPhone(true);
+                      }}
+                      className="text-xs font-semibold text-[#2874F0] hover:underline"
                     >
-                      Cancel
+                      Update
                     </button>
                   </div>
                 )}
-              </form>
+              </div>
+
+              {/* Email ID Row with Inline Update */}
+              <div>
+                <label className="block text-[11px] font-medium text-gray-500 mb-1">
+                  Email ID
+                </label>
+                {!isUpdatingEmail ? (
+                  <div className="py-2 border-b border-gray-200 flex items-center justify-between gap-3">
+                    <span className={`text-sm font-medium truncate ${profileForm.email ? 'text-[#1F110B]' : 'text-gray-400'}`}>
+                      {profileForm.email || 'Add Email ID'}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setEmailDraft(profileForm.email || '');
+                        setIsUpdatingEmail(true);
+                      }}
+                      className="text-xs font-semibold text-[#15803D] hover:underline shrink-0 cursor-pointer"
+                    >
+                      Update
+                    </button>
+                  </div>
+                ) : (
+                  <form onSubmit={handleSaveEmail} className="py-1.5 border-b border-[#15803D] flex items-center gap-2">
+                    <input
+                      type="email"
+                      required
+                      autoFocus
+                      value={emailDraft}
+                      onChange={(e) => setEmailDraft(e.target.value)}
+                      placeholder="Enter email address"
+                      className="flex-1 text-sm font-medium text-[#1F110B] bg-transparent focus:outline-none"
+                    />
+                    <button
+                      type="submit"
+                      className="text-xs font-bold text-[#15803D] px-2 py-1 cursor-pointer"
+                    >
+                      Save
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setIsUpdatingEmail(false)}
+                      className="text-xs font-medium text-gray-500 px-2 py-1 cursor-pointer"
+                    >
+                      Cancel
+                    </button>
+                  </form>
+                )}
+              </div>
             </div>
           </div>
         )}
@@ -1383,75 +1634,120 @@ export const AccountPage = ({ initialTab ='menu', initialOrderId = null, onNavig
         {/* PAGE 5: 24×7 SUPPORT & TICKET SYSTEM */}
         {/* ================================================================= */}
         {activePage ==='support'&& (
-          <div className="space-y-4 px-4 sm:px-0">
-            <form onSubmit={handleCreateSupportTicket} className="bg-white p-5 rounded-2xl border border-[#E8DDCD] space-y-4">
-              <h3 className="text-base font-bold text-[#1F110B]">Raise a Support Ticket</h3>
+          <div className="space-y-4 px-4 sm:px-0 pb-10">
+            <form onSubmit={handleCreateSupportTicket} className="bg-white p-5 rounded-2xl border border-gray-200 space-y-4">
+              <h3 className="text-base font-bold text-[#1F110B]">Help & Support</h3>
 
               {ticketSubmittedMsg && (
-                <div className="bg-emerald-50 border border-emerald-300 text-emerald-900 p-3 rounded-xl text-xs font-bold flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" />
+                <div className="bg-emerald-50 border border-emerald-200 text-emerald-900 p-3 rounded-xl text-xs font-bold flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#15803D] shrink-0" />
                   <span>Support ticket submitted! We'll update you shortly.</span>
                 </div>
               )}
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-[#4A3B32] mb-1">Issue Type</label>
+                  <label className="block text-xs font-semibold text-[#1F110B] mb-1">Issue Type</label>
                   <select
                     value={ticketForm.category}
                     onChange={(e) => setTicketForm({ ...ticketForm, category: e.target.value })}
-                    className="w-full px-3 py-2.5 rounded-xl border border-[#D5C7B8] text-xs font-semibold text-[#1F110B] bg-[#FAF6EE]"
+                    className="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-xs font-semibold text-[#1F110B] bg-gray-50 focus:bg-white focus:outline-none focus:border-[#15803D]"
                   >
-                    <option>Order & Delivery Tracking</option>
-                    <option>Damaged Jar Replacement</option>
-                    <option>Payment / Refund Help</option>
+                    <option>Delivery Delayed</option>
+                    <option>Damaged / Broken Jar</option>
+                    <option>Oil Leakage / Spill</option>
+                    <option>Wrong Item Received</option>
+                    <option>Missing Item in Order</option>
+                    <option>Taste / Quality Issue</option>
+                    <option>Payment / Refund Issue</option>
+                    <option>Cancel Order</option>
+                    <option>Address / Phone Change</option>
                     <option>Bulk / Gift Order Inquiry</option>
+                    <option>Other</option>
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#4A3B32] mb-1">Related Order</label>
+                  <label className="block text-xs font-semibold text-[#1F110B] mb-1">Select Product / Order</label>
                   <select
                     value={ticketForm.orderId}
                     onChange={(e) => setTicketForm({ ...ticketForm, orderId: e.target.value })}
-                    className="w-full px-3 py-2.5 rounded-xl border border-[#D5C7B8] text-xs font-semibold text-[#1F110B] bg-[#FAF6EE]"
+                    className="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-xs font-semibold text-[#1F110B] bg-gray-50 focus:bg-white focus:outline-none focus:border-[#15803D]"
                   >
-                    {orders.map(o => (
-                      <option key={o.id} value={o.id}>Order #{o.id} (₹{o.total})</option>
-                    ))}
-                    <option value="General">General Inquiry</option>
+                    {orders.map(o => {
+                      const firstProduct = o.items?.[0]?.name || 'Order';
+                      const extraCount = (o.items?.length || 0) > 1 ? ` (+${o.items.length - 1} more)` : '';
+                      return (
+                        <option key={o.id} value={o.id}>
+                          {firstProduct}{extraCount} — ₹{o.total}
+                        </option>
+                      );
+                    })}
+                    <option value="General">General Inquiry (No Order)</option>
                   </select>
                 </div>
               </div>
 
+              {/* Selected Order's Product Preview */}
+              {(() => {
+                const matchedOrder = orders.find(o => o.id === ticketForm.orderId);
+                if (!matchedOrder || !matchedOrder.items?.length) return null;
+                return (
+                  <div className="bg-gray-50 border border-gray-200 rounded-xl p-3 space-y-2">
+                    <div className="flex items-center justify-between text-[11px] text-gray-500">
+                      <span>Order #{matchedOrder.id}</span>
+                      <span className="font-semibold text-[#15803D]">{matchedOrder.status}</span>
+                    </div>
+                    <div className="space-y-2">
+                      {matchedOrder.items.map((item, idx) => (
+                        <div key={idx} className="flex items-center gap-2.5 bg-white p-2 rounded-lg border border-gray-200">
+                          <img
+                            src={item.image || '/images/products/marusthali-mango-jar.jpg'}
+                            alt={item.name}
+                            className="w-10 h-10 rounded-md object-cover border border-gray-200 shrink-0"
+                          />
+                          <div className="min-w-0 flex-1">
+                            <p className="text-xs font-bold text-[#1F110B] truncate">{item.name}</p>
+                            <p className="text-[11px] text-gray-500">{item.size} × {item.quantity}</p>
+                          </div>
+                          <span className="text-xs font-bold text-[#1F110B] shrink-0">
+                            ₹{(item.price || 0) * (item.quantity || 1)}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })()}
+
               <div>
-                <label className="block text-xs font-semibold text-[#4A3B32] mb-1">Subject</label>
+                <label className="block text-xs font-semibold text-[#1F110B] mb-1">Subject</label>
                 <input
                   type="text"
                   required
                   value={ticketForm.subject}
                   onChange={(e) => setTicketForm({ ...ticketForm, subject: e.target.value })}
                   placeholder="Short summary of your issue..."
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#D5C7B8] text-xs font-semibold text-[#1F110B] bg-[#FAF6EE]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs font-medium text-[#1F110B] bg-gray-50 focus:bg-white focus:outline-none focus:border-[#15803D]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#4A3B32] mb-1">Message</label>
+                <label className="block text-xs font-semibold text-[#1F110B] mb-1">Message</label>
                 <textarea
                   rows={3}
                   required
                   value={ticketForm.message}
                   onChange={(e) => setTicketForm({ ...ticketForm, message: e.target.value })}
                   placeholder="Describe how we can help you..."
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#D5C7B8] text-xs font-semibold text-[#1F110B] bg-[#FAF6EE]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs font-medium text-[#1F110B] bg-gray-50 focus:bg-white focus:outline-none focus:border-[#15803D]"
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full bg-[#1E5631] hover:bg-[#164225] text-white text-xs font-bold py-3 rounded-xl flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full bg-[#15803D] hover:bg-[#166534] text-white text-xs font-bold py-3 rounded-xl flex items-center justify-center gap-2 cursor-pointer transition-colors"
               >
-                <Send className="w-4 h-4" /> Submit Support Ticket
+                <Send className="w-4 h-4" /> Submit Ticket
               </button>
             </form>
 

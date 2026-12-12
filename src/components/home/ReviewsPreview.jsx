@@ -19,10 +19,6 @@ export const ReviewsPreview = ({ onNavigate }) => {
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
           <div>
-            <div className="flex items-center gap-1.5 text-sm font-medium text-[#1E5631] mb-1.5 tabular-nums">
-              <Star className="w-4 h-4 fill-current text-[#D97706]" />
-              <span>4.8 / 5.0 rating (1,234 reviews)</span>
-            </div>
             <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#1F110B] tracking-tight">
               Customer Reviews
             </h2>
@@ -44,7 +40,7 @@ export const ReviewsPreview = ({ onNavigate }) => {
               onClick={() => onNavigate('reviews')}
               className="flex items-center gap-1.5 text-sm font-semibold text-[#1E5631] hover:underline cursor-pointer"
             >
-              <span>View all 1,234 reviews</span>
+              <span>View all reviews</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>

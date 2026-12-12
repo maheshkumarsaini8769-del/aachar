@@ -538,6 +538,28 @@ export const AuthProvider = ({ children }) => {
     });
   };
 
+  const changeLoginPhone = (newPhone) => {
+    const cleanNew = (newPhone || '').replace(/\D/g, '').slice(-10);
+    if (cleanNew.length !== 10) return false;
+    setCurrentUser(prev => {
+      const oldClean = (prev?.phone || '').replace(/\D/g, '').slice(-10);
+      const users = getRegisteredUsers();
+      const existingTarget = users[cleanNew];
+      const nextUser = existingTarget
+        ? { ...existingTarget, isLoggedIn: true, phone: cleanNew }
+        : { ...(prev || {}), phone: cleanNew, isLoggedIn: true };
+      try {
+        users[cleanNew] = nextUser;
+        if (oldClean && oldClean !== cleanNew && !existingTarget) {
+          delete users[oldClean];
+        }
+        localStorage.setItem('marusthali_registered_users', JSON.stringify(users));
+      } catch {}
+      return nextUser;
+    });
+    return true;
+  };
+
   const addAddress = (newAddr) => {
     const created = {
       ...newAddr,
@@ -641,6 +663,7 @@ export const AuthProvider = ({ children }) => {
         logout,
         deleteAccount,
         updateProfile,
+        changeLoginPhone,
         userOrders: normalizedOrders,
         orders: normalizedOrders,
         addresses,

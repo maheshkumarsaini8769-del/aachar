@@ -281,6 +281,13 @@ export const ProductCard = ({ product, onNavigate, onQuickView, activePriceRange
           </>
         )}
 
+        {/* Offer / Discount Badge (Top-Left of Image) */}
+        {currentVariant.mrp && currentVariant.mrp > currentVariant.price && (
+          <span className="absolute top-4 left-4 bg-[#15803D] text-white text-[10px] font-bold px-2 py-0.5 rounded-md shadow-xs z-10 tabular-nums pointer-events-none">
+            {product.discount || '17% OFF'}
+          </span>
+        )}
+
         {/* Wishlist Button */}
         <button
           onClick={handleWishlist}
@@ -336,107 +343,39 @@ export const ProductCard = ({ product, onNavigate, onQuickView, activePriceRange
           </h3>
         </div>
 
-        {/* Pack Size Segmented Dial */}
-        {product.packSizes && product.packSizes.length > 1 && (
-          <div className="bg-[#FAF4E6] p-1 rounded-xl border border-[#E2D6C3] flex items-center gap-1">
-            {product.packSizes.map(p => {
-              const isSel = selectedSize === p.size;
-              return (
-                <button
-                  key={p.size}
-                  type="button"
-                  onClick={(e) => { e.stopPropagation(); setSelectedSize(p.size); }}
-                  className={`flex-1 py-1 rounded-lg text-[11px] sm:text-xs font-medium transition-colors cursor-pointer text-center tabular-nums ${
-                    isSel
-                      ?'bg-[#2D1810] text-white'
-                      :'text-[#5A493F] hover:text-[#1F110B]'
-                  }`}
-                >
-                  {p.size}
-                </button>
-              );
-            })}
-          </div>
-        )}
-
-        {/* Interactive Single-Tap Spice Indicator Strip */}
-        <div 
-          onClick={handleSpiceCycle}
-          className="flex items-center justify-between gap-1 px-2 sm:px-3 py-1.5 rounded-xl border border-[#E2D6C3] bg-[#FAF4E6]/60 hover:bg-[#FAF4E6] cursor-pointer transition-colors select-none overflow-hidden"
-          title="Click to change spice level"
-        >
-          <div className="flex items-center gap-1 min-w-0 flex-nowrap">
-            <Flame className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#9A4707] shrink-0" />
-            <span className="text-[11px] sm:text-xs font-medium text-[#5A493F] whitespace-nowrap hidden sm:inline">Spice:</span>
-            <span className="text-[11px] sm:text-xs font-semibold text-[#1F110B] whitespace-nowrap truncate">
-              {currentSpice.label}
-            </span>
-            <span className="inline-flex items-center gap-0.5 ml-0.5 shrink-0" aria-hidden="true">
-              {[1, 2, 3].map((dot) => (
-                <span
-                  key={dot}
-                  className={`w-1.5 h-1.5 rounded-full ${
-                    dot <= currentSpice.level ?'bg-[#B45309]':'bg-[#D8CBB8]'
-                  }`}
-                />
-              ))}
-            </span>
-          </div>
-          <span className="text-[10px] sm:text-[11px] font-medium text-[#8C5E35] hover:text-[#1F110B] transition-colors shrink-0 whitespace-nowrap">
-            Change
-          </span>
-        </div>
-
         {/* Price & Add to Cart Section */}
-        <div className="pt-1 relative">
-          <div className="flex items-baseline justify-between mb-2.5">
-            <div className="flex items-baseline gap-1.5 tabular-nums">
-              <span className="text-lg sm:text-xl font-semibold text-[#1F110B]">
-                ₹{currentVariant.price}
-              </span>
-              {currentVariant.mrp && currentVariant.mrp > currentVariant.price && (
-                <span className="text-xs text-[#8C7A6B] line-through font-medium">
-                  ₹{currentVariant.mrp}
-                </span>
-              )}
-            </div>
+        <div className="pt-1 relative space-y-2.5">
+          <div className="flex items-baseline gap-1.5 tabular-nums">
+            <span className="text-lg sm:text-xl font-semibold text-[#1F110B]">
+              ₹{currentVariant.price}
+            </span>
             {currentVariant.mrp && currentVariant.mrp > currentVariant.price && (
-              <span className="text-[11px] font-medium text-[#1E5631] bg-[#EDF5EF] border border-[#C6DFCD] px-2 py-0.5 rounded-md tabular-nums">
-                {product.discount ||'17% OFF'}
+              <span className="text-xs text-[#8C7A6B] line-through font-medium">
+                ₹{currentVariant.mrp}
               </span>
             )}
           </div>
 
-          <div className="grid grid-cols-2 gap-1.5">
-            <button
-              onClick={handleAddToCart}
-              className={`py-2 px-2 rounded-xl font-semibold text-[11px] sm:text-xs flex items-center justify-center gap-1 transition-colors cursor-pointer ${
-                addedAnim
-                  ?'bg-[#174326] text-white'
-                  :'bg-[#1E5631] hover:bg-[#174326] text-white'
-              }`}
-            >
-              {addedAnim ? (
-                <>
-                  <Check className="w-3.5 h-3.5 text-white shrink-0" />
-                  <span className="truncate">Added</span>
-                </>
-              ) : (
-                <>
-                  <ShoppingBag className="w-3.5 h-3.5 text-[#F5A623] shrink-0" />
-                  <span className="truncate">Add</span>
-                </>
-              )}
-            </button>
-
-            <button
-              onClick={handleBuyNow}
-              className="py-2 px-2 rounded-xl font-bold text-[11px] sm:text-xs bg-[#F5A623] hover:bg-[#E09415] text-[#1F110B] flex items-center justify-center gap-1 transition-colors cursor-pointer"
-            >
-              <span className="truncate">Buy Now</span>
-              <ArrowRight className="w-3 h-3 shrink-0" />
-            </button>
-          </div>
+          <button
+            onClick={handleAddToCart}
+            className={`w-full py-2.5 px-3 rounded-xl font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer ${
+              addedAnim
+                ?'bg-[#174326] text-white'
+                :'bg-[#1E5631] hover:bg-[#174326] text-white'
+            }`}
+          >
+            {addedAnim ? (
+              <>
+                <Check className="w-4 h-4 text-white" />
+                <span>Added to Cart</span>
+              </>
+            ) : (
+              <>
+                <ShoppingBag className="w-4 h-4 text-[#F5A623]" />
+                <span>Add to Cart</span>
+              </>
+            )}
+          </button>
         </div>
       </div>
     </div>
